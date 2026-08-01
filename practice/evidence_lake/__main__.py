@@ -11,9 +11,10 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from practice.evidence_lake.collectors import COLLECTORS
-from practice.evidence_lake.lake import EvidenceLake, ROOT
+from practice.evidence_lake.lake import DEFAULT_TRUST_EXPORT, EvidenceLake
 from practice.evidence_lake.scheduler import run_collection_cycle
 
 
@@ -29,9 +30,22 @@ def main(argv: list[str] | None = None) -> int:
         choices=sorted(COLLECTORS),
         help="Limit to one or more collectors (repeatable)",
     )
-    c.add_argument("--no-export", action="store_true", help="Skip academy/public/trust export")
+    c.add_argument("--no-export", action="store_true", help="Skip trust/ export")
+    c.add_argument(
+        "--trust-dir",
+        type=Path,
+        default=None,
+        help=f"Trust Center export directory (default: {DEFAULT_TRUST_EXPORT})",
+    )
 
-    sub.add_parser("export-trust", help="Copy latest trust snapshot into academy/public/trust")
+    e = sub.add_parser("export-trust", help="Copy latest trust snapshot into trust/")
+    e.add_argument(
+        "--trust-dir",
+        type=Path,
+        default=None,
+        help=f"Trust Center export directory (default: {DEFAULT_TRUST_EXPORT})",
+    )
+
     sub.add_parser("list-runs", help="Print recent collection runs")
     sub.add_parser("show-eval", help="Print latest control evaluation")
 
@@ -42,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         result = run_collection_cycle(
             collectors=args.collectors,
             export_trust=not args.no_export,
+            trust_export_dir=args.trust_dir,
         )
         print(json.dumps(result, indent=2))
         summary = result.get("evaluation_summary") or {}
@@ -50,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "export-trust":
-        path = lake.export_trust_center(ROOT / "academy" / "public" / "trust")
+        path = lake.export_trust_center(args.trust_dir or DEFAULT_TRUST_EXPORT)
         print(path)
         return 0
 
@@ -70,4 +85,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+def cli() -> None:
+    """Console-script entrypoint for `neo-evidence`."""
     raise SystemExit(main())

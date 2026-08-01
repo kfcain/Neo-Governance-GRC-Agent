@@ -19,170 +19,6 @@ function saveProgress(set) {
 
 let progress = loadProgress()
 
-function statusPill(status) {
-  const s = (status || 'unknown').toLowerCase()
-  return `<span class="pill pill-${s}">${s}</span>`
-}
-
-function viewTrustLoading() {
-  return `
-    <section class="hero trust-hero">
-      <div class="brand-kicker" style="margin-bottom:0.5rem">Neo Governance</div>
-      <h1>Trust Center</h1>
-      <p>Loading continuous evidence snapshot…</p>
-    </section>
-  `
-}
-
-function viewTrust(snapshot, runs) {
-  if (!snapshot) {
-    return `
-      <section class="hero trust-hero">
-        <div class="brand-kicker" style="margin-bottom:0.5rem">Neo Governance</div>
-        <h1>Trust Center</h1>
-        <p>No snapshot yet. Run <code>PYTHONPATH=. python3 -m practice.evidence_lake cycle</code> then refresh.</p>
-      </section>
-    `
-  }
-
-  const summary = snapshot.summary || {}
-  const persistence = snapshot.persistence || {}
-  const controls = snapshot.controls || []
-  const ksi = snapshot.ksi || []
-  const frameworks = Object.entries(snapshot.frameworks || {})
-  const recent = snapshot.recent_runs || runs || []
-
-  const fwChips = frameworks
-    .map(
-      ([key, meta]) => `
-      <div class="fw-chip">
-        <div class="meta">${meta.overlay ? 'overlay' : 'SCF sheet'}</div>
-        <strong>${meta.display_name || key}</strong>
-      </div>`,
-    )
-    .join('')
-
-  const controlRows = controls
-    .map((c) => {
-      const bindings = c.framework_bindings || {}
-      const iso = (bindings.ISO_42001_2023 || []).slice(0, 3).join(', ') || '—'
-      const rmf = (bindings.NIST_AI_RMF_100_1 || []).slice(0, 3).join(', ') || '—'
-      const aiuc = (bindings.AIUC_1 || []).join(', ') || '—'
-      const ksis = (c.ksi || []).join(', ') || '—'
-      return `
-        <tr>
-          <td><code>${c.control_id}</code><div class="muted">${c.title || ''}</div></td>
-          <td>${statusPill(c.status)}</td>
-          <td>${ksis}</td>
-          <td><span class="mono-tiny">${iso}</span></td>
-          <td><span class="mono-tiny">${rmf}</span></td>
-          <td><span class="mono-tiny">${aiuc}</span></td>
-        </tr>`
-    })
-    .join('')
-
-  const ksiCards = ksi
-    .map(
-      (k) => `
-      <article class="tile">
-        <div class="meta">${statusPill(k.status)}</div>
-        <h3>${k.ksi}</h3>
-        <p>${(k.controls || []).join(' · ')}</p>
-      </article>`,
-    )
-    .join('')
-
-  const runRows = recent
-    .slice(0, 10)
-    .map(
-      (r) => `
-      <tr>
-        <td><code>${r.run_id || ''}</code></td>
-        <td>${r.collector || ''}</td>
-        <td>${statusPill(r.status)}</td>
-        <td>${r.finished_at || '—'}</td>
-        <td>${r.object_count ?? '—'}</td>
-      </tr>`,
-    )
-    .join('')
-
-  return `
-    <section class="hero trust-hero">
-      <div class="brand-kicker" style="margin-bottom:0.5rem">Neo Governance · continuous assurance</div>
-      <h1>Trust Center</h1>
-      <p>
-        Persistence of evidence collection against lab controls and FedRAMP 20x KSIs,
-        with bindings across SOC 2, 800-53, FedRAMP, ISO 42001, NIST AI RMF, and AIUC-1.
-      </p>
-      <div class="trust-stat-row">
-        <div class="trust-stat"><div class="meta">Controls pass</div><strong>${summary.pass ?? 0}/${summary.controls_total ?? 0}</strong></div>
-        <div class="trust-stat"><div class="meta">KSI pass</div><strong>${summary.ksi_pass ?? 0}/${summary.ksi_total ?? 0}</strong></div>
-        <div class="trust-stat"><div class="meta">Assurance streak</div><strong>${persistence.assurance_ok_streak ?? 0}</strong></div>
-        <div class="trust-stat"><div class="meta">Last evaluation</div><strong class="mono-tiny">${persistence.last_evaluation_at || '—'}</strong></div>
-      </div>
-    </section>
-
-    <div class="section-head">
-      <h2>Framework coverage</h2>
-      <p>Assess once via SCF hubs; overlays for KSIs, CR26, and AIUC-1.</p>
-    </div>
-    <div class="fw-row">${fwChips}</div>
-
-    <div class="section-head">
-      <h2>Controls × frameworks</h2>
-      <p>Live status from the latest evidence lake cycle.</p>
-    </div>
-    <div class="table-wrap">
-      <table class="trust-table">
-        <thead>
-          <tr>
-            <th>Control</th>
-            <th>Status</th>
-            <th>KSI</th>
-            <th>ISO 42001</th>
-            <th>AI RMF</th>
-            <th>AIUC-1</th>
-          </tr>
-        </thead>
-        <tbody>${controlRows}</tbody>
-      </table>
-    </div>
-
-    <div class="section-head">
-      <h2>FedRAMP 20x KSIs</h2>
-      <p>Outcome rollup across mapped lab controls.</p>
-    </div>
-    <div class="grid grid-3">${ksiCards}</div>
-
-    <div class="section-head">
-      <h2>Collection persistence</h2>
-      <p>Recent hashed collector runs (cron / Actions / Lambda).</p>
-    </div>
-    <div class="table-wrap">
-      <table class="trust-table">
-        <thead>
-          <tr><th>Run</th><th>Collector</th><th>Status</th><th>Finished</th><th>Objects</th></tr>
-        </thead>
-        <tbody>${runRows}</tbody>
-      </table>
-    </div>
-    <p class="muted trust-foot">Snapshot sha256: <code>${snapshot.sha256 || 'pending'}</code></p>
-  `
-}
-
-async function loadTrustSnapshot() {
-  const [snapRes, runsRes] = await Promise.all([
-    fetch('/trust/trust-snapshot.json').catch(() => null),
-    fetch('/trust/collection-runs.json').catch(() => null),
-  ])
-  let snapshot = null
-  let runs = []
-  if (snapRes && snapRes.ok) snapshot = await snapRes.json()
-  if (runsRes && runsRes.ok) runs = await runsRes.json()
-  return { snapshot, runs }
-}
-
-
 function parseRoute() {
   const raw = (location.hash || '#/').replace(/^#/, '') || '/'
   const parts = raw.split('/').filter(Boolean)
@@ -210,7 +46,6 @@ function chrome(inner, route) {
       </div>
       <nav class="nav-links" aria-label="Primary">
         ${navLink('#/', 'Home', cur)}
-        ${navLink('#/trust', 'Trust Center', cur)}
         ${navLink('#/learn', 'Learn', cur.startsWith('#/learn') ? '#/learn' : cur)}
         ${navLink('#/scenario', 'Scenario', cur)}
         ${navLink('#/boards', 'Boards', cur)}
@@ -224,7 +59,7 @@ function chrome(inner, route) {
       ${inner}
       <footer class="foot">
         <span>SOURCELINE — AI governance · TPRM · GRC engineering</span>
-        <span>Evidence lake · Trust Center · boards · wiki</span>
+        <span>Learn · scenario · boards · practice</span>
       </footer>
     </main>
   `
@@ -241,7 +76,6 @@ function viewHome() {
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#/learn/spine">Start learning</a>
-        <a class="btn btn-ghost" href="#/trust">Trust Center</a>
         <a class="btn btn-ghost" href="#/scenario">Five-stage scenario</a>
         <a class="btn btn-ghost" href="/boards.html">Open capability boards</a>
       </div>
@@ -549,7 +383,7 @@ function bindLearnHandlers(lessonId) {
   }
 }
 
-async function render() {
+function render() {
   const route = parseRoute()
   let inner = ''
   let after = null
@@ -572,14 +406,6 @@ async function render() {
     case 'practice':
       inner = viewPractice()
       break
-    case 'trust': {
-      document.getElementById('app').innerHTML = chrome(viewTrustLoading(), route)
-      const { snapshot, runs } = await loadTrustSnapshot()
-      // Route may have changed while fetching
-      if (parseRoute().view !== 'trust') return
-      inner = viewTrust(snapshot, runs)
-      break
-    }
     case 'home':
     default:
       inner = viewHome()
@@ -591,7 +417,5 @@ async function render() {
   window.scrollTo(0, 0)
 }
 
-window.addEventListener('hashchange', () => {
-  void render()
-})
-void render()
+window.addEventListener('hashchange', render)
+render()

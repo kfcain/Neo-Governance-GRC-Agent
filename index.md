@@ -17,8 +17,8 @@ A graph-backed learning system that ties **AI governance** and **agent tracing**
 - [[assess-once-comply-many]]
 - [[fedramp-20x-ksi]]
 - [[scf-framework-mappings]] — SOC2 · 800-53 · FedRAMP · ISO 42001 · NIST AI RMF · AIUC-1 · 20x KSI · CR26
-- [[evidence-lake]] — hashed evidence backend + scheduled collectors
-- [[trust-center]] — public persistence + control/KSI/framework view
+- [[evidence-lake]] — hashed evidence backend + scheduled collectors (standalone package)
+- [[trust-center]] — `trust/` persistence + control/KSI/framework view (not academy)
 - [[cloudgrc-incorporation]] — multi-cloud posture collector as signal connector
 
 ### AI Governance
@@ -53,7 +53,7 @@ A graph-backed learning system that ties **AI governance** and **agent tracing**
 - [[ai-governance-engine]] — campaign-shaped agent flows + secure deploy (board 9)
 - [[agent-sdlc-best-practices]] — pin/handoff/evals + stacked PR release layers · `sandbox/agent-job/`
 - [[multicloud-agents-control-planes]] — AWS/Azure/GCP investigation bus · ZTNA · CSPM · DLP × agents
-- **Sourceline site:** `academy/` → `npm run dev` (port 5180) · `#/trust` · `#/scenario` · https://sourceline-ai-grc.vercel.app
+- **Academy (separate):** `academy/` → `npm run dev` · https://sourceline-ai-grc.vercel.app — learning only; see `PACKAGE.md`
 
 ### Prior Art Bridges
 - [[sourceline-bridge]]

@@ -16,7 +16,7 @@ We do **not** fork external S3/Cosign CI wholesale. We copy the **public-useful 
 | Immutable vault / Object Lock | Teaching terraform evidence bucket; public proof is git-committed hashes | `terraform/` + `evidence/public/` |
 | Native monitoring sanitized | Optional AWS lab; HF/funnel as agent-native signals | `practice/hf_traces`, `practice/funnel` |
 | Requirements / checklist for reviewers | Yes | `ASSURANCE-CHECKLIST.md` |
-| Continuous evidence lake + Trust Center | **Our differentiator** | `practice/evidence_lake`, academy `#/trust` |
+| Continuous evidence lake + Trust Center | **Our differentiator** | `practice/evidence_lake`, standalone `trust/` |
 | AI agent pin-and-promote | **Our differentiator** | Stage 5 + `wiki/agent-sdlc-best-practices` |
 | MCP/tool sandbox deny | **Our differentiator** | `sandbox/agent-job` |
 | Trace packs as evidence | **Our differentiator** | `practice/agent_tracer`, HF harness |

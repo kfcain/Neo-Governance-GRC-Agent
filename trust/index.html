@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neo Governance — Trust Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #e8f0ec;
+        --ink-soft: #b7c7c0;
+        --paper: #0c1416;
+        --panel: #152226;
+        --line: rgba(232, 240, 236, 0.12);
+        --muted: rgba(232, 240, 236, 0.58);
+        --signal: #2dd4bf;
+        --flare: #d8ff3e;
+        --warn: #ff8b5f;
+        --danger: #ff5d6c;
+        --ok: #3dd68c;
+        --display: "Syne", system-ui, sans-serif;
+        --sans: "Outfit", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--sans);
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 90% 60% at 10% -10%, rgba(45, 212, 191, 0.14), transparent 55%),
+          var(--paper);
+      }
+      .shell { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+      .brand-kicker {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--signal);
+      }
+      h1 {
+        font-family: var(--display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0.4rem 0 0.75rem;
+      }
+      .lede { color: var(--ink-soft); max-width: 42rem; line-height: 1.5; }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .stat, .chip, .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(21, 34, 38, 0.65);
+        padding: 0.85rem 1rem;
+      }
+      .stat strong { font-family: var(--display); font-size: 1.35rem; }
+      .meta {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+      }
+      h2 { font-family: var(--display); margin: 2rem 0 0.75rem; font-size: 1.35rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      th, td {
+        text-align: left;
+        padding: 0.7rem 0.85rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: rgba(21, 34, 38, 0.85);
+      }
+      .pill {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        padding: 0.2rem 0.45rem;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+      }
+      .pill-pass, .pill-ok { color: var(--ok); border-color: rgba(61, 214, 140, 0.35); }
+      .pill-fail { color: var(--danger); border-color: rgba(255, 93, 108, 0.4); }
+      .pill-unknown, .pill-degraded, .pill-warn { color: var(--warn); }
+      .mono { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); }
+      .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+      .err { color: var(--warn); margin-top: 1rem; }
+      @media (max-width: 860px) {
+        .stats, .grid3 { grid-template-columns: 1fr 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell" id="app">
+      <div class="brand-kicker">Neo Governance · standalone package</div>
+      <h1>Trust Center</h1>
+      <p class="lede">Loading snapshot…</p>
+    </div>
+    <script>
+      function pill(status) {
+        const s = (status || "unknown").toLowerCase()
+        return `<span class="pill pill-${s}">${s}</span>`
+      }
+
+      async function load() {
+        const app = document.getElementById("app")
+        try {
+          const [snapRes, runsRes] = await Promise.all([
+            fetch("./trust-snapshot.json"),
+            fetch("./collection-runs.json"),
+          ])
+          if (!snapRes.ok) throw new Error("trust-snapshot.json missing — run: python3 -m practice.evidence_lake cycle")
+          const snapshot = await snapRes.json()
+          const runs = runsRes.ok ? await runsRes.json() : snapshot.recent_runs || []
+          const summary = snapshot.summary || {}
+          const persistence = snapshot.persistence || {}
+          const frameworks = Object.entries(snapshot.frameworks || {})
+          const controls = snapshot.controls || []
+          const ksi = snapshot.ksi || []
+
+          app.innerHTML = `
+            <div class="brand-kicker">Neo Governance · continuous assurance</div>
+            <h1>Trust Center</h1>
+            <p class="lede">
+              Persistence of evidence collection against controls and FedRAMP 20x KSIs,
+              with bindings across SOC 2, 800-53, FedRAMP, ISO 42001, NIST AI RMF, and AIUC-1.
+            </p>
+            <div class="stats">
+              <div class="stat"><div class="meta">Controls pass</div><strong>${summary.pass ?? 0}/${summary.controls_total ?? 0}</strong></div>
+              <div class="stat"><div class="meta">KSI pass</div><strong>${summary.ksi_pass ?? 0}/${summary.ksi_total ?? 0}</strong></div>
+              <div class="stat"><div class="meta">Assurance streak</div><strong>${persistence.assurance_ok_streak ?? 0}</strong></div>
+              <div class="stat"><div class="meta">Last evaluation</div><strong class="mono">${persistence.last_evaluation_at || "—"}</strong></div>
+            </div>
+            <h2>Frameworks</h2>
+            <div class="chips">
+              ${frameworks
+                .map(
+                  ([key, meta]) => `
+                <div class="chip">
+                  <div class="meta">${meta.overlay ? "overlay" : "SCF sheet"}</div>
+                  <strong>${meta.display_name || key}</strong>
+                </div>`,
+                )
+                .join("")}
+            </div>
+            <h2>Controls × frameworks</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Control</th><th>Status</th><th>KSI</th>
+                    <th>ISO 42001</th><th>AI RMF</th><th>AIUC-1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${controls
+                    .map((c) => {
+                      const b = c.framework_bindings || {}
+                      return `<tr>
+                        <td><code>${c.control_id}</code><div class="mono">${c.title || ""}</div></td>
+                        <td>${pill(c.status)}</td>
+                        <td>${(c.ksi || []).join(", ") || "—"}</td>
+                        <td class="mono">${(b.ISO_42001_2023 || []).slice(0, 3).join(", ") || "—"}</td>
+                        <td class="mono">${(b.NIST_AI_RMF_100_1 || []).slice(0, 3).join(", ") || "—"}</td>
+                        <td class="mono">${(b.AIUC_1 || []).join(", ") || "—"}</td>
+                      </tr>`
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <h2>FedRAMP 20x KSIs</h2>
+            <div class="grid3">
+              ${ksi
+                .map(
+                  (k) => `
+                <div class="card">
+                  <div class="meta">${pill(k.status)}</div>
+                  <strong>${k.ksi}</strong>
+                  <p class="mono">${(k.controls || []).join(" · ")}</p>
+                </div>`,
+                )
+                .join("")}
+            </div>
+            <h2>Collection runs</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Run</th><th>Collector</th><th>Status</th><th>Finished</th><th>Objects</th></tr></thead>
+                <tbody>
+                  ${(snapshot.recent_runs || runs)
+                    .slice(0, 12)
+                    .map(
+                      (r) => `<tr>
+                        <td class="mono">${r.run_id || ""}</td>
+                        <td>${r.collector || ""}</td>
+                        <td>${pill(r.status)}</td>
+                        <td class="mono">${r.finished_at || "—"}</td>
+                        <td>${r.object_count ?? "—"}</td>
+                      </tr>`,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <p class="mono" style="margin-top:1rem">Snapshot sha256: ${snapshot.sha256 || "pending"}</p>
+          `
+        } catch (err) {
+          app.innerHTML = `
+            <div class="brand-kicker">Neo Governance</div>
+            <h1>Trust Center</h1>
+            <p class="err">${err.message || err}</p>
+          `
+        }
+      }
+      load()
+    </script>
+  </body>
+</html>

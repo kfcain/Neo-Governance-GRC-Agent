@@ -2,6 +2,8 @@
 
 Public-facing persistence view for Neo Governance: continuous collection cadence, control status, and **cross-framework / KSI** bindings.
 
+Lives in the **standalone package** under `trust/` — completely separate from the Sourceline academy learning site.
+
 ## What it shows
 
 1. **Persistence** — last evaluation time, assurance-graph streak, recent collector runs  
@@ -13,14 +15,15 @@ Public-facing persistence view for Neo Governance: continuous collection cadence
 
 | Surface | Path |
 |---|---|
-| Academy UI | `#/trust` (Sourceline AI × GRC Lab) |
-| Static JSON | `academy/public/trust/trust-snapshot.json` |
+| Static UI | `trust/index.html` |
+| Snapshot JSON | `trust/trust-snapshot.json` |
 | Lake source | `evidence/lake/trust/latest.json` |
 
 Refresh:
 
 ```bash
 PYTHONPATH=. python3 -m practice.evidence_lake cycle
+# open trust/index.html (or host the trust/ directory)
 ```
 
 ## Spine
@@ -30,7 +33,7 @@ Collectors (cron / Actions / Lambda)
         ↓ hashed objects
   Control + KSI evaluation
         ↓
-  Trust snapshot → academy #/trust
+  trust/ export (standalone Trust Center)
 ```
 
-See [[evidence-lake]] · [[scf-framework-mappings]] · [[fedramp-20x-ksi]] · [[assess-once-comply-many]].
+See [[evidence-lake]] · [[scf-framework-mappings]] · [[fedramp-20x-ksi]] · package boundary in `PACKAGE.md`.

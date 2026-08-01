@@ -58,7 +58,7 @@ Details: [[cloudgrc-incorporation]] · [[evidence-lake]] · [[trust-center]].
 |---|---|
 | Pass + fail hashed bundles | `evidence/public/signed-bundle/` + `signed-failure/` |
 | Continuous collection | `practice/evidence_lake` collectors + cron / Lambda |
-| Public persistence view | Trust Center (`#/trust`) |
+| Public persistence view | Standalone Trust Center (`trust/`) |
 
 ### 3. Agent governance
 

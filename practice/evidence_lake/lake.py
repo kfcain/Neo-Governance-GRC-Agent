@@ -13,6 +13,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_LAKE_ROOT = ROOT / "evidence" / "lake"
+DEFAULT_TRUST_EXPORT = ROOT / "trust"
 
 
 def utc_now() -> str:
@@ -153,8 +154,9 @@ class EvidenceLake:
             return None
         return json.loads(latest.read_text())
 
-    def export_trust_center(self, dest: Path) -> Path:
-        """Copy latest trust snapshot (+ compact history) for the academy static site."""
+    def export_trust_center(self, dest: Path | None = None) -> Path:
+        """Export Trust Center static JSON into the standalone package `trust/` directory."""
+        dest = Path(dest) if dest is not None else DEFAULT_TRUST_EXPORT
         dest.mkdir(parents=True, exist_ok=True)
         latest = self.trust / "latest.json"
         if not latest.exists():

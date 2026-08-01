@@ -1,26 +1,26 @@
 {
   "schema": "neo-governance.control-evaluation.v1",
-  "evaluated_at": "2026-08-01T03:36:29Z",
+  "evaluated_at": "2026-08-01T04:13:34Z",
   "collectors": {
     "public_evidence": {
-      "run_id": "20260801T033629Z-public_evidence",
+      "run_id": "20260801T041334Z-public_evidence",
       "status": "ok",
-      "finished_at": "2026-08-01T03:36:29Z"
+      "finished_at": "2026-08-01T04:13:34Z"
     },
     "lab_control_catalog": {
-      "run_id": "20260801T033629Z-lab_control_catalog",
+      "run_id": "20260801T041334Z-lab_control_catalog",
       "status": "ok",
-      "finished_at": "2026-08-01T03:36:29Z"
+      "finished_at": "2026-08-01T04:13:34Z"
     },
     "framework_satisfaction": {
-      "run_id": "20260801T033629Z-framework_satisfaction",
+      "run_id": "20260801T041334Z-framework_satisfaction",
       "status": "ok",
-      "finished_at": "2026-08-01T03:36:29Z"
+      "finished_at": "2026-08-01T04:13:34Z"
     },
     "assurance_graph": {
-      "run_id": "20260801T033629Z-assurance_graph",
+      "run_id": "20260801T041334Z-assurance_graph",
       "status": "ok",
-      "finished_at": "2026-08-01T03:36:29Z"
+      "finished_at": "2026-08-01T04:13:34Z"
     }
   },
   "summary": {
@@ -1161,5 +1161,5 @@
       ]
     }
   ],
-  "sha256": "21cc5c1528a654143ed7afcbbb5c3589a033da0d68bb1b07755cb38685d829bf"
+  "sha256": "ed546499b1c71adfc4a2f08ed03e7039a826d1cc1eec303b6ed29bc475694b7b"
 }

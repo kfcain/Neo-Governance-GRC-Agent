@@ -1,13 +1,13 @@
 {
   "schema": "neo-governance.trust-snapshot.v1",
-  "generated_at": "2026-08-01T03:36:29Z",
+  "generated_at": "2026-08-01T04:13:34Z",
   "product": "Neo Governance GRC Agent",
   "persistence": {
     "lake_root": "/agent/ai-grc-governance-lab/evidence/lake",
-    "runs_retained": 4,
-    "assurance_ok_streak": 1,
-    "last_assurance_at": "2026-08-01T03:36:29Z",
-    "last_evaluation_at": "2026-08-01T03:36:29Z",
+    "runs_retained": 8,
+    "assurance_ok_streak": 2,
+    "last_assurance_at": "2026-08-01T04:13:34Z",
+    "last_evaluation_at": "2026-08-01T04:13:34Z",
     "s3_uri": null
   },
   "summary": {
@@ -1192,6 +1192,34 @@
   ],
   "recent_runs": [
     {
+      "run_id": "20260801T041334Z-public_evidence",
+      "collector": "public_evidence",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 5
+    },
+    {
+      "run_id": "20260801T041334Z-lab_control_catalog",
+      "collector": "lab_control_catalog",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T041334Z-framework_satisfaction",
+      "collector": "framework_satisfaction",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T041334Z-assurance_graph",
+      "collector": "assurance_graph",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 1
+    },
+    {
       "run_id": "20260801T033629Z-public_evidence",
       "collector": "public_evidence",
       "status": "ok",
@@ -1220,5 +1248,5 @@
       "object_count": 1
     }
   ],
-  "sha256": "064dad1f6b3e822618004657bb1378363c0537a9bdec0b56f3343c80bd06a316"
+  "sha256": "557f798331497684af8bcd1f5741ef5608a36794b9df369f184121a7c4e55866"
 }
