@@ -1,12 +1,13 @@
-"""Resolve lab controls through the Secure Controls Framework (SCF) static API.
+"""Resolve lab controls through Secure Controls Framework (SCF) crosswalk data.
 
-API: https://hackidle.github.io/scf-api/ (ethanolivertroy / hackIDLE)
+Offline-first: uses mappings/scf-cache/. Optional online refresh via SCF_API_BASE.
 Attribution: SCF CC BY-ND 4.0 — https://securecontrolsframework.com
 """
 
 from __future__ import annotations
 
 import json
+import os
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -15,7 +16,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MAP = ROOT / "mappings" / "lab-control-scf.json"
 CACHE_DIR = ROOT / "mappings" / "scf-cache"
-DEFAULT_BASE = "https://hackidle.github.io/scf-api/api"
+DEFAULT_BASE = os.environ.get("SCF_API_BASE", "").rstrip("/")
 
 # SCF crosswalk sheets resolved from each hub control.
 FRAMEWORK_KEYS = (
@@ -66,19 +67,27 @@ def _cache_has_all_frameworks(compact: dict[str, Any]) -> bool:
 
 def fetch_scf_control(
     control_id: str,
-    base: str = DEFAULT_BASE,
+    base: str | None = None,
     use_cache: bool = True,
     *,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Fetch a control from SCF API and cache a compact offline copy."""
+    """Fetch a control from SCF API (if configured) and cache a compact offline copy."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_path = CACHE_DIR / "controls" / f"{control_id}.json"
+    api_base = (base if base is not None else DEFAULT_BASE) or ""
     if use_cache and not force and cache_path.exists():
         cached = json.loads(cache_path.read_text())
         if _cache_has_all_frameworks(cached):
             return cached
-    data = _http_get_json(f"{base}/controls/{control_id}.json")
+    if not api_base:
+        if cache_path.exists():
+            return json.loads(cache_path.read_text())
+        raise RuntimeError(
+            f"SCF cache miss for {control_id} and SCF_API_BASE is unset. "
+            "Populate mappings/scf-cache/ or set SCF_API_BASE for online refresh."
+        )
+    data = _http_get_json(f"{api_base}/controls/{control_id}.json")
     compact = compact_control(data)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(compact, indent=2) + "\n")
@@ -88,12 +97,13 @@ def fetch_scf_control(
 def resolve_lab_control(
     entry: dict[str, Any],
     *,
-    base: str = DEFAULT_BASE,
+    base: str | None = None,
     use_cache: bool = True,
     offline: bool = False,
 ) -> dict[str, Any]:
     hubs: list[dict[str, Any]] = []
     bindings: dict[str, set[str]] = {k: set() for k in SCF_BINDING_KEYS}
+    api_base = base if base is not None else DEFAULT_BASE
 
     for hub_id in entry.get("scf_hubs") or []:
         try:
@@ -112,7 +122,7 @@ def resolve_lab_control(
                     )
                     continue
             else:
-                compact = fetch_scf_control(hub_id, base=base, use_cache=use_cache)
+                compact = fetch_scf_control(hub_id, base=api_base, use_cache=use_cache)
             hubs.append(compact)
             cw = compact.get("crosswalks") or {}
             for report_key, scf_key in SCF_BINDING_KEYS.items():
@@ -143,14 +153,15 @@ def build_satisfaction_report(
     base: str | None = None,
 ) -> dict[str, Any]:
     lab_map = lab_map or load_lab_map()
-    api_base = base or lab_map.get("scf_api_base") or DEFAULT_BASE
+    api_base = base if base is not None else (lab_map.get("scf_api_base") or DEFAULT_BASE)
     controls = [
-        resolve_lab_control(entry, base=api_base, offline=offline) for entry in lab_map["lab_controls"]
+        resolve_lab_control(entry, base=api_base or None, offline=offline)
+        for entry in lab_map["lab_controls"]
     ]
     return {
         "schema": "ai-grc.scf-satisfaction.v1",
         "attribution": lab_map.get("attribution"),
-        "scf_api_base": api_base,
+        "scf_api_base": api_base or None,
         "offline": offline,
         "frameworks": lab_map.get("frameworks"),
         "controls": controls,

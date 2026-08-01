@@ -1,6 +1,6 @@
 # SCF control mapper
 
-Maps lab `CTRL-*` controls through the [Secure Controls Framework](https://securecontrolsframework.com) static JSON API ([hackIDLE/scf-api](https://github.com/hackIDLE/scf-api) by ethanolivertroy) into:
+Maps lab `CTRL-*` controls through the [Secure Controls Framework](https://securecontrolsframework.com) crosswalk cache into:
 
 - **SOC 2** — AICPA TSC 2017 (`general-aicpa-tsc-2017`)
 - **NIST SP 800-53 Rev. 5** — `general-nist-800-53-r5-2`
@@ -14,15 +14,12 @@ Maps lab `CTRL-*` controls through the [Secure Controls Framework](https://secur
 ## Commands
 
 ```bash
-# Prefetch SCF hubs used by the lab (writes mappings/scf-cache/)
-PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs --force
-
-# Build full satisfaction report
-PYTHONPATH=. python3 -m practice.scf_mapper map
+# Offline map (uses mappings/scf-cache/)
+PYTHONPATH=. python3 -m practice.scf_mapper map --offline
 # → mappings/framework-satisfaction.json
 
-# Offline (cache only)
-PYTHONPATH=. python3 -m practice.scf_mapper map --offline
+# Optional online hub refresh (set SCF_API_BASE)
+PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs --force
 
 # One control
 PYTHONPATH=. python3 -m practice.scf_mapper show CTRL-AI-TRACE-001
@@ -31,4 +28,4 @@ PYTHONPATH=. python3 -m practice.scf_mapper show CTRL-AI-TRACE-001
 Curated hub list: `mappings/lab-control-scf.json`  
 Wiki: `wiki/scf-framework-mappings.md`
 
-Attribution footer on reports: SCF CC BY-ND 4.0.
+Attribution: SCF CC BY-ND 4.0 — see `docs/SCF-ATTRIBUTION.md`.

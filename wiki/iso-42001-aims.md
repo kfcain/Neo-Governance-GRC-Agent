@@ -21,7 +21,7 @@ ISO 42001 ≠ legal compliance with [[eu-ai-act-obligations]], but it produces m
 
 ## How this lab binds it
 
-SCF crosswalk: `general-iso-42001-2023` (via [hackIDLE/scf-api](https://github.com/hackIDLE/scf-api)).
+SCF crosswalk: `general-iso-42001-2023` (local SCF cache).
 
 ```text
 CTRL-* → SCF hubs (incl. AAT-*) → ISO 42001 clause / Annex A IDs

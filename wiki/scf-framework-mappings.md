@@ -1,6 +1,6 @@
 # SCF framework mappings — assess once, bind many
 
-Lab controls map through the [Secure Controls Framework](https://securecontrolsframework.com) using the public static JSON API: [hackIDLE/scf-api](https://github.com/hackIDLE/scf-api) (ethanolivertroy).
+Lab controls map through the [Secure Controls Framework](https://securecontrolsframework.com) using local crosswalk cache under `mappings/scf-cache/` (optional online refresh via `SCF_API_BASE`).
 
 **Attribution:** Control mappings provided by the Secure Controls Framework, licensed under CC BY-ND 4.0.
 
@@ -29,58 +29,23 @@ Lab CTRL-*  →  SCF hub(s)  →  SOC2 / 800-53 / FedRAMP Rev5 / ISO 42001 / NIS
          satisfy_how (detectors, packs, gates)
                  ↓
          FedRAMP 20x KSI + CR26 + AIUC-1 (overlays)
+                 ↓
+         Evidence lake run → Trust Center
 ```
 
 Assess the SCF hub **once**; bind many frameworks. Same spine as [[assess-once-comply-many]].
 
-AI-specific hubs come from the SCF **AAT** (AI & Autonomous Technologies) family so ISO 42001 and NIST AI RMF resolve with real clause/subcategory IDs — not empty shells.
-
-## Example: CTRL-AI-TRACE-001
-
-| Layer | Binding |
-|---|---|
-| SCF hubs | MON-01, MON-03, MON-06, **AAT-16**, **AAT-10.13** |
-| SOC 2 | CC7.2, CC7.3, PI1.4 |
-| 800-53 / FedRAMP Mod | AU-03, AU-12, SI-04, … |
-| ISO 42001 | A.6.2.6, A.9.4 (post-deployment / production monitoring) |
-| NIST AI RMF | MEASURE 2.4 / 2.6, MANAGE 4.1 |
-| 20x KSI | KSI-Logging-Continuous |
-| CR26 | Machine-readable ConMon evidence; CA-7 sharing pattern |
-| AIUC-1 | **E015** Log AI system activity |
-| How we satisfy | `practice/agent_tracer`, `practice/hf_traces`, Stage 5 required spans, hashed packs |
-
-## Example: CTRL-AI-TOOL-RISK-001
-
-| Layer | Binding |
-|---|---|
-| SCF hubs | IAC-20, NET-03, NET-12, **AAT-14**, **OPS-03** |
-| SOC 2 | CC6.x boundary / logical access criteria (via hubs) |
-| 800-53 | AC-03, SC-07 family refs via hubs |
-| ISO 42001 | A.6.2.x lifecycle + A.9 responsible use (via OPS-03 / AAT-14) |
-| NIST AI RMF | MAP 1.6 (requirements) |
-| 20x KSI | KSI-LeastPrivilege, KSI-NetworkBoundary |
-| CR26 | Fail-closed enforcement + durable deny evidence |
-| AIUC-1 | **D003** Restrict unsafe tool calls · **B006** Prevent unauthorized agent actions · **A008** Secrets |
-| How we satisfy | OPA tool graph, sandbox deny, `evidence/public/signed-failure/` |
-
-## Example: CTRL-CCM-OVERSIGHT-001
-
-| Layer | Binding |
-|---|---|
-| SCF hubs | CPL-02, MON-01, **GOV-05**, **AAT-01**, **AAT-10.13** |
-| 800-53 / FedRAMP | **CA-07** continuous monitoring |
-| ISO 42001 | 4.x / 5.x / 8.x AIMS context + leadership + operation (via AAT-01) |
-| NIST AI RMF | GOVERN 1.0 / 1.5, MEASURE 1.x / 4.x |
-| CR26 | RFC-0026-style ConMon expectations |
-| AIUC-1 | **C008** Monitor AI risk categories · **E011** Review internal processes |
-| How we satisfy | CCM board, funnel audit routing, `verify-assurance-graph.sh` |
+AI-specific hubs come from the SCF **AAT** (AI & Autonomous Technologies) family so ISO 42001 and NIST AI RMF resolve with real clause/subcategory IDs.
 
 ## Commands
 
 ```bash
-PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs --force
-PYTHONPATH=. python3 -m practice.scf_mapper map
+# Offline (default / CI)
 PYTHONPATH=. python3 -m practice.scf_mapper map --offline
+
+# Optional online refresh of hubs (requires SCF_API_BASE)
+PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs --force
+
 PYTHONPATH=. python3 -m practice.scf_mapper show CTRL-AI-PROMOTE-001
 ```
 
@@ -92,4 +57,4 @@ Artifacts:
 
 ## Related
 
-- [[iso-42001-aims]] · [[nist-ai-rmf]] · [[aiuc-1]] · [[fedramp-20x-ksi]] · [[assess-once-comply-many]] · [[grc-pipeline-alignment]] · [[ai-governance-spine]] · [[controls-as-code]]
+- [[iso-42001-aims]] · [[nist-ai-rmf]] · [[aiuc-1]] · [[evidence-lake]] · [[trust-center]] · [[fedramp-20x-ksi]] · [[assess-once-comply-many]]

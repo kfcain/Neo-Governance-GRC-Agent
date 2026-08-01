@@ -1,7 +1,7 @@
 {
   "schema": "ai-grc.scf-satisfaction.v1",
-  "attribution": "Control mappings provided by the Secure Controls Framework (https://securecontrolsframework.com), licensed under CC BY-ND 4.0. Served via ethanolivertroy/hackIDLE scf-api.",
-  "scf_api_base": "https://hackidle.github.io/scf-api/api",
+  "attribution": "Control mappings provided by the Secure Controls Framework (https://securecontrolsframework.com), licensed under CC BY-ND 4.0. Consumed via local SCF crosswalk cache.",
+  "scf_api_base": null,
   "offline": true,
   "frameworks": {
     "soc2_tsc_2017": {

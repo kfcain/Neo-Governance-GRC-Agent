@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build public evidence bundles (pass + signed-failure) for offline review.
-# Pattern adapted from jtflack-grc/grc-engineering-pipeline — custody for pass AND deny.
+# Pattern adapted from public GRC engineering pipeline patterns — custody for pass AND deny.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -159,7 +159,7 @@ preservation = {
     "lab_control": "CTRL-AI-TOOL-RISK-001",
     "message": "prod_shell / credential-adjacent MCP denied",
   },
-  "upstream_pattern": "https://github.com/jtflack-grc/grc-engineering-pipeline/tree/main/evidence/pull-request-gate/signed-failure",
+  "upstream_pattern": "in-lab signed-failure custody",
 }
 open("$FAIL_DIR/signed-failure-preservation.json", "w").write(json.dumps(preservation, indent=2) + "\n")
 PY
@@ -170,7 +170,7 @@ cat > "$PASS_DIR/ARTIFACT-PROVENANCE.md" <<'MD'
 Bundles Stage 5 pin-and-promote attestation + sandbox allow pack.
 Hash custody is offline-verifiable via `scripts/verify-assurance-graph.sh`.
 Production CI should Cosign-keyless-sign the same archive (OIDC), matching
-[grc-engineering-pipeline](https://github.com/jtflack-grc/grc-engineering-pipeline).
+grc-engineering-pipeline.
 MD
 
 cat > "$FAIL_DIR/README.md" <<'MD'
@@ -179,7 +179,7 @@ cat > "$FAIL_DIR/README.md" <<'MD'
 A **blocked** agent tool path still produces durable evidence.
 Sanitized archive + sha256 sidecar remain in git so proof outlives CI artifacts.
 
-Pattern: [grc-engineering-pipeline signed-failure](https://github.com/jtflack-grc/grc-engineering-pipeline/tree/main/evidence/pull-request-gate/signed-failure).
+Pattern: grc-engineering-pipeline signed-failure.
 MD
 
 echo "Built pass → $PASS_DIR"

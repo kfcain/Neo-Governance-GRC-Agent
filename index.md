@@ -1,4 +1,4 @@
-# AI GRC Governance Lab
+# Neo Governance GRC Agent
 
 A graph-backed learning system that ties **AI governance** and **agent tracing** into **GRC engineering** principles — mapped to the Plaid GRC Engineering role and the Zscaler Principal AI Security Specialist role, and grounded in Sourceline Academy + the GRC recovery lab.
 
@@ -17,7 +17,9 @@ A graph-backed learning system that ties **AI governance** and **agent tracing**
 - [[assess-once-comply-many]]
 - [[fedramp-20x-ksi]]
 - [[scf-framework-mappings]] — SOC2 · 800-53 · FedRAMP · ISO 42001 · NIST AI RMF · AIUC-1 · 20x KSI · CR26
-- [[cloudgrc-incorporation]] — networkbm Cloud-GRC-tool as multi-cloud posture connector
+- [[evidence-lake]] — hashed evidence backend + scheduled collectors
+- [[trust-center]] — public persistence + control/KSI/framework view
+- [[cloudgrc-incorporation]] — multi-cloud posture collector as signal connector
 
 ### AI Governance
 - [[ai-governance-spine]]
@@ -43,16 +45,15 @@ A graph-backed learning system that ties **AI governance** and **agent tracing**
 - [[practice-tprm-vendor-packet]]
 - [[aws-lab-environment]]
 - [[graph-engineering-method]]
-- [[upstream-capability-map]] — Codeman, GRC pipeline, ControlBot, Graphify, Braintrust, MS skills → fork/use map
-- [[grc-pipeline-alignment]] — public proof parity with jtflack-grc/grc-engineering-pipeline
+- [[upstream-capability-map]] — absorbed capability patterns (no external repo callouts)
+- [[grc-pipeline-alignment]] — public proof parity with GRC engineering pipeline patterns
 - [[hf-agent-trace-governance]] — Hugging Face OTel traces → redact / span coverage / tool-risk evidence
 - [[five-stages-northstar]] — Sourceline quiz end-to-end with real tf/rego/ci/agent hashes
 - Capability boards (tldraw): [[capability-boards]] · `boards/` → `npm run dev` · companion `docs/program-operating-model.md`
 - [[ai-governance-engine]] — campaign-shaped agent flows + secure deploy (board 9)
-- [[agent-sdlc-best-practices]] — Anthropic-style pin/handoff/evals + stacked PR release layers · `sandbox/agent-job/`
+- [[agent-sdlc-best-practices]] — pin/handoff/evals + stacked PR release layers · `sandbox/agent-job/`
 - [[multicloud-agents-control-planes]] — AWS/Azure/GCP investigation bus · ZTNA · CSPM · DLP × agents
-- **Sourceline site:** `academy/` → `npm run dev` (port 5180) · `#/scenario` · https://sourceline-ai-grc.vercel.app
-
+- **Sourceline site:** `academy/` → `npm run dev` (port 5180) · `#/trust` · `#/scenario` · https://sourceline-ai-grc.vercel.app
 
 ### Prior Art Bridges
 - [[sourceline-bridge]]
