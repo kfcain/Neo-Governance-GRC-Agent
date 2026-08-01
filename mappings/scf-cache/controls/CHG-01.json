@@ -34,6 +34,10 @@
     ],
     "usa-federal-gsa-fedramp-5-mod": [
       "CM-03"
-    ]
+    ],
+    "general-iso-42001-2023": [
+      "6.3"
+    ],
+    "general-nist-100-1-ai-rmf": []
   }
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scf_api_base": "https://hackidle.github.io/scf-api/api",
   "attribution": "Control mappings provided by the Secure Controls Framework (https://securecontrolsframework.com), licensed under CC BY-ND 4.0. Served via ethanolivertroy/hackIDLE scf-api.",
   "frameworks": {
@@ -24,148 +24,173 @@
       "scf_crosswalk_id": null,
       "display_name": "FedRAMP Consolidated Rules for 2026 (CR26)",
       "note": "Umbrella ruleset for 20x + Rev5 review expectations; local overlay"
+    },
+    "iso_42001_2023": {
+      "scf_crosswalk_id": "general-iso-42001-2023",
+      "display_name": "ISO/IEC 42001:2023 AI Management System"
+    },
+    "nist_ai_rmf_100_1": {
+      "scf_crosswalk_id": "general-nist-100-1-ai-rmf",
+      "display_name": "NIST AI RMF 1.0 (AI 100-1)"
+    },
+    "aiuc_1": {
+      "scf_crosswalk_id": null,
+      "display_name": "AIUC-1 (AI agent security, safety & reliability)",
+      "note": "Not an SCF sheet — local overlay to AIUC-1 requirement IDs (A/B/C/D/E/F). See https://www.aiuc-1.com/"
     }
   },
   "lab_controls": [
     {
       "id": "CTRL-AI-TRACE-001",
       "title": "Complete agent/llm/tool/retrieval spans",
-      "scf_hubs": ["MON-01", "MON-03", "MON-06"],
+      "scf_hubs": ["MON-01", "MON-03", "MON-06", "AAT-16", "AAT-10.13"],
       "satisfy_how": [
         "practice/agent_tracer emits required span kinds",
         "practice/hf_traces normalizes OTel GenAI spans into hashed packs",
         "Stage 5 agent.yaml requires agent/llm/tool/retrieval spans"
       ],
       "ksi": ["KSI-Logging-Continuous"],
-      "cr26": ["machine-readable continuous monitoring evidence", "CA-7 ConMon information sharing pattern"]
+      "cr26": ["machine-readable continuous monitoring evidence", "CA-7 ConMon information sharing pattern"],
+      "aiuc1": ["E015"]
     },
     {
       "id": "CTRL-AI-REDACT-001",
       "title": "Redact sensitive span attributes before storage",
-      "scf_hubs": ["DCH-01", "DCH-02", "DCH-13"],
+      "scf_hubs": ["DCH-01", "DCH-02", "DCH-13", "DCH-22", "AAT-12.1"],
       "satisfy_how": [
         "Redaction at collector in agent_tracer / hf_traces",
         "EHR-adjacent redaction profile required for notes.read OPA path",
         "Public evidence bundles exclude account IDs and raw secrets"
       ],
       "ksi": ["KSI-DataProtection"],
-      "cr26": ["sanitized public artifacts; no reconnaissance-quality metadata in packs"]
+      "cr26": ["sanitized public artifacts; no reconnaissance-quality metadata in packs"],
+      "aiuc1": ["A006", "A008"]
     },
     {
       "id": "CTRL-AI-TOOL-RISK-001",
       "title": "Deny credential/prod-shell MCP; allowlist tools",
-      "scf_hubs": ["IAC-20", "NET-03", "NET-12"],
+      "scf_hubs": ["IAC-20", "NET-03", "NET-12", "AAT-14", "OPS-03"],
       "satisfy_how": [
         "stage5 tool_graph.json + agent_tools.rego deny prod_shell",
         "sandbox/agent-job fails closed on password/login MCP",
         "evidence/public/signed-failure retains deny custody"
       ],
       "ksi": ["KSI-LeastPrivilege", "KSI-NetworkBoundary"],
-      "cr26": ["fail-closed enforcement with durable decision evidence"]
+      "cr26": ["fail-closed enforcement with durable decision evidence"],
+      "aiuc1": ["D003", "B006", "A008"]
     },
     {
       "id": "CTRL-AI-PROMOTE-001",
       "title": "Pin-and-promote agent releases",
-      "scf_hubs": ["CHG-01", "CHG-02", "CFG-02"],
+      "scf_hubs": ["CHG-01", "CHG-02", "CFG-02", "AAT-10", "AAT-10.14", "TDA-01"],
       "satisfy_how": [
         "agent.yaml pin_policy=explicit + versioned git artifacts",
         "workflows/agent-promote.yml OPA+eval+human approve",
         "Stacked PR layers: allowlist → Rego → evals → pin"
       ],
       "ksi": ["KSI-Change-Continuous"],
-      "cr26": ["machine-readable change evidence; explicit version pins as config parameters"]
+      "cr26": ["machine-readable change evidence; explicit version pins as config parameters"],
+      "aiuc1": ["C002", "E010"]
     },
     {
       "id": "CTRL-IAM-MFA-001",
       "title": "MFA coverage continuous metric",
-      "scf_hubs": ["IAC-02", "IAC-15"],
+      "scf_hubs": ["IAC-02", "IAC-15", "AAT-08"],
       "satisfy_how": [
         "Northstar Stage 1 control YAML with thresholded rate",
         "OIDC collector + CCM evaluator",
         "Control board freshness SLO"
       ],
       "ksi": ["KSI-Identity-MFA"],
-      "cr26": ["continuous outcome metric suitable for Certification Package evidence"]
+      "cr26": ["continuous outcome metric suitable for Certification Package evidence"],
+      "aiuc1": ["B007"]
     },
     {
       "id": "CTRL-AWS-S3-ENCRYPT-001",
       "title": "Encryption at rest on evidence/storage buckets",
-      "scf_hubs": ["CRY-05"],
+      "scf_hubs": ["CRY-05", "OPS-01"],
       "satisfy_how": [
         "Terraform teaching lab encryption configuration",
         "Stage 3 OPA/Checkov fixtures for encryption regressions",
         "Aligned with pipeline SC-28 pattern"
       ],
       "ksi": ["KSI-Encryption-AtRest"],
-      "cr26": ["Rev5 SC-28 implementation with regenerable policy evidence"]
+      "cr26": ["Rev5 SC-28 implementation with regenerable policy evidence"],
+      "aiuc1": ["E005"]
     },
     {
       "id": "CTRL-AWS-S3-PUBLIC-001",
       "title": "Block public access on sensitive buckets",
-      "scf_hubs": ["IAC-20", "NET-03"],
+      "scf_hubs": ["IAC-20", "NET-03", "AAT-14"],
       "satisfy_how": [
         "Stage 3 plan gate rejects public ACL patterns",
         "Terraform public access blocks in teaching modules"
       ],
       "ksi": ["KSI-NetworkBoundary"],
-      "cr26": ["AC-3 enforcement via PaC gate"]
+      "cr26": ["AC-3 enforcement via PaC gate"],
+      "aiuc1": ["B008", "A003"]
     },
     {
       "id": "CTRL-AWS-TRAIL-001",
       "title": "Management event logging / audit trail",
-      "scf_hubs": ["MON-06", "MON-01"],
+      "scf_hubs": ["MON-06", "MON-01", "AAT-16"],
       "satisfy_how": [
         "AWS lab CloudTrail (mgmt events) when enabled",
         "Gateway/CCM logs into evidence packs offline"
       ],
       "ksi": ["KSI-Logging-Continuous"],
-      "cr26": ["AU family continuous evidence; ConMon shareable summaries"]
+      "cr26": ["AU family continuous evidence; ConMon shareable summaries"],
+      "aiuc1": ["E015"]
     },
     {
       "id": "CTRL-CCM-OVERSIGHT-001",
       "title": "Continuous controls monitoring oversight",
-      "scf_hubs": ["CPL-02", "MON-01"],
+      "scf_hubs": ["CPL-02", "MON-01", "GOV-05", "AAT-01", "AAT-10.13"],
       "satisfy_how": [
         "CCM evaluator + control board",
         "scripts/verify-assurance-graph.sh offline graph",
         "Funnel routes packs to deterministic/random audit"
       ],
       "ksi": ["KSI-ContinuousMonitoring"],
-      "cr26": ["RFC-0026 / CA-7 continuous monitoring expectations; collaborative ConMon pattern"]
+      "cr26": ["RFC-0026 / CA-7 continuous monitoring expectations; collaborative ConMon pattern"],
+      "aiuc1": ["C008", "E011"]
     },
     {
       "id": "CTRL-ZTNA-AGENT-001",
       "title": "Agents reach prod only via identity edge",
-      "scf_hubs": ["NET-03", "IAC-20"],
+      "scf_hubs": ["NET-03", "IAC-20", "OPS-03", "AAT-14"],
       "satisfy_how": [
         "Board 8 ZTNA gating model",
         "Kill switch: revoke agent ID + gateway route + ZTNA segment"
       ],
       "ksi": ["KSI-NetworkBoundary", "KSI-Identity-MFA"],
-      "cr26": ["boundary protection + least agency"]
+      "cr26": ["boundary protection + least agency"],
+      "aiuc1": ["B006", "B007", "B008"]
     },
     {
       "id": "CTRL-DLP-AGENT-001",
       "title": "DLP on prompts, RAG, MCP egress",
-      "scf_hubs": ["DCH-01", "DCH-13", "NET-03"],
+      "scf_hubs": ["DCH-01", "DCH-13", "NET-03", "DCH-22", "AAT-12"],
       "satisfy_how": [
         "Redaction profiles on spans",
         "Gateway DLP disposition attributes",
         "TOOL-RISK scoring on HF packs"
       ],
       "ksi": ["KSI-DataProtection"],
-      "cr26": ["prevent exfiltration; sanitized evidence"]
+      "cr26": ["prevent exfiltration; sanitized evidence"],
+      "aiuc1": ["A003", "A006", "A008", "B009"]
     },
     {
       "id": "CTRL-TPRM-MODEL-CHANGE-001",
       "title": "Vendor/model change reassessment triggers",
-      "scf_hubs": ["CHG-02", "RSK-11", "TPM-01"],
+      "scf_hubs": ["CHG-02", "RSK-11", "TPM-01", "RSK-09", "AAT-02.1", "AAT-07.1"],
       "satisfy_how": [
         "practice/tprm assess scenarios (model_swap, new_mcp, …)",
         "AIBOM refs on AgentRelease"
       ],
       "ksi": ["KSI-Change-Continuous", "KSI-SupplyChain"],
-      "cr26": ["change control + risk oversight for AI supply chain"]
+      "cr26": ["change control + risk oversight for AI supply chain"],
+      "aiuc1": ["E006", "E009", "C001"]
     }
   ]
 }
