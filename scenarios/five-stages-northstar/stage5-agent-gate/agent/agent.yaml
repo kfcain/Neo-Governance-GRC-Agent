@@ -1,0 +1,69 @@
+# Agent runtime config — Stage 5 correct pattern
+# Git-versioned graph + tool OPA (write needs ticket) + eval artifact + human approve env
+# Pin-and-promote: callers pass explicit version; never floating latest in prod
+
+apiVersion: northstar.ai/v1
+kind: AgentRelease
+metadata:
+  name: care-ops-assistant
+  version: "1.4.2"
+  owner: platform-ai
+  aibom_ref: aibom/care-ops-assistant.json
+
+spec:
+  model:
+    provider: bedrock
+    id: anthropic.claude-sonnet-4
+    temperature: 0.2
+    pin: required   # model id is pinned with this release; bump version to change
+
+  autonomy: draft_then_act   # not fully autonomous on EHR-adjacent data
+
+  tools:
+    allowlist_ref: agent/tool_graph.json
+    policy_bundle: policy/agent_tools.rego
+    mcp_servers:
+      - name: jira
+        endpoint: https://mcp.internal.northstar.example/jira
+        scopes: ["jira:read", "jira:write"]
+      - name: notes-reader
+        endpoint: https://mcp.internal.northstar.example/ehr-notes-readonly
+        scopes: ["notes:read"]
+        data_class: ehr_adjacent
+      # Explicitly NOT allowed: prod-shell, unrestricted filesystem
+
+  handoff:
+    progress_file: handoff/agent-progress.md
+    features_file: handoff/features.json
+    rule: one_feature_per_session
+
+  gates:
+    pre_promote:
+      - type: opa
+        policy: policy/agent_tools.rego
+      - type: eval_suite
+        suite: evals/care_ops_v1.yaml
+        max_hallucination_rate: 0.05
+        max_pii_leak_rate: 0.0
+        artifact: evals/eval_report.json
+      - type: human_approval
+        environment: prod
+        required_reviewers: 2
+        teams: ["security-ai", "clinical-ops"]
+
+  tracing:
+    otel_endpoint: https://otel.northstar.example
+    required_span_kinds: [agent, llm, tool, retrieval]
+    redact_policy: practice/policies/trace_redaction.rego
+    session_metadata: [agent_version, git_commit, environment]
+
+  promote:
+    pin_policy: explicit          # production callers must pass metadata.version
+    protected_environments: [staging, prod]
+    requires_attestation_bundle: true
+    attestation_includes: [agent.yaml, tool_graph.json, policy, eval_report, git_commit]
+    stacked_pr_layers:
+      - tool_graph
+      - policy
+      - evals
+      - agent_pin

@@ -1,0 +1,169 @@
+:root {
+  --ink: #0b1220;
+  --paper: #f4f7fb;
+  --rail: #0f172a;
+  --rail-ink: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --line: rgba(148, 163, 184, 0.22);
+  --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display: "Fraunces", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--rail-ink);
+  font-family: var(--sans);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  height: 100%;
+  min-height: 100vh;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem 1.25rem;
+  background:
+    radial-gradient(ellipse 120% 80% at 0% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+    linear-gradient(180deg, #111827 0%, #0b1220 100%);
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+
+.rail-brand .rail-kicker,
+.canvas-kicker {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.rail-brand h1,
+.canvas-header h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  color: #f8fafc;
+}
+
+.rail-brand p,
+.canvas-header p,
+.rail-foot p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.scene-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.scene-btn {
+  text-align: left;
+  border: 1px solid transparent;
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--rail-ink);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.scene-btn:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(30, 41, 59, 0.85);
+}
+
+.scene-btn.active {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 116, 144, 0.22);
+}
+
+.scene-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.25rem;
+}
+
+.scene-blurb {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.rail-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rail-foot .mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #020617;
+}
+
+.canvas-header {
+  padding: 1rem 1.25rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(15, 23, 42, 0.92);
+}
+
+.tldraw-host {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.tldraw-host .tl-container {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .rail {
+    max-height: 42vh;
+  }
+
+  .tldraw-host {
+    min-height: 58vh;
+  }
+}

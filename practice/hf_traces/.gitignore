@@ -1,0 +1,4 @@
+cache/
+samples/sample_rows.json
+__pycache__/
+*.pyc

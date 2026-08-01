@@ -1,0 +1,24 @@
+{
+  "id": "CTRL-AI-PROMOTE-001",
+  "title": "Pin-and-promote agent releases with attestation",
+  "baseline": {
+    "pin_policy": "explicit",
+    "requires_attestation": true,
+    "human_approvers_prod": 2
+  },
+  "detectors": [
+    {"type": "promote_workflow", "workflow": "workflows/agent-promote.yml"},
+    {"type": "eval_gate", "artifact": "evals/eval_report.json"}
+  ],
+  "evidence": {
+    "artifacts": ["attestation.sha256", "agent.yaml", "tool_graph.json"]
+  },
+  "scf_hubs": ["CHG-01", "CHG-02", "CFG-02"],
+  "bindings": [
+    {"framework": "SOC2", "refs": ["CC8.1"], "via_scf": true},
+    {"framework": "NIST-800-53-R5", "refs": ["CM-03", "CM-06"], "via_scf": true},
+    {"framework": "FedRAMP-Rev5-Mod", "refs": ["CM-03", "CM-06"], "via_scf": true},
+    {"framework": "FedRAMP-20x-KSI", "refs": ["KSI-Change-Continuous"]},
+    {"framework": "FedRAMP-CR26", "refs": ["machine-readable-change-evidence"]}
+  ]
+}

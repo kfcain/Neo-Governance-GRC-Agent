@@ -1,0 +1,34 @@
+{
+  "pack_id": "CTRL-IAM-MFA-001-2026-07-31T053058Z",
+  "control_id": "CTRL-IAM-MFA-001",
+  "artifacts": [
+    {
+      "name": "measurement.json",
+      "sha256": "ab4c1e8a6e3614f0d961ffbf6d9d45979d5ddaa0e171adfce6a293ac4e78de25",
+      "content_type": "application/json"
+    }
+  ],
+  "bindings": [
+    {
+      "framework": "SOC2",
+      "refs": [
+        "CC6.1",
+        "CC6.6"
+      ]
+    },
+    {
+      "framework": "ISO-27001",
+      "refs": [
+        "A.8.5"
+      ]
+    }
+  ],
+  "custody": {
+    "writer_role": "arn:aws:iam::111122223333:role/ccm-okta-mfa-github",
+    "destination": "s3://northstar-ccm-evidence-prod/CTRL-IAM-MFA-001/",
+    "encryption": "aws:kms"
+  },
+  "result": "pass",
+  "rate": 0.99,
+  "pack_sha256": "e634ed6e02015ac58724adc0b24aa48610bd9b5d0f7cc27fd3242b6870d2c22b"
+}

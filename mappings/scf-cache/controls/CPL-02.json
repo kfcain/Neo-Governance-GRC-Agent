@@ -1,0 +1,37 @@
+{
+  "control_id": "CPL-02",
+  "title": "Security, Compliance & Resilience Controls Oversight",
+  "family": "CPL",
+  "description": "Mechanisms exist to provide a security, compliance and resilience controls oversight function that reports to the organization's executive leadership.",
+  "scf_question": "Does the organization provide a security, compliance and resilience controls oversight function that reports to the organization's executive leadership?",
+  "evidence_requests": [
+    "E-CPL-07",
+    "E-CPL-09",
+    "E-GOV-04",
+    "E-GOV-05",
+    "E-GOV-06",
+    "E-GOV-13",
+    "E-RSK-03"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC1.1",
+      "CC1.1-POF3",
+      "CC2.2",
+      "CC2.3",
+      "CC4.2-POF1",
+      "CC4.2-POF2",
+      "CC4.2-POF3"
+    ],
+    "general-nist-800-53-r5-2": [
+      "CA-07",
+      "CA-07(01)",
+      "PM-14"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "CA-07",
+      "CA-07(01)",
+      "PM-14"
+    ]
+  }
+}

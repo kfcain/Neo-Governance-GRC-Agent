@@ -1,0 +1,34 @@
+{
+  "control_id": "NET-12",
+  "title": "Safeguarding Data Over Open Networks",
+  "family": "NET",
+  "description": "Cryptographic mechanisms exist to implement strong cryptography and security protocols to safeguard sensitive/regulated data during transmission over open, public networks.",
+  "scf_question": "Are cryptographic mechanisms utilized to implement strong cryptography and security protocols to safeguard sensitive/regulated data during transmission over open, public networks?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.6",
+      "CC6.6-POF2"
+    ],
+    "general-nist-800-53-r5-2": [
+      "AC-02",
+      "AC-03",
+      "AC-05",
+      "SI-03",
+      "SI-04",
+      "SI-05",
+      "SI-07",
+      "SI-10"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "AC-02",
+      "AC-03",
+      "AC-05",
+      "SI-03",
+      "SI-04",
+      "SI-05",
+      "SI-07",
+      "SI-10"
+    ]
+  }
+}

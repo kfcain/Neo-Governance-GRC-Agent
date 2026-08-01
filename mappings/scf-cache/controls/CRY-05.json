@@ -1,0 +1,29 @@
+{
+  "control_id": "CRY-05",
+  "title": "Encrypting Data At Rest",
+  "family": "CRY",
+  "description": "Cryptographic mechanisms exist to prevent unauthorized disclosure of data at rest.",
+  "scf_question": "Are cryptographic mechanisms utilized to prevent unauthorized disclosure of data at rest?",
+  "evidence_requests": [
+    "E-CRY-01"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.1",
+      "CC6.1-POF10",
+      "CC6.7",
+      "CC6.7-POF2",
+      "CC6.7-POF3"
+    ],
+    "general-nist-800-53-r5-2": [
+      "SC-13",
+      "SC-28",
+      "SC-28(01)"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "SC-13",
+      "SC-28",
+      "SC-28(01)"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "CTRL-TPRM-ESCALATION-001",
+  "title": "Modality, autonomy, or model drift triggers named escalation owner",
+  "baseline": {
+    "require_escalation_owner": true,
+    "triggers": ["model_swap", "modality_expand", "autonomy_increase", "hallucination_regression", "new_subprocessor"]
+  },
+  "bindings": [
+    {"framework": "ISO-42001", "refs": ["A.3", "A.10", "Clause.10"]},
+    {"framework": "NIST-AI-RMF", "refs": ["GOVERN-2", "MANAGE-4"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.14", "Art.26"]},
+    {"framework": "SOC2", "refs": ["CC2.2"]}
+  ]
+}

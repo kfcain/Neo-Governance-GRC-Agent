@@ -1,0 +1,23 @@
+{
+  "id": "CTRL-AI-TOOL-RISK-001",
+  "title": "Deny credential/prod-shell MCP; enforce tool allowlist",
+  "baseline": {
+    "denied_tools": ["tool.prod_shell", "show_account_passwords", "__login"],
+    "allowlist_required": true
+  },
+  "detectors": [
+    {"type": "opa_tool_policy", "policy": "stage5-agent-gate/policy/agent_tools.rego"},
+    {"type": "sandbox_job", "harness": "sandbox/agent-job"}
+  ],
+  "evidence": {
+    "artifacts": ["tool_graph.json", "signed-failure/generated-evidence.tar.gz"]
+  },
+  "scf_hubs": ["IAC-20", "NET-03", "NET-12"],
+  "bindings": [
+    {"framework": "SOC2", "refs": ["CC6.1", "CC6.6"], "via_scf": true},
+    {"framework": "NIST-800-53-R5", "refs": ["AC-03", "SC-07"], "via_scf": true},
+    {"framework": "FedRAMP-Rev5-Mod", "refs": ["AC-03", "SC-07"], "via_scf": true},
+    {"framework": "FedRAMP-20x-KSI", "refs": ["KSI-LeastPrivilege", "KSI-NetworkBoundary"]},
+    {"framework": "FedRAMP-CR26", "refs": ["fail-closed-durable-deny-evidence"]}
+  ]
+}

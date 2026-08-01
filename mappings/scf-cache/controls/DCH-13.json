@@ -1,0 +1,19 @@
+{
+  "control_id": "DCH-13",
+  "title": "Use of External Technology Assets, Applications and/or Services (TAAS)",
+  "family": "DCH",
+  "description": "Mechanisms exist to govern how external parties, including Technology Assets, Applications and/or Services (TAAS), are used to securely store, process and transmit data.",
+  "scf_question": "Does the organization govern how external parties, including Technology Assets, Applications and/or Services (TAAS), are used to securely store, process and transmit data?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.7"
+    ],
+    "general-nist-800-53-r5-2": [
+      "AC-20"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "AC-20"
+    ]
+  }
+}

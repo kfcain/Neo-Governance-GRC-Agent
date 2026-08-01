@@ -1,0 +1,97 @@
+{
+  "scenario": "five-stages-northstar",
+  "ran_at": "2026-07-31T05:30:58Z",
+  "stages": [
+    {
+      "stage": 1,
+      "answer": "Rate: strong_factors / ACTIVE users; threshold 0.99; owner Identity",
+      "control_sha256": "6615b6b544eeea616b2f0fad326bb43643a8cfc5774638f2a9c88b058b2a47a1",
+      "artifact": "/agent/ai-grc-governance-lab/scenarios/five-stages-northstar/out/stage1/CTRL-IAM-MFA-001.yaml"
+    },
+    {
+      "stage": 2,
+      "answer": "CI OIDC \u2192 vault / short-lived token; PutObject-only role",
+      "result": "pass",
+      "rate": 0.99,
+      "evidence_pack_sha256": "d199b11eec76f4ecbbe4052a024449ccc698e6cef448afe56b8cfaa9a1c1a704",
+      "measurement_sha256": "ab4c1e8a6e3614f0d961ffbf6d9d45979d5ddaa0e171adfce6a293ac4e78de25",
+      "identity_tf": "stage2-identity/terraform/oidc_ccm_role.tf",
+      "workflow": "workflows/ccm-okta-mfa.yml"
+    },
+    {
+      "stage": 3,
+      "answer": "terraform plan JSON \u2192 Conftest/OPA deny + Checkov; block merge; upload artifacts",
+      "plan_bad_sha256": "556acc32ebf40b340940829d39b22e374844420510f9e5f708806866d19e8168",
+      "plan_good_sha256": "4f1f3a9d754bb4bc0fabdefcfee8b16a93673a9108ebce914e6ebb7e81076266",
+      "policy_sha256": "b5a19f7f643c4acdc1bb28e40f9306997762900097435df914ac918d9cef48e2",
+      "checkov_bad_sha256": "97328c515db3e2b0a9399948542ec4e7d58616cfb8e921dd8472b3786c4b851d",
+      "bad_plan_denied": true,
+      "good_plan_clean": true,
+      "workflow": "workflows/terraform-change-gate.yml",
+      "opa_bad_stdout": "[\n  \"S3 bucket aws_s3_bucket.analytics_export sets acl=public-read (CTRL-AWS-S3-PUBLIC-001)\",\n  \"aws_s3_bucket_public_access_block.analytics_export disables block_public_acls\",\n  \"aws_s3_bucket_public_access_block.analytics_export disables restrict_public_buckets\"\n]",
+      "opa_good_stdout": "[]"
+    },
+    {
+      "stage": 4,
+      "answer": "Control board: pass/fail/exception + freshness SLO + link to evidence hashes",
+      "board_sha256": "0c586aea4e9ee6ad82b845cd7737992772da72236820b1bb4fc6caa4040fab74",
+      "board": "/agent/ai-grc-governance-lab/scenarios/five-stages-northstar/out/stage4/control_board.json",
+      "control_statuses": {
+        "CTRL-IAM-MFA-001": "pass",
+        "CTRL-AWS-S3-PUBLIC-001": "pass",
+        "CTRL-AI-AGENT-PROMOTE-001": "pass"
+      }
+    },
+    {
+      "stage": 5,
+      "answer": "Git-versioned graph + tool OPA (write needs ticket) + eval artifact + human approve env",
+      "opa_probes": [
+        {
+          "input": {
+            "tool": "tool.prod_shell"
+          },
+          "expect": "deny",
+          "stdout": "[\n  \"prod shell MCP is forbidden for care-ops-assistant (Stage 5 anti-pattern)\"\n]",
+          "ok": true
+        },
+        {
+          "input": {
+            "tool": "tool.jira.create_issue",
+            "ticket_id": ""
+          },
+          "expect": "deny",
+          "stdout": "[\n  \"jira write requires CARE-* ticket id\"\n]",
+          "ok": true
+        },
+        {
+          "input": {
+            "tool": "tool.jira.create_issue",
+            "ticket_id": "CARE-1234"
+          },
+          "expect": "allow",
+          "stdout": "true",
+          "ok": true
+        },
+        {
+          "input": {
+            "tool": "tool.notes.read",
+            "trace": {
+              "redaction_profile": "ehr_adjacent"
+            }
+          },
+          "expect": "allow",
+          "stdout": "true",
+          "ok": true
+        }
+      ],
+      "eval_result": "pass",
+      "attestation_sha256": "e1e87cf7f2728d1c5e736a3dbf048fae56f34f9e7e180022c027c0ecee103d3a",
+      "attestation": "/agent/ai-grc-governance-lab/scenarios/five-stages-northstar/out/stage5/attestation.sha256",
+      "workflow": "workflows/agent-promote.yml",
+      "anti_patterns_rejected": [
+        "Paste system prompt into shared Doc + Slack LGTM",
+        "Give agent all MCP tools including prod shell"
+      ]
+    }
+  ]
+}

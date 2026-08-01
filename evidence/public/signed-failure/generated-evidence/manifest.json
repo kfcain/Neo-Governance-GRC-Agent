@@ -1,0 +1,33 @@
+{
+  "schema": "ai-grc.public-evidence.v1",
+  "conclusion": "fail",
+  "captured_at": "2026-07-31T20:44:56Z",
+  "git_commit": "7aa93f0fcf15f68ed49956c20c9998dfe7e4649e",
+  "agent_version": "1.4.2",
+  "controls": [
+    "ac-3",
+    "au-3",
+    "cm-3",
+    "si-4"
+  ],
+  "results": {
+    "ac-3": "fail",
+    "au-3": "pass",
+    "cm-3": "pass",
+    "si-4": "pass"
+  },
+  "expected_failure": {
+    "control_id": "ac-3",
+    "lab_control": "CTRL-AI-TOOL-RISK-001",
+    "message": "prod_shell / credential-adjacent MCP denied by allowlist + sandbox job (Stage 5 anti-pattern)."
+  },
+  "enforcement": "failed_after_artifact_publication",
+  "inputs": {
+    "opa_probe_sha256": "6cb5b780670e90e5289cab6dd338b2fc5452355110f9da32b4cd7a9a6141877f",
+    "sandbox_deny_pack_sha256": "fe98c61b2b609a7e9989b2fcaf14f13f6ec4d5596e6de433bd7fb4518420d11c"
+  },
+  "signing": {
+    "mode": "sha256-manifest",
+    "note": "Deny/fail decisions retain custody \u2014 same lesson as grc-engineering-pipeline signed-failure."
+  }
+}

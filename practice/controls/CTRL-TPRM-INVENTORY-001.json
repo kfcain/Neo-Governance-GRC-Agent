@@ -1,0 +1,20 @@
+{
+  "id": "CTRL-TPRM-INVENTORY-001",
+  "title": "Production AI paths have a current AIBOM with model/provider/modality",
+  "baseline": {
+    "required_fields": [
+      "vendor_id",
+      "models",
+      "modalities",
+      "subprocessors",
+      "autonomy_level",
+      "owners"
+    ]
+  },
+  "bindings": [
+    {"framework": "ISO-42001", "refs": ["A.10", "A.4"]},
+    {"framework": "NIST-AI-RMF", "refs": ["GOVERN-6", "MAP-4"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.25"]},
+    {"framework": "SOC2", "refs": ["CC9.2"]}
+  ]
+}

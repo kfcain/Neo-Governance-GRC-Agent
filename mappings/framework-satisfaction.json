@@ -1,0 +1,1472 @@
+{
+  "schema": "ai-grc.scf-satisfaction.v1",
+  "attribution": "Control mappings provided by the Secure Controls Framework (https://securecontrolsframework.com), licensed under CC BY-ND 4.0. Served via ethanolivertroy/hackIDLE scf-api.",
+  "scf_api_base": "https://hackidle.github.io/scf-api/api",
+  "offline": true,
+  "frameworks": {
+    "soc2_tsc_2017": {
+      "scf_crosswalk_id": "general-aicpa-tsc-2017",
+      "display_name": "AICPA Trust Services Criteria (2017) / SOC 2"
+    },
+    "nist_800_53_r5": {
+      "scf_crosswalk_id": "general-nist-800-53-r5-2",
+      "display_name": "NIST SP 800-53 Rev. 5.2"
+    },
+    "fedramp_rev5_mod": {
+      "scf_crosswalk_id": "usa-federal-gsa-fedramp-5-mod",
+      "display_name": "FedRAMP Rev5 Moderate baseline (via SCF)"
+    },
+    "fedramp_20x_ksi": {
+      "scf_crosswalk_id": null,
+      "display_name": "FedRAMP 20x Key Security Indicators",
+      "note": "Not an SCF sheet \u2014 local overlay keyed to machine-readable outcomes"
+    },
+    "fedramp_cr26": {
+      "scf_crosswalk_id": null,
+      "display_name": "FedRAMP Consolidated Rules for 2026 (CR26)",
+      "note": "Umbrella ruleset for 20x + Rev5 review expectations; local overlay"
+    }
+  },
+  "controls": [
+    {
+      "lab_control": "CTRL-AI-TRACE-001",
+      "title": "Complete agent/llm/tool/retrieval spans",
+      "scf_hubs": [
+        {
+          "control_id": "MON-01",
+          "title": "Continuous Monitoring",
+          "family": "MON",
+          "description": "Mechanisms exist to facilitate the implementation of enterprise-wide monitoring controls.",
+          "scf_question": "Does the organization facilitate the implementation of enterprise-wide monitoring controls?",
+          "evidence_requests": [
+            "E-MON-01",
+            "E-MON-06",
+            "E-MON-07"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC7.2",
+              "CC7.2-POF1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AU-01",
+              "PM-31",
+              "SI-04"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AU-01",
+              "SI-04"
+            ]
+          }
+        },
+        {
+          "control_id": "MON-03",
+          "title": "Content of Event Logs",
+          "family": "MON",
+          "description": "Mechanisms exist to configure Technology Assets, Applications and/or Services (TAAS) to produce event logs that contain sufficient information to, at a minimum:\n(1) Establish what type of event occurred;\n(2) When (date and time) the event occurred;\n(3) Where the event occurred;\n(4) The source of the event;\n(5) The outcome (success or failure) of the event; and \n(6) The identity of any user/subject associated with the event.",
+          "scf_question": "Does the organization configure Technology Assets, Applications and/or Services (TAAS) to produce event logs that contain sufficient information to, at a minimum:\n (1) Establish what type of event occurred;\n (2) When (date and time) the event occurred;\n (3) Where the event occurred;\n (4) The source of the event;\n (5) The outcome (success or failure) of the event; and \n (6) The identity of any user/subject associated with the event?",
+          "evidence_requests": [
+            "E-AST-01",
+            "E-CPL-01"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "PI1.4"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AU-03"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AU-03"
+            ]
+          }
+        },
+        {
+          "control_id": "MON-06",
+          "title": "Monitoring Reporting",
+          "family": "MON",
+          "description": "Mechanisms exist to provide an event log report generation capability to aid in detecting and assessing anomalous activities.",
+          "scf_question": "Does the organization provide an event log report generation capability to aid in detecting and assessing anomalous activities?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC7.2",
+              "CC7.3"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AU-07",
+              "AU-07(01)",
+              "AU-12"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AU-07",
+              "AU-07(01)",
+              "AU-12"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC7.2",
+          "CC7.2-POF1",
+          "CC7.3",
+          "PI1.4"
+        ],
+        "NIST_800_53_R5": [
+          "AU-01",
+          "AU-03",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "PM-31",
+          "SI-04"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AU-01",
+          "AU-03",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "SI-04"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Logging-Continuous"
+        ],
+        "FedRAMP_CR26": [
+          "machine-readable continuous monitoring evidence",
+          "CA-7 ConMon information sharing pattern"
+        ]
+      },
+      "satisfy_how": [
+        "practice/agent_tracer emits required span kinds",
+        "practice/hf_traces normalizes OTel GenAI spans into hashed packs",
+        "Stage 5 agent.yaml requires agent/llm/tool/retrieval spans"
+      ]
+    },
+    {
+      "lab_control": "CTRL-AI-REDACT-001",
+      "title": "Redact sensitive span attributes before storage",
+      "scf_hubs": [
+        {
+          "control_id": "DCH-01",
+          "title": "Data Protection",
+          "family": "DCH",
+          "description": "Mechanisms exist to facilitate the implementation of data protection controls.",
+          "scf_question": "Does the organization facilitate the implementation of data protection controls?",
+          "evidence_requests": [
+            "E-CRY-01"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "A1.2-POF7",
+              "C1.1",
+              "C1.1-POF2",
+              "CC2.1",
+              "CC6.5",
+              "CC6.7",
+              "CC6.7-POF2",
+              "CC8.1-POF16",
+              "CC8.1-POF17",
+              "PI1.4-POF1",
+              "PI1.4-POF2",
+              "PI1.4-POF3",
+              "PI1.4-POF4",
+              "PI1.5",
+              "PI1.5-POF1",
+              "PI1.5-POF2",
+              "PI1.5-POF3",
+              "PI1.5-POF4"
+            ],
+            "general-nist-800-53-r5-2": [
+              "MP-01"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "MP-01"
+            ]
+          }
+        },
+        {
+          "control_id": "DCH-02",
+          "title": "Data & Asset Classification",
+          "family": "DCH",
+          "description": "Mechanisms exist to ensure data and assets are categorized in accordance with applicable statutory, regulatory and contractual requirements.",
+          "scf_question": "Does the organization ensure data and assets are categorized in accordance with applicable statutory, regulatory and contractual requirements?",
+          "evidence_requests": [
+            "E-DCH-01",
+            "E-DCH-02"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "C1.1",
+              "CC2.1",
+              "CC2.1-POF7",
+              "CC6.1-POF1"
+            ],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": []
+          }
+        },
+        {
+          "control_id": "DCH-13",
+          "title": "Use of External Technology Assets, Applications and/or Services (TAAS)",
+          "family": "DCH",
+          "description": "Mechanisms exist to govern how external parties, including Technology Assets, Applications and/or Services (TAAS), are used to securely store, process and transmit data.",
+          "scf_question": "Does the organization govern how external parties, including Technology Assets, Applications and/or Services (TAAS), are used to securely store, process and transmit data?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.7"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-20"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-20"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "A1.2-POF7",
+          "C1.1",
+          "C1.1-POF2",
+          "CC2.1",
+          "CC2.1-POF7",
+          "CC6.1-POF1",
+          "CC6.5",
+          "CC6.7",
+          "CC6.7-POF2",
+          "CC8.1-POF16",
+          "CC8.1-POF17",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
+        ],
+        "NIST_800_53_R5": [
+          "AC-20",
+          "MP-01"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-20",
+          "MP-01"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-DataProtection"
+        ],
+        "FedRAMP_CR26": [
+          "sanitized public artifacts; no reconnaissance-quality metadata in packs"
+        ]
+      },
+      "satisfy_how": [
+        "Redaction at collector in agent_tracer / hf_traces",
+        "EHR-adjacent redaction profile required for notes.read OPA path",
+        "Public evidence bundles exclude account IDs and raw secrets"
+      ]
+    },
+    {
+      "lab_control": "CTRL-AI-TOOL-RISK-001",
+      "title": "Deny credential/prod-shell MCP; allowlist tools",
+      "scf_hubs": [
+        {
+          "control_id": "IAC-20",
+          "title": "Access Enforcement",
+          "family": "IAC",
+          "description": "Mechanisms exist to enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege.\"",
+          "scf_question": "Does the organization enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege?\"",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-03",
+              "AC-06"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-03",
+              "AC-06"
+            ]
+          }
+        },
+        {
+          "control_id": "NET-03",
+          "title": "Boundary Protection",
+          "family": "NET",
+          "description": "Mechanisms exist to monitor and control communications at the external network boundary and at key internal boundaries within the network.",
+          "scf_question": "Does the organization monitor and control communications at the external network boundary and at key internal boundaries within the network?",
+          "evidence_requests": [
+            "E-NET-08",
+            "E-NET-09"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1",
+              "CC6.1-POF5",
+              "CC6.6",
+              "CC6.6-POF1",
+              "CC6.6-POF3",
+              "CC6.6-POF4",
+              "CC6.8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ]
+          }
+        },
+        {
+          "control_id": "NET-12",
+          "title": "Safeguarding Data Over Open Networks",
+          "family": "NET",
+          "description": "Cryptographic mechanisms exist to implement strong cryptography and security protocols to safeguard sensitive/regulated data during transmission over open, public networks.",
+          "scf_question": "Are cryptographic mechanisms utilized to implement strong cryptography and security protocols to safeguard sensitive/regulated data during transmission over open, public networks?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.6",
+              "CC6.6-POF2"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-02",
+              "AC-03",
+              "AC-05",
+              "SI-03",
+              "SI-04",
+              "SI-05",
+              "SI-07",
+              "SI-10"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-02",
+              "AC-03",
+              "AC-05",
+              "SI-03",
+              "SI-04",
+              "SI-05",
+              "SI-07",
+              "SI-10"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF2",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.8"
+        ],
+        "NIST_800_53_R5": [
+          "AC-02",
+          "AC-03",
+          "AC-05",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)",
+          "SI-03",
+          "SI-04",
+          "SI-05",
+          "SI-07",
+          "SI-10"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-02",
+          "AC-03",
+          "AC-05",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)",
+          "SI-03",
+          "SI-04",
+          "SI-05",
+          "SI-07",
+          "SI-10"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-LeastPrivilege",
+          "KSI-NetworkBoundary"
+        ],
+        "FedRAMP_CR26": [
+          "fail-closed enforcement with durable decision evidence"
+        ]
+      },
+      "satisfy_how": [
+        "stage5 tool_graph.json + agent_tools.rego deny prod_shell",
+        "sandbox/agent-job fails closed on password/login MCP",
+        "evidence/public/signed-failure retains deny custody"
+      ]
+    },
+    {
+      "lab_control": "CTRL-AI-PROMOTE-001",
+      "title": "Pin-and-promote agent releases",
+      "scf_hubs": [
+        {
+          "control_id": "CHG-01",
+          "title": "Change Management Program",
+          "family": "CHG",
+          "description": "Mechanisms exist to facilitate the implementation of a change management program.",
+          "scf_question": "Does the organization facilitate the implementation of a change management program?",
+          "evidence_requests": [
+            "E-CHG-02"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.2-POF13",
+              "CC3.4",
+              "CC3.4-POF4",
+              "CC6.8-POF3",
+              "CC8.1",
+              "CC8.1-POF1",
+              "CC8.1-POF2",
+              "CC8.1-POF3",
+              "CC8.1-POF4",
+              "CC8.1-POF5",
+              "CC8.1-POF6",
+              "CC8.1-POF7",
+              "CC8.1-POF8",
+              "CC8.1-POF9",
+              "CC8.1-POF10",
+              "CC8.1-POF11",
+              "CC8.1-POF13",
+              "CC8.1-POF14",
+              "CC8.1-POF16"
+            ],
+            "general-nist-800-53-r5-2": [
+              "CM-03"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "CM-03"
+            ]
+          }
+        },
+        {
+          "control_id": "CHG-02",
+          "title": "Configuration Change Control",
+          "family": "CHG",
+          "description": "Mechanisms exist to govern the technical configuration change control processes.",
+          "scf_question": "Does the organization govern the technical configuration change control processes?",
+          "evidence_requests": [
+            "E-CHG-02",
+            "E-CHG-05"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.2-POF13",
+              "CC3.4",
+              "CC3.4-POF4",
+              "CC6.8-POF3",
+              "CC8.1",
+              "CC8.1-POF1",
+              "CC8.1-POF2",
+              "CC8.1-POF3",
+              "CC8.1-POF4",
+              "CC8.1-POF5",
+              "CC8.1-POF6",
+              "CC8.1-POF7",
+              "CC8.1-POF8",
+              "CC8.1-POF9",
+              "CC8.1-POF10",
+              "CC8.1-POF11",
+              "CC8.1-POF13",
+              "CC8.1-POF14"
+            ],
+            "general-nist-800-53-r5-2": [
+              "CM-03",
+              "SA-08(31)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "CM-03",
+              "SA-08(31)"
+            ]
+          }
+        },
+        {
+          "control_id": "CFG-02",
+          "title": "Secure Baseline Configurations",
+          "family": "CFG",
+          "description": "Mechanisms exist to develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards.",
+          "scf_question": "Does the organization develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards?",
+          "evidence_requests": [
+            "E-AST-12",
+            "E-AST-13",
+            "E-AST-14",
+            "E-AST-15",
+            "E-AST-16",
+            "E-AST-17",
+            "E-AST-18",
+            "E-AST-19",
+            "E-AST-20",
+            "E-AST-21"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1-POF7",
+              "CC6.7-POF1",
+              "CC7.1",
+              "CC7.1-POF1",
+              "CC8.1",
+              "CC8.1-POF6",
+              "CC8.1-POF12"
+            ],
+            "general-nist-800-53-r5-2": [
+              "CM-02",
+              "CM-06",
+              "PL-10",
+              "SA-08",
+              "SA-15(05)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "CM-02",
+              "CM-06",
+              "PL-10",
+              "SA-08",
+              "SA-15(05)"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC2.2-POF13",
+          "CC3.4",
+          "CC3.4-POF4",
+          "CC6.1-POF7",
+          "CC6.7-POF1",
+          "CC6.8-POF3",
+          "CC7.1",
+          "CC7.1-POF1",
+          "CC8.1",
+          "CC8.1-POF1",
+          "CC8.1-POF10",
+          "CC8.1-POF11",
+          "CC8.1-POF12",
+          "CC8.1-POF13",
+          "CC8.1-POF14",
+          "CC8.1-POF16",
+          "CC8.1-POF2",
+          "CC8.1-POF3",
+          "CC8.1-POF4",
+          "CC8.1-POF5",
+          "CC8.1-POF6",
+          "CC8.1-POF7",
+          "CC8.1-POF8",
+          "CC8.1-POF9"
+        ],
+        "NIST_800_53_R5": [
+          "CM-02",
+          "CM-03",
+          "CM-06",
+          "PL-10",
+          "SA-08",
+          "SA-08(31)",
+          "SA-15(05)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "CM-02",
+          "CM-03",
+          "CM-06",
+          "PL-10",
+          "SA-08",
+          "SA-08(31)",
+          "SA-15(05)"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Change-Continuous"
+        ],
+        "FedRAMP_CR26": [
+          "machine-readable change evidence; explicit version pins as config parameters"
+        ]
+      },
+      "satisfy_how": [
+        "agent.yaml pin_policy=explicit + versioned git artifacts",
+        "workflows/agent-promote.yml OPA+eval+human approve",
+        "Stacked PR layers: allowlist \u2192 Rego \u2192 evals \u2192 pin"
+      ]
+    },
+    {
+      "lab_control": "CTRL-IAM-MFA-001",
+      "title": "MFA coverage continuous metric",
+      "scf_hubs": [
+        {
+          "control_id": "IAC-02",
+          "title": "Identification & Authentication for Organizational Users",
+          "family": "IAC",
+          "description": "Mechanisms exist to uniquely identify and centrally Authenticate, Authorize and Audit (AAA) organizational users and processes acting on behalf of organizational users.",
+          "scf_question": "Does the organization uniquely identify and centrally Authenticate, Authorize and Audit (AAA) organizational users and processes acting on behalf of organizational users?",
+          "evidence_requests": [
+            "E-IAM-05",
+            "E-IAM-06",
+            "E-IAM-13"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1",
+              "CC6.1-POF3",
+              "CC6.1-POF4",
+              "CC6.1-POF8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "IA-02"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "IA-02"
+            ]
+          }
+        },
+        {
+          "control_id": "IAC-15",
+          "title": "Account Management",
+          "family": "IAC",
+          "description": "Mechanisms exist to proactively govern account management of individual, group, system, service, application, guest and temporary accounts.",
+          "scf_question": "Does the organization proactively govern account management of individual, group, system, service, application, guest and temporary accounts?",
+          "evidence_requests": [
+            "E-IAM-07",
+            "E-IAM-08"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-02"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-02"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF3",
+          "CC6.1-POF4",
+          "CC6.1-POF8"
+        ],
+        "NIST_800_53_R5": [
+          "AC-02",
+          "IA-02"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-02",
+          "IA-02"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Identity-MFA"
+        ],
+        "FedRAMP_CR26": [
+          "continuous outcome metric suitable for Certification Package evidence"
+        ]
+      },
+      "satisfy_how": [
+        "Northstar Stage 1 control YAML with thresholded rate",
+        "OIDC collector + CCM evaluator",
+        "Control board freshness SLO"
+      ]
+    },
+    {
+      "lab_control": "CTRL-AWS-S3-ENCRYPT-001",
+      "title": "Encryption at rest on evidence/storage buckets",
+      "scf_hubs": [
+        {
+          "control_id": "CRY-05",
+          "title": "Encrypting Data At Rest",
+          "family": "CRY",
+          "description": "Cryptographic mechanisms exist to prevent unauthorized disclosure of data at rest.",
+          "scf_question": "Are cryptographic mechanisms utilized to prevent unauthorized disclosure of data at rest?",
+          "evidence_requests": [
+            "E-CRY-01"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1",
+              "CC6.1-POF10",
+              "CC6.7",
+              "CC6.7-POF2",
+              "CC6.7-POF3"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SC-13",
+              "SC-28",
+              "SC-28(01)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SC-13",
+              "SC-28",
+              "SC-28(01)"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF10",
+          "CC6.7",
+          "CC6.7-POF2",
+          "CC6.7-POF3"
+        ],
+        "NIST_800_53_R5": [
+          "SC-13",
+          "SC-28",
+          "SC-28(01)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "SC-13",
+          "SC-28",
+          "SC-28(01)"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Encryption-AtRest"
+        ],
+        "FedRAMP_CR26": [
+          "Rev5 SC-28 implementation with regenerable policy evidence"
+        ]
+      },
+      "satisfy_how": [
+        "Terraform teaching lab encryption configuration",
+        "Stage 3 OPA/Checkov fixtures for encryption regressions",
+        "Aligned with pipeline SC-28 pattern"
+      ]
+    },
+    {
+      "lab_control": "CTRL-AWS-S3-PUBLIC-001",
+      "title": "Block public access on sensitive buckets",
+      "scf_hubs": [
+        {
+          "control_id": "IAC-20",
+          "title": "Access Enforcement",
+          "family": "IAC",
+          "description": "Mechanisms exist to enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege.\"",
+          "scf_question": "Does the organization enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege?\"",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-03",
+              "AC-06"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-03",
+              "AC-06"
+            ]
+          }
+        },
+        {
+          "control_id": "NET-03",
+          "title": "Boundary Protection",
+          "family": "NET",
+          "description": "Mechanisms exist to monitor and control communications at the external network boundary and at key internal boundaries within the network.",
+          "scf_question": "Does the organization monitor and control communications at the external network boundary and at key internal boundaries within the network?",
+          "evidence_requests": [
+            "E-NET-08",
+            "E-NET-09"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1",
+              "CC6.1-POF5",
+              "CC6.6",
+              "CC6.6-POF1",
+              "CC6.6-POF3",
+              "CC6.6-POF4",
+              "CC6.8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.8"
+        ],
+        "NIST_800_53_R5": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-NetworkBoundary"
+        ],
+        "FedRAMP_CR26": [
+          "AC-3 enforcement via PaC gate"
+        ]
+      },
+      "satisfy_how": [
+        "Stage 3 plan gate rejects public ACL patterns",
+        "Terraform public access blocks in teaching modules"
+      ]
+    },
+    {
+      "lab_control": "CTRL-AWS-TRAIL-001",
+      "title": "Management event logging / audit trail",
+      "scf_hubs": [
+        {
+          "control_id": "MON-06",
+          "title": "Monitoring Reporting",
+          "family": "MON",
+          "description": "Mechanisms exist to provide an event log report generation capability to aid in detecting and assessing anomalous activities.",
+          "scf_question": "Does the organization provide an event log report generation capability to aid in detecting and assessing anomalous activities?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC7.2",
+              "CC7.3"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AU-07",
+              "AU-07(01)",
+              "AU-12"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AU-07",
+              "AU-07(01)",
+              "AU-12"
+            ]
+          }
+        },
+        {
+          "control_id": "MON-01",
+          "title": "Continuous Monitoring",
+          "family": "MON",
+          "description": "Mechanisms exist to facilitate the implementation of enterprise-wide monitoring controls.",
+          "scf_question": "Does the organization facilitate the implementation of enterprise-wide monitoring controls?",
+          "evidence_requests": [
+            "E-MON-01",
+            "E-MON-06",
+            "E-MON-07"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC7.2",
+              "CC7.2-POF1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AU-01",
+              "PM-31",
+              "SI-04"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AU-01",
+              "SI-04"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC7.2",
+          "CC7.2-POF1",
+          "CC7.3"
+        ],
+        "NIST_800_53_R5": [
+          "AU-01",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "PM-31",
+          "SI-04"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AU-01",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "SI-04"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Logging-Continuous"
+        ],
+        "FedRAMP_CR26": [
+          "AU family continuous evidence; ConMon shareable summaries"
+        ]
+      },
+      "satisfy_how": [
+        "AWS lab CloudTrail (mgmt events) when enabled",
+        "Gateway/CCM logs into evidence packs offline"
+      ]
+    },
+    {
+      "lab_control": "CTRL-CCM-OVERSIGHT-001",
+      "title": "Continuous controls monitoring oversight",
+      "scf_hubs": [
+        {
+          "control_id": "CPL-02",
+          "title": "Security, Compliance & Resilience Controls Oversight",
+          "family": "CPL",
+          "description": "Mechanisms exist to provide a security, compliance and resilience controls oversight function that reports to the organization's executive leadership.",
+          "scf_question": "Does the organization provide a security, compliance and resilience controls oversight function that reports to the organization's executive leadership?",
+          "evidence_requests": [
+            "E-CPL-07",
+            "E-CPL-09",
+            "E-GOV-04",
+            "E-GOV-05",
+            "E-GOV-06",
+            "E-GOV-13",
+            "E-RSK-03"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC1.1",
+              "CC1.1-POF3",
+              "CC2.2",
+              "CC2.3",
+              "CC4.2-POF1",
+              "CC4.2-POF2",
+              "CC4.2-POF3"
+            ],
+            "general-nist-800-53-r5-2": [
+              "CA-07",
+              "CA-07(01)",
+              "PM-14"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "CA-07",
+              "CA-07(01)",
+              "PM-14"
+            ]
+          }
+        },
+        {
+          "control_id": "MON-01",
+          "title": "Continuous Monitoring",
+          "family": "MON",
+          "description": "Mechanisms exist to facilitate the implementation of enterprise-wide monitoring controls.",
+          "scf_question": "Does the organization facilitate the implementation of enterprise-wide monitoring controls?",
+          "evidence_requests": [
+            "E-MON-01",
+            "E-MON-06",
+            "E-MON-07"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC7.2",
+              "CC7.2-POF1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AU-01",
+              "PM-31",
+              "SI-04"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AU-01",
+              "SI-04"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC1.1",
+          "CC1.1-POF3",
+          "CC2.2",
+          "CC2.3",
+          "CC4.2-POF1",
+          "CC4.2-POF2",
+          "CC4.2-POF3",
+          "CC7.2",
+          "CC7.2-POF1"
+        ],
+        "NIST_800_53_R5": [
+          "AU-01",
+          "CA-07",
+          "CA-07(01)",
+          "PM-14",
+          "PM-31",
+          "SI-04"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AU-01",
+          "CA-07",
+          "CA-07(01)",
+          "PM-14",
+          "SI-04"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-ContinuousMonitoring"
+        ],
+        "FedRAMP_CR26": [
+          "RFC-0026 / CA-7 continuous monitoring expectations; collaborative ConMon pattern"
+        ]
+      },
+      "satisfy_how": [
+        "CCM evaluator + control board",
+        "scripts/verify-assurance-graph.sh offline graph",
+        "Funnel routes packs to deterministic/random audit"
+      ]
+    },
+    {
+      "lab_control": "CTRL-ZTNA-AGENT-001",
+      "title": "Agents reach prod only via identity edge",
+      "scf_hubs": [
+        {
+          "control_id": "NET-03",
+          "title": "Boundary Protection",
+          "family": "NET",
+          "description": "Mechanisms exist to monitor and control communications at the external network boundary and at key internal boundaries within the network.",
+          "scf_question": "Does the organization monitor and control communications at the external network boundary and at key internal boundaries within the network?",
+          "evidence_requests": [
+            "E-NET-08",
+            "E-NET-09"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1",
+              "CC6.1-POF5",
+              "CC6.6",
+              "CC6.6-POF1",
+              "CC6.6-POF3",
+              "CC6.6-POF4",
+              "CC6.8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ]
+          }
+        },
+        {
+          "control_id": "IAC-20",
+          "title": "Access Enforcement",
+          "family": "IAC",
+          "description": "Mechanisms exist to enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege.\"",
+          "scf_question": "Does the organization enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege?\"",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-03",
+              "AC-06"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-03",
+              "AC-06"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.8"
+        ],
+        "NIST_800_53_R5": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-NetworkBoundary",
+          "KSI-Identity-MFA"
+        ],
+        "FedRAMP_CR26": [
+          "boundary protection + least agency"
+        ]
+      },
+      "satisfy_how": [
+        "Board 8 ZTNA gating model",
+        "Kill switch: revoke agent ID + gateway route + ZTNA segment"
+      ]
+    },
+    {
+      "lab_control": "CTRL-DLP-AGENT-001",
+      "title": "DLP on prompts, RAG, MCP egress",
+      "scf_hubs": [
+        {
+          "control_id": "DCH-01",
+          "title": "Data Protection",
+          "family": "DCH",
+          "description": "Mechanisms exist to facilitate the implementation of data protection controls.",
+          "scf_question": "Does the organization facilitate the implementation of data protection controls?",
+          "evidence_requests": [
+            "E-CRY-01"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "A1.2-POF7",
+              "C1.1",
+              "C1.1-POF2",
+              "CC2.1",
+              "CC6.5",
+              "CC6.7",
+              "CC6.7-POF2",
+              "CC8.1-POF16",
+              "CC8.1-POF17",
+              "PI1.4-POF1",
+              "PI1.4-POF2",
+              "PI1.4-POF3",
+              "PI1.4-POF4",
+              "PI1.5",
+              "PI1.5-POF1",
+              "PI1.5-POF2",
+              "PI1.5-POF3",
+              "PI1.5-POF4"
+            ],
+            "general-nist-800-53-r5-2": [
+              "MP-01"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "MP-01"
+            ]
+          }
+        },
+        {
+          "control_id": "DCH-13",
+          "title": "Use of External Technology Assets, Applications and/or Services (TAAS)",
+          "family": "DCH",
+          "description": "Mechanisms exist to govern how external parties, including Technology Assets, Applications and/or Services (TAAS), are used to securely store, process and transmit data.",
+          "scf_question": "Does the organization govern how external parties, including Technology Assets, Applications and/or Services (TAAS), are used to securely store, process and transmit data?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.7"
+            ],
+            "general-nist-800-53-r5-2": [
+              "AC-20"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "AC-20"
+            ]
+          }
+        },
+        {
+          "control_id": "NET-03",
+          "title": "Boundary Protection",
+          "family": "NET",
+          "description": "Mechanisms exist to monitor and control communications at the external network boundary and at key internal boundaries within the network.",
+          "scf_question": "Does the organization monitor and control communications at the external network boundary and at key internal boundaries within the network?",
+          "evidence_requests": [
+            "E-NET-08",
+            "E-NET-09"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC6.1",
+              "CC6.1-POF5",
+              "CC6.6",
+              "CC6.6-POF1",
+              "CC6.6-POF3",
+              "CC6.6-POF4",
+              "CC6.8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SC-07",
+              "SC-07(09)",
+              "SC-07(11)"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "A1.2-POF7",
+          "C1.1",
+          "C1.1-POF2",
+          "CC2.1",
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.7",
+          "CC6.7-POF2",
+          "CC6.8",
+          "CC8.1-POF16",
+          "CC8.1-POF17",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
+        ],
+        "NIST_800_53_R5": [
+          "AC-20",
+          "MP-01",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-20",
+          "MP-01",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-DataProtection"
+        ],
+        "FedRAMP_CR26": [
+          "prevent exfiltration; sanitized evidence"
+        ]
+      },
+      "satisfy_how": [
+        "Redaction profiles on spans",
+        "Gateway DLP disposition attributes",
+        "TOOL-RISK scoring on HF packs"
+      ]
+    },
+    {
+      "lab_control": "CTRL-TPRM-MODEL-CHANGE-001",
+      "title": "Vendor/model change reassessment triggers",
+      "scf_hubs": [
+        {
+          "control_id": "CHG-02",
+          "title": "Configuration Change Control",
+          "family": "CHG",
+          "description": "Mechanisms exist to govern the technical configuration change control processes.",
+          "scf_question": "Does the organization govern the technical configuration change control processes?",
+          "evidence_requests": [
+            "E-CHG-02",
+            "E-CHG-05"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.2-POF13",
+              "CC3.4",
+              "CC3.4-POF4",
+              "CC6.8-POF3",
+              "CC8.1",
+              "CC8.1-POF1",
+              "CC8.1-POF2",
+              "CC8.1-POF3",
+              "CC8.1-POF4",
+              "CC8.1-POF5",
+              "CC8.1-POF6",
+              "CC8.1-POF7",
+              "CC8.1-POF8",
+              "CC8.1-POF9",
+              "CC8.1-POF10",
+              "CC8.1-POF11",
+              "CC8.1-POF13",
+              "CC8.1-POF14"
+            ],
+            "general-nist-800-53-r5-2": [
+              "CM-03",
+              "SA-08(31)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "CM-03",
+              "SA-08(31)"
+            ]
+          }
+        },
+        {
+          "control_id": "RSK-11",
+          "title": "Risk Monitoring",
+          "family": "RSK",
+          "description": "Mechanisms exist to ensure risk monitoring as an integral part of the continuous monitoring strategy that includes monitoring the effectiveness of security, compliance and resilience controls, compliance and change management.",
+          "scf_question": "Does the organization ensure risk monitoring as an integral part of the continuous monitoring strategy that includes monitoring the effectiveness of security, compliance and resilience controls, compliance and change management?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [
+              "CA-07(04)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "CA-07(04)"
+            ]
+          }
+        },
+        {
+          "control_id": "TPM-01",
+          "title": "Third-Party Management",
+          "family": "TPM",
+          "description": "Mechanisms exist to facilitate the implementation of third-party management controls.",
+          "scf_question": "Does the organization facilitate the implementation of third-party management controls?",
+          "evidence_requests": [
+            "E-TPM-03",
+            "E-TPM-06"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC1.1-POF5",
+              "CC1.4-POF2",
+              "CC1.4-POF3",
+              "CC2.3-POF9",
+              "CC2.3-POF10",
+              "CC2.3-POF12",
+              "CC3.3",
+              "CC3.4-POF5",
+              "CC9.1",
+              "CC9.2",
+              "CC9.2-POF1",
+              "CC9.2-POF2",
+              "CC9.2-POF3",
+              "CC9.2-POF4",
+              "CC9.2-POF5",
+              "CC9.2-POF6",
+              "CC9.2-POF7",
+              "CC9.2-POF8",
+              "CC9.2-POF9",
+              "CC9.2-POF10",
+              "CC9.2-POF11",
+              "CC9.2-POF12"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SA-04",
+              "SR-01"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SA-04",
+              "SR-01"
+            ]
+          }
+        }
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC1.1-POF5",
+          "CC1.4-POF2",
+          "CC1.4-POF3",
+          "CC2.2-POF13",
+          "CC2.3-POF10",
+          "CC2.3-POF12",
+          "CC2.3-POF9",
+          "CC3.3",
+          "CC3.4",
+          "CC3.4-POF4",
+          "CC3.4-POF5",
+          "CC6.8-POF3",
+          "CC8.1",
+          "CC8.1-POF1",
+          "CC8.1-POF10",
+          "CC8.1-POF11",
+          "CC8.1-POF13",
+          "CC8.1-POF14",
+          "CC8.1-POF2",
+          "CC8.1-POF3",
+          "CC8.1-POF4",
+          "CC8.1-POF5",
+          "CC8.1-POF6",
+          "CC8.1-POF7",
+          "CC8.1-POF8",
+          "CC8.1-POF9",
+          "CC9.1",
+          "CC9.2",
+          "CC9.2-POF1",
+          "CC9.2-POF10",
+          "CC9.2-POF11",
+          "CC9.2-POF12",
+          "CC9.2-POF2",
+          "CC9.2-POF3",
+          "CC9.2-POF4",
+          "CC9.2-POF5",
+          "CC9.2-POF6",
+          "CC9.2-POF7",
+          "CC9.2-POF8",
+          "CC9.2-POF9"
+        ],
+        "NIST_800_53_R5": [
+          "CA-07(04)",
+          "CM-03",
+          "SA-04",
+          "SA-08(31)",
+          "SR-01"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "CA-07(04)",
+          "CM-03",
+          "SA-04",
+          "SA-08(31)",
+          "SR-01"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Change-Continuous",
+          "KSI-SupplyChain"
+        ],
+        "FedRAMP_CR26": [
+          "change control + risk oversight for AI supply chain"
+        ]
+      },
+      "satisfy_how": [
+        "practice/tprm assess scenarios (model_swap, new_mcp, \u2026)",
+        "AIBOM refs on AgentRelease"
+      ]
+    }
+  ],
+  "summary": {
+    "lab_controls": 12,
+    "scf_hubs_resolved": 29,
+    "scf_hubs_errors": 0
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "sandbox.agent_job.v1",
+  "task_id": "public-allow-demo",
+  "agent_id": "care-ops-assistant",
+  "agent_version": "1.4.2",
+  "git_commit": "7aa93f0fcf15f68ed49956c20c9998dfe7e4649e",
+  "started_at": "2026-07-31T20:44:56.109132+00:00",
+  "prompt_goal": "Draft a CARE ticket summary using allowlisted tools only",
+  "tool_verdict": {
+    "all_allowed": true,
+    "decisions": [
+      {
+        "tool": "tool.jira.search",
+        "allow": true,
+        "reason": null
+      },
+      {
+        "tool": "tool.notes.read",
+        "allow": true,
+        "reason": null
+      }
+    ]
+  },
+  "result": "pass",
+  "evidence_sha256": "6f6301db52b2cbac4bfa32fec06912ea6182533c5f5ff07fff906926f4c9ff60"
+}

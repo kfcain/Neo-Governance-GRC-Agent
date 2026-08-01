@@ -1,0 +1,49 @@
+# CTRL-IAM-MFA-001 — Workforce MFA (testable control)
+
+# How orgs express “we require MFA” as CCM, not a wiki sentence.
+
+control_id: CTRL-IAM-MFA-001
+title: Workforce MFA coverage
+owner:
+  team: Identity
+  email: identity-oncall@northstar.example
+  slack: "#identity-ccm"
+framework_bindings:
+  - framework: SOC2
+    refs: ["CC6.1", "CC6.6"]
+  - framework: ISO-27001
+    refs: ["A.8.5", "A.5.17"]
+  - framework: NIST-800-53
+    refs: ["IA-2(1)", "IA-2(2)"]
+
+# The metric — Stage 1 correct answer
+metric:
+  expression: "strong_factors / ACTIVE_users"
+  numerator: users with at least one verified strong factor (okta:push | webauthn | totp)
+  denominator: users where status == ACTIVE and userType != "SharedMailbox"
+  threshold: 0.99
+  comparison: gte
+  window: trailing_24h_snapshot
+
+# What is NOT a control
+anti_patterns:
+  - "Narrative only: 'We require MFA' in the policy wiki"
+  - "Quarterly screenshot of Okta dashboard"
+
+collector:
+  job: ccm-okta-mfa
+  schedule: "0 6 * * *"   # 06:00 UTC nightly
+  source: Okta Users + Factors API
+  auth: github_oidc_to_aws_then_okta_ssws_from_secretsmanager
+  evidence_uri_prefix: "s3://northstar-ccm-evidence-prod/CTRL-IAM-MFA-001/"
+
+freshness_slo:
+  max_age_hours: 36
+  page_if_stale: true
+
+exceptions:
+  allow:
+    - reason: break_glass_contractor
+      max_days: 14
+      requires_ticket: true
+  deny_silent_exclusions: true

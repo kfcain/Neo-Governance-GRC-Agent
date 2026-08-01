@@ -1,0 +1,41 @@
+{
+  "control_id": "CHG-02",
+  "title": "Configuration Change Control",
+  "family": "CHG",
+  "description": "Mechanisms exist to govern the technical configuration change control processes.",
+  "scf_question": "Does the organization govern the technical configuration change control processes?",
+  "evidence_requests": [
+    "E-CHG-02",
+    "E-CHG-05"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC2.2-POF13",
+      "CC3.4",
+      "CC3.4-POF4",
+      "CC6.8-POF3",
+      "CC8.1",
+      "CC8.1-POF1",
+      "CC8.1-POF2",
+      "CC8.1-POF3",
+      "CC8.1-POF4",
+      "CC8.1-POF5",
+      "CC8.1-POF6",
+      "CC8.1-POF7",
+      "CC8.1-POF8",
+      "CC8.1-POF9",
+      "CC8.1-POF10",
+      "CC8.1-POF11",
+      "CC8.1-POF13",
+      "CC8.1-POF14"
+    ],
+    "general-nist-800-53-r5-2": [
+      "CM-03",
+      "SA-08(31)"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "CM-03",
+      "SA-08(31)"
+    ]
+  }
+}

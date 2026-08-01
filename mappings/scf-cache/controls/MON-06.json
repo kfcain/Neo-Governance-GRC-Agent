@@ -1,0 +1,24 @@
+{
+  "control_id": "MON-06",
+  "title": "Monitoring Reporting",
+  "family": "MON",
+  "description": "Mechanisms exist to provide an event log report generation capability to aid in detecting and assessing anomalous activities.",
+  "scf_question": "Does the organization provide an event log report generation capability to aid in detecting and assessing anomalous activities?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC7.2",
+      "CC7.3"
+    ],
+    "general-nist-800-53-r5-2": [
+      "AU-07",
+      "AU-07(01)",
+      "AU-12"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "AU-07",
+      "AU-07(01)",
+      "AU-12"
+    ]
+  }
+}

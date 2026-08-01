@@ -1,0 +1,7 @@
+{
+  "goal": "Draft a CARE ticket summary using allowlisted tools only",
+  "requested_tools": [
+    "tool.jira.search",
+    "tool.notes.read"
+  ]
+}

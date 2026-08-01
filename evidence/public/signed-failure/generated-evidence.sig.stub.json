@@ -1,0 +1,10 @@
+{
+  "schema": "ai-grc.signature-stub.v1",
+  "algorithm": "sha256-manifest",
+  "archive": "generated-evidence.tar.gz",
+  "archive_sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071",
+  "manifest_sha256": "8471585da0765eb79005501799213cdf3771b3a4d74d13707795c1412fc68212",
+  "git_commit": "7aa93f0fcf15f68ed49956c20c9998dfe7e4649e",
+  "conclusion": "fail",
+  "cosign_upgrade_path": "keyless sign with GitHub OIDC before workflow returns failure"
+}

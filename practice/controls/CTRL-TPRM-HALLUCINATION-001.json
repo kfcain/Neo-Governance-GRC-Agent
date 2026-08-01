@@ -1,0 +1,15 @@
+{
+  "id": "CTRL-TPRM-HALLUCINATION-001",
+  "title": "Hallucination eval remains under threshold for the deployed autonomy level",
+  "baseline": {
+    "max_hallucination_rate": 0.08,
+    "draft_only_requires_eval": true,
+    "act_requires_stricter": 0.03
+  },
+  "bindings": [
+    {"framework": "NIST-AI-RMF", "refs": ["MEASURE-2.3", "MANAGE-2"]},
+    {"framework": "ISO-42001", "refs": ["A.6.2.4", "A.5"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.15"]},
+    {"framework": "SOC2", "refs": ["CC7.1"]}
+  ]
+}

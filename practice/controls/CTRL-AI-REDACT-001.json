@@ -1,0 +1,26 @@
+{
+  "id": "CTRL-AI-REDACT-001",
+  "title": "Sensitive prompt/tool attributes are redacted before evidence storage",
+  "baseline": {
+    "required_span_kinds": [],
+    "redaction": "required"
+  },
+  "detectors": [
+    {"type": "redaction_effectiveness", "policy": "policies/trace_redaction.rego"}
+  ],
+  "evidence": {
+    "artifacts": ["redaction_report.json", "trace.json"]
+  },
+  "bindings": [
+    {"framework": "NIST-AI-RMF", "refs": ["GOVERN-1.5", "MAP-2.1"]},
+    {"framework": "ISO-42001", "refs": ["A.7.3", "A.8.2"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.15"]},
+    {"framework": "SOC2", "refs": ["CC6.1", "CC6.7", "C1.1"], "via_scf": true},
+    {"framework": "NIST-800-53-R5", "refs": ["MP-01"], "via_scf": true},
+    {"framework": "FedRAMP-Rev5-Mod", "refs": ["MP-01"], "via_scf": true},
+    {"framework": "FedRAMP-20x-KSI", "refs": ["KSI-DataProtection"]},
+    {"framework": "FedRAMP-CR26", "refs": ["sanitized-public-artifacts"]},
+    {"framework": "ISO-27001", "refs": ["A.8.11"]}
+  ],
+  "scf_hubs": ["DCH-01", "DCH-02", "DCH-13"]
+}

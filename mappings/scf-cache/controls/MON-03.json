@@ -1,0 +1,22 @@
+{
+  "control_id": "MON-03",
+  "title": "Content of Event Logs",
+  "family": "MON",
+  "description": "Mechanisms exist to configure Technology Assets, Applications and/or Services (TAAS) to produce event logs that contain sufficient information to, at a minimum:\n(1) Establish what type of event occurred;\n(2) When (date and time) the event occurred;\n(3) Where the event occurred;\n(4) The source of the event;\n(5) The outcome (success or failure) of the event; and \n(6) The identity of any user/subject associated with the event.",
+  "scf_question": "Does the organization configure Technology Assets, Applications and/or Services (TAAS) to produce event logs that contain sufficient information to, at a minimum:\n (1) Establish what type of event occurred;\n (2) When (date and time) the event occurred;\n (3) Where the event occurred;\n (4) The source of the event;\n (5) The outcome (success or failure) of the event; and \n (6) The identity of any user/subject associated with the event?",
+  "evidence_requests": [
+    "E-AST-01",
+    "E-CPL-01"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "PI1.4"
+    ],
+    "general-nist-800-53-r5-2": [
+      "AU-03"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "AU-03"
+    ]
+  }
+}

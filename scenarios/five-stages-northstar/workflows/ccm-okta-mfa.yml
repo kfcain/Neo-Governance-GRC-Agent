@@ -1,0 +1,47 @@
+name: ccm-okta-mfa
+
+# Stage 2 — nightly identity for CCM collector
+# Correct: CI OIDC → vault/short-lived token; PutObject-only role
+# Wrong: personal admin API token in shell rc; shared AdministratorAccess key
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assume CCM role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/ccm-okta-mfa-github
+          aws-region: us-east-1
+
+      - name: Fetch Okta token from Secrets Manager
+        run: |
+          aws secretsmanager get-secret-value \
+            --secret-id ccm/okta/api-token \
+            --query SecretString --output text > /tmp/okta.token
+          # token never echoed; collector reads file descriptor
+
+      - name: Run MFA measurement collector
+        env:
+          OKTA_ORG: northstar.okta.com
+        run: |
+          python3 stage2-identity/collectors/okta_mfa_collector.py
+          # In prod: collector hits live Okta; here uses fixtures
+
+      - name: Put evidence pack (least privilege PutObject only)
+        run: |
+          aws s3 cp out/stage2/evidence_pack.json \
+            s3://northstar-ccm-evidence-prod/CTRL-IAM-MFA-001/$(date -u +%Y%m%dT%H%M%SZ)/evidence_pack.json
+          aws s3 cp out/stage2/measurement.json \
+            s3://northstar-ccm-evidence-prod/CTRL-IAM-MFA-001/$(date -u +%Y%m%dT%H%M%SZ)/measurement.json

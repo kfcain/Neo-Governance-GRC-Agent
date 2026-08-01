@@ -1,0 +1,14 @@
+{
+  "id": "CTRL-TPRM-MODEL-CHANGE-001",
+  "title": "Observed model/provider matches approved AIBOM; changes reopen TPRM",
+  "baseline": {
+    "require_version_pin": true,
+    "notify_days": 30
+  },
+  "bindings": [
+    {"framework": "ISO-42001", "refs": ["A.6", "A.10"]},
+    {"framework": "NIST-AI-RMF", "refs": ["MANAGE-2", "MEASURE-2"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.25", "Art.53"]},
+    {"framework": "FedRAMP-20x-KSI", "refs": ["KSI-Change-Continuous"]}
+  ]
+}

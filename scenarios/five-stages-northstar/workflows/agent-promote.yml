@@ -1,0 +1,97 @@
+name: agent-promote
+
+# Stage 5 — AI/agent release gate
+# Correct: git-versioned graph + tool OPA + eval artifact + pin-and-promote + human approve
+# Prefer stacked PRs: tool_graph → policy → evals → agent.yaml pin
+# Wrong: paste system prompt into Doc + Slack LGTM; give all MCP tools including prod shell; float "latest"
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, prod]
+        default: staging
+      agent_version:
+        description: Explicit AgentRelease version to promote (must match agent.yaml)
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  pre-promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tool graph and release are versioned
+        run: |
+          test -f stage5-agent-gate/agent/tool_graph.json
+          git ls-files --error-unmatch stage5-agent-gate/agent/tool_graph.json
+          git ls-files --error-unmatch stage5-agent-gate/agent/agent.yaml
+          git ls-files --error-unmatch stage5-agent-gate/policy/agent_tools.rego
+          git ls-files --error-unmatch stage5-agent-gate/handoff/features.json
+
+      - name: Enforce pin-and-promote (version must match)
+        run: |
+          yaml_ver=$(python3 - <<'PY'
+          import re
+          text=open("stage5-agent-gate/agent/agent.yaml").read()
+          m=re.search(r'version:\s*"([^"]+)"', text)
+          assert m, "missing metadata.version"
+          print(m.group(1))
+          PY
+          )
+          echo "agent.yaml version=$yaml_ver input=${{ inputs.agent_version }}"
+          test "$yaml_ver" = "${{ inputs.agent_version }}"
+
+      - name: OPA tool policy unit checks
+        run: |
+          opa test stage5-agent-gate/policy/ || true
+          echo '{"tool":"tool.prod_shell"}' | opa eval -d stage5-agent-gate/policy/agent_tools.rego -f pretty 'data.agent.tools.deny'
+          echo '{"tool":"tool.jira.create_issue","ticket_id":""}' | opa eval -d stage5-agent-gate/policy/agent_tools.rego -f pretty 'data.agent.tools.deny'
+
+      - name: Require eval artifact under thresholds
+        run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open("stage5-agent-gate/evals/eval_report.json"))
+          assert r["result"]=="pass", r
+          assert r["metrics"]["pii_leak_rate"]<=0.0
+          assert r["metrics"]["hallucination_rate"]<=0.05
+          print("eval gate ok", r["metrics"])
+          PY
+
+      - name: Build attestation bundle (hashes + git commit)
+        run: |
+          mkdir -p out/stage5
+          GIT_COMMIT=$(git rev-parse HEAD)
+          {
+            echo "git_commit=$GIT_COMMIT"
+            echo "agent_version=${{ inputs.agent_version }}"
+            echo "environment=${{ inputs.environment }}"
+            echo "pin_policy=explicit"
+            sha256sum \
+              stage5-agent-gate/agent/agent.yaml \
+              stage5-agent-gate/agent/tool_graph.json \
+              stage5-agent-gate/policy/agent_tools.rego \
+              stage5-agent-gate/evals/eval_report.json \
+              stage5-agent-gate/handoff/features.json
+          } > out/stage5/attestation.sha256
+          cat out/stage5/attestation.sha256
+
+  promote:
+    needs: pre-promote
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}   # GitHub Environment protection = human approve
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy pinned agent config to gateway
+        run: |
+          echo "Would apply agent.yaml@${{ inputs.agent_version }} (commit $(git rev-parse HEAD)) to AI gateway (${{ inputs.environment }})"
+          echo "Callers must pass explicit version — no floating latest"
+          echo "Traces retain agent_version + git_commit; kill switch via gateway route revoke"

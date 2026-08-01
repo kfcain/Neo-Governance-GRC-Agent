@@ -1,0 +1,712 @@
+{
+  "version": "1.0.0",
+  "description": "Assurance topology linking AI agent capabilities, GRC controls, evidence, frameworks, and job signals",
+  "nodes": [
+    {
+      "id": "asset:agent-runtime",
+      "type": "asset",
+      "name": "Agent runtime",
+      "summary": "Planner/executor with tools and memory"
+    },
+    {
+      "id": "asset:mcp-server",
+      "type": "asset",
+      "name": "MCP server",
+      "summary": "Tool bridge with authz boundary risk"
+    },
+    {
+      "id": "asset:llm-gateway",
+      "type": "asset",
+      "name": "LLM gateway",
+      "summary": "Enterprise model access + DLP point"
+    },
+    {
+      "id": "asset:rag-corpus",
+      "type": "asset",
+      "name": "RAG corpus",
+      "summary": "Retrieval store requiring tenancy/ACL"
+    },
+    {
+      "id": "cap:tool-calling",
+      "type": "agent_capability",
+      "name": "Tool calling",
+      "summary": "Agent invokes external tools/MCP"
+    },
+    {
+      "id": "cap:retrieval",
+      "type": "agent_capability",
+      "name": "Retrieval",
+      "summary": "RAG fetch with ACL decisions"
+    },
+    {
+      "id": "cap:autonomous-action",
+      "type": "agent_capability",
+      "name": "Autonomous action",
+      "summary": "State-changing actions needing oversight"
+    },
+    {
+      "id": "risk:shadow-ai",
+      "type": "risk",
+      "name": "Shadow AI",
+      "summary": "Unsanctioned models/tools outside gateway"
+    },
+    {
+      "id": "risk:data-leakage",
+      "type": "risk",
+      "name": "Data leakage",
+      "summary": "Sensitive prompts/secrets leave trust boundary"
+    },
+    {
+      "id": "risk:unauditable-action",
+      "type": "risk",
+      "name": "Unauditable action",
+      "summary": "Actions without reconstructable traces"
+    },
+    {
+      "id": "control:CTRL-AI-TRACE-001",
+      "type": "control",
+      "name": "CTRL-AI-TRACE-001",
+      "summary": "Complete agent/llm/tool/retrieval spans"
+    },
+    {
+      "id": "control:CTRL-AI-REDACT-001",
+      "type": "control",
+      "name": "CTRL-AI-REDACT-001",
+      "summary": "Redact sensitive span attributes before storage"
+    },
+    {
+      "id": "detector:span-coverage",
+      "type": "detector",
+      "name": "Span coverage detector",
+      "summary": "Compares span kinds to baseline"
+    },
+    {
+      "id": "detector:redaction",
+      "type": "detector",
+      "name": "Redaction detector",
+      "summary": "Ensures strip rules fired; no residual secrets"
+    },
+    {
+      "id": "evidence:trace-pack",
+      "type": "evidence",
+      "name": "Trace evidence pack",
+      "summary": "Hashed trace + redaction report + evaluation"
+    },
+    {
+      "id": "fw:nist-ai-rmf",
+      "type": "framework",
+      "name": "NIST AI RMF",
+      "summary": "GOVERN/MAP/MEASURE/MANAGE"
+    },
+    {
+      "id": "fw:iso-42001",
+      "type": "framework",
+      "name": "ISO 42001",
+      "summary": "AI management system"
+    },
+    {
+      "id": "fw:eu-ai-act",
+      "type": "framework",
+      "name": "EU AI Act",
+      "summary": "Risk-tiered legal obligations"
+    },
+    {
+      "id": "fw:soc2",
+      "type": "framework",
+      "name": "SOC 2",
+      "summary": "Trust services criteria"
+    },
+    {
+      "id": "fw:fedramp-20x",
+      "type": "framework",
+      "name": "FedRAMP 20x",
+      "summary": "Continuous machine-readable KSIs"
+    },
+    {
+      "id": "job:plaid-grc",
+      "type": "job_signal",
+      "name": "Plaid GRC Engineer",
+      "summary": "Own GRC Eng; compliance-agents-as-code"
+    },
+    {
+      "id": "job:zscaler-ai",
+      "type": "job_signal",
+      "name": "Zscaler AI Security Specialist",
+      "summary": "Field AI security; RAG/agents/MCP"
+    },
+    {
+      "id": "control:CTRL-AWS-S3-PUBLIC-001",
+      "type": "control",
+      "name": "CTRL-AWS-S3-PUBLIC-001",
+      "summary": "Evidence bucket blocks public access"
+    },
+    {
+      "id": "control:CTRL-AWS-S3-ENCRYPT-001",
+      "type": "control",
+      "name": "CTRL-AWS-S3-ENCRYPT-001",
+      "summary": "Evidence bucket enforces encryption"
+    },
+    {
+      "id": "control:CTRL-AWS-TRAIL-001",
+      "type": "control",
+      "name": "CTRL-AWS-TRAIL-001",
+      "summary": "CloudTrail management events enabled"
+    },
+    {
+      "id": "control:CTRL-AWS-IAM-LEASTPRIV-001",
+      "type": "control",
+      "name": "CTRL-AWS-IAM-LEASTPRIV-001",
+      "summary": "Runtime role is not AdministratorAccess"
+    },
+    {
+      "id": "asset:evidence-bucket",
+      "type": "asset",
+      "name": "Evidence bucket",
+      "summary": "S3 vault for CCM packs"
+    },
+    {
+      "id": "asset:cloudtrail",
+      "type": "asset",
+      "name": "CloudTrail",
+      "summary": "Management-event audit trail"
+    },
+    {
+      "id": "asset:model-provider",
+      "type": "asset",
+      "name": "Model provider (4P)",
+      "summary": "Foundation model / inference host behind vendors"
+    },
+    {
+      "id": "asset:ai-vendor",
+      "type": "asset",
+      "name": "AI SaaS vendor (3P)",
+      "summary": "Commercial AI feature counterparty"
+    },
+    {
+      "id": "risk:model-swap",
+      "type": "risk",
+      "name": "Silent model swap",
+      "summary": "Provider changes weights/channel without reassessment"
+    },
+    {
+      "id": "risk:hallucination-action",
+      "type": "risk",
+      "name": "Hallucination\u2192action",
+      "summary": "Confident false output drives tool/state change"
+    },
+    {
+      "id": "risk:modality-creep",
+      "type": "risk",
+      "name": "Modality creep",
+      "summary": "New data classes via image/audio without TPRM reopen"
+    },
+    {
+      "id": "risk:fourth-party-opacity",
+      "type": "risk",
+      "name": "Fourth-party opacity",
+      "summary": "Hidden subprocessors in AI request path"
+    },
+    {
+      "id": "control:CTRL-TPRM-INVENTORY-001",
+      "type": "control",
+      "name": "CTRL-TPRM-INVENTORY-001",
+      "summary": "AIBOM required for production AI paths"
+    },
+    {
+      "id": "control:CTRL-TPRM-NOTRAIN-001",
+      "type": "control",
+      "name": "CTRL-TPRM-NOTRAIN-001",
+      "summary": "No training on customer data"
+    },
+    {
+      "id": "control:CTRL-TPRM-MODEL-CHANGE-001",
+      "type": "control",
+      "name": "CTRL-TPRM-MODEL-CHANGE-001",
+      "summary": "Observed model matches approved AIBOM"
+    },
+    {
+      "id": "control:CTRL-TPRM-HALLUCINATION-001",
+      "type": "control",
+      "name": "CTRL-TPRM-HALLUCINATION-001",
+      "summary": "Hallucination eval under autonomy-scoped threshold"
+    },
+    {
+      "id": "control:CTRL-TPRM-ESCALATION-001",
+      "type": "control",
+      "name": "CTRL-TPRM-ESCALATION-001",
+      "summary": "Named owner for TPRM reopen triggers"
+    },
+    {
+      "id": "cap:multimodal",
+      "type": "agent_capability",
+      "name": "Multimodal IO",
+      "summary": "Image/audio/video inputs expand data risk"
+    },
+    {
+      "id": "asset:investigation-bus",
+      "type": "asset",
+      "name": "Normalized investigation bus",
+      "summary": "Multi-cloud risk/confidence/ATT&CK/actions packs with custody hash"
+    },
+    {
+      "id": "asset:ztna-edge",
+      "type": "asset",
+      "name": "ZTNA / identity edge",
+      "summary": "Private access path for humans and agent workloads"
+    },
+    {
+      "id": "asset:cspm-plane",
+      "type": "asset",
+      "name": "CSPM / CNAPP plane",
+      "summary": "Misconfig and exposure findings across clouds"
+    },
+    {
+      "id": "asset:network-sse",
+      "type": "asset",
+      "name": "Network / SSE / NGFW",
+      "summary": "Flow/DNS/URL context and egress allowlists"
+    },
+    {
+      "id": "asset:dlp-plane",
+      "type": "asset",
+      "name": "DLP / DSPM plane",
+      "summary": "Sensitive-data findings and agent egress redaction"
+    },
+    {
+      "id": "asset:gd-investigation-agent",
+      "type": "asset",
+      "name": "GuardDuty Investigation Agent",
+      "summary": "AWS on-demand AI investigation; CRIS + MCP"
+    },
+    {
+      "id": "control:CTRL-MC-INVEST-001",
+      "type": "control",
+      "name": "CTRL-MC-INVEST-001",
+      "summary": "Sev≥High findings get normalized investigation pack within SLA per cloud"
+    },
+    {
+      "id": "control:CTRL-MC-RESIDENCY-001",
+      "type": "control",
+      "name": "CTRL-MC-RESIDENCY-001",
+      "summary": "Cross-region AI investigation processing documented in AIBOM/data-flow"
+    },
+    {
+      "id": "control:CTRL-ZTNA-AGENT-001",
+      "type": "control",
+      "name": "CTRL-ZTNA-AGENT-001",
+      "summary": "Agent→prod only via ZTNA/private path; no shadow bypass"
+    },
+    {
+      "id": "control:CTRL-NET-EGRESS-001",
+      "type": "control",
+      "name": "CTRL-NET-EGRESS-001",
+      "summary": "Agent/MCP egress allowlisted and spanned"
+    },
+    {
+      "id": "control:CTRL-DLP-AGENT-001",
+      "type": "control",
+      "name": "CTRL-DLP-AGENT-001",
+      "summary": "DLP inline on prompts, tool args, RAG, MCP egress"
+    },
+    {
+      "id": "control:CTRL-CSPM-SCOPE-001",
+      "type": "control",
+      "name": "CTRL-CSPM-SCOPE-001",
+      "summary": "Investigation agents scoped by CSPM exposure/misconfig context"
+    },
+    {
+      "id": "detector:investigation-sla",
+      "type": "detector",
+      "name": "Investigation SLA detector",
+      "summary": "High findings without completed pack within SLA"
+    },
+    {
+      "id": "detector:agent-ztna-path",
+      "type": "detector",
+      "name": "Agent ZTNA path detector",
+      "summary": "Agent prod sessions missing ZTNA/private path"
+    },
+    {
+      "id": "detector:agent-dlp-inline",
+      "type": "detector",
+      "name": "Agent DLP inline detector",
+      "summary": "Agent egress without DLP disposition on span"
+    },
+    {
+      "id": "evidence:investigation-pack",
+      "type": "evidence",
+      "name": "Investigation evidence pack",
+      "summary": "Normalized multi-cloud investigation assessment + hash"
+    },
+    {
+      "id": "risk:cross-region-inference",
+      "type": "risk",
+      "name": "Cross-region inference",
+      "summary": "Investigation content processed outside storage Region"
+    },
+    {
+      "id": "risk:agent-control-plane-bypass",
+      "type": "risk",
+      "name": "Agent control-plane bypass",
+      "summary": "Agents reach prod or exfiltrate outside ZTNA/DLP/network gates"
+    }
+  ],
+  "edges": [
+    {
+      "source": "cap:tool-calling",
+      "target": "asset:agent-runtime",
+      "type": "requires"
+    },
+    {
+      "source": "cap:tool-calling",
+      "target": "asset:mcp-server",
+      "type": "requires"
+    },
+    {
+      "source": "cap:retrieval",
+      "target": "asset:rag-corpus",
+      "type": "requires"
+    },
+    {
+      "source": "risk:shadow-ai",
+      "target": "asset:llm-gateway",
+      "type": "mitigates",
+      "note": "gateway inventory"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "risk:unauditable-action",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-AI-REDACT-001",
+      "target": "risk:data-leakage",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "cap:tool-calling",
+      "type": "protects"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "cap:autonomous-action",
+      "type": "protects"
+    },
+    {
+      "source": "detector:span-coverage",
+      "target": "control:CTRL-AI-TRACE-001",
+      "type": "validates"
+    },
+    {
+      "source": "detector:redaction",
+      "target": "control:CTRL-AI-REDACT-001",
+      "type": "validates"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "evidence:trace-pack",
+      "type": "produces"
+    },
+    {
+      "source": "control:CTRL-AI-REDACT-001",
+      "target": "evidence:trace-pack",
+      "type": "produces"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "fw:nist-ai-rmf",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "fw:iso-42001",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "fw:eu-ai-act",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "fw:soc2",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-TRACE-001",
+      "target": "fw:fedramp-20x",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-REDACT-001",
+      "target": "fw:nist-ai-rmf",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-REDACT-001",
+      "target": "fw:iso-42001",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-REDACT-001",
+      "target": "fw:eu-ai-act",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AI-REDACT-001",
+      "target": "fw:soc2",
+      "type": "binds_to"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "control:CTRL-AI-TRACE-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "evidence:trace-pack",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "fw:fedramp-20x",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "risk:shadow-ai",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "asset:mcp-server",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "control:CTRL-AI-REDACT-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "asset:llm-gateway",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "control:CTRL-AWS-S3-PUBLIC-001",
+      "target": "asset:evidence-bucket",
+      "type": "protects"
+    },
+    {
+      "source": "control:CTRL-AWS-S3-ENCRYPT-001",
+      "target": "asset:evidence-bucket",
+      "type": "protects"
+    },
+    {
+      "source": "control:CTRL-AWS-TRAIL-001",
+      "target": "asset:cloudtrail",
+      "type": "protects"
+    },
+    {
+      "source": "control:CTRL-AWS-S3-PUBLIC-001",
+      "target": "evidence:trace-pack",
+      "type": "produces"
+    },
+    {
+      "source": "control:CTRL-AWS-S3-ENCRYPT-001",
+      "target": "evidence:trace-pack",
+      "type": "produces"
+    },
+    {
+      "source": "control:CTRL-AWS-TRAIL-001",
+      "target": "fw:fedramp-20x",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-AWS-IAM-LEASTPRIV-001",
+      "target": "fw:soc2",
+      "type": "binds_to"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "control:CTRL-AWS-S3-PUBLIC-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "control:CTRL-AWS-IAM-LEASTPRIV-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "control:CTRL-AI-TRACE-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "asset:ai-vendor",
+      "target": "asset:model-provider",
+      "type": "depends_on"
+    },
+    {
+      "source": "control:CTRL-TPRM-INVENTORY-001",
+      "target": "risk:fourth-party-opacity",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-TPRM-MODEL-CHANGE-001",
+      "target": "risk:model-swap",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-TPRM-HALLUCINATION-001",
+      "target": "risk:hallucination-action",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-TPRM-ESCALATION-001",
+      "target": "risk:modality-creep",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-TPRM-NOTRAIN-001",
+      "target": "risk:data-leakage",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-TPRM-INVENTORY-001",
+      "target": "fw:iso-42001",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-TPRM-MODEL-CHANGE-001",
+      "target": "fw:nist-ai-rmf",
+      "type": "binds_to"
+    },
+    {
+      "source": "control:CTRL-TPRM-HALLUCINATION-001",
+      "target": "fw:eu-ai-act",
+      "type": "binds_to"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "control:CTRL-TPRM-INVENTORY-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "control:CTRL-TPRM-ESCALATION-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "risk:fourth-party-opacity",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "risk:hallucination-action",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "cap:multimodal",
+      "target": "risk:modality-creep",
+      "type": "requires"
+    },
+    {
+      "source": "control:CTRL-TPRM-HALLUCINATION-001",
+      "target": "cap:autonomous-action",
+      "type": "protects"
+    },
+    {
+      "source": "asset:gd-investigation-agent",
+      "target": "asset:investigation-bus",
+      "type": "produces"
+    },
+    {
+      "source": "control:CTRL-MC-INVEST-001",
+      "target": "evidence:investigation-pack",
+      "type": "produces"
+    },
+    {
+      "source": "detector:investigation-sla",
+      "target": "control:CTRL-MC-INVEST-001",
+      "type": "validates"
+    },
+    {
+      "source": "control:CTRL-MC-RESIDENCY-001",
+      "target": "risk:cross-region-inference",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-ZTNA-AGENT-001",
+      "target": "risk:agent-control-plane-bypass",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-NET-EGRESS-001",
+      "target": "risk:agent-control-plane-bypass",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-DLP-AGENT-001",
+      "target": "risk:data-leakage",
+      "type": "mitigates"
+    },
+    {
+      "source": "control:CTRL-DLP-AGENT-001",
+      "target": "asset:dlp-plane",
+      "type": "requires"
+    },
+    {
+      "source": "control:CTRL-ZTNA-AGENT-001",
+      "target": "asset:ztna-edge",
+      "type": "requires"
+    },
+    {
+      "source": "control:CTRL-NET-EGRESS-001",
+      "target": "asset:network-sse",
+      "type": "requires"
+    },
+    {
+      "source": "control:CTRL-CSPM-SCOPE-001",
+      "target": "asset:cspm-plane",
+      "type": "requires"
+    },
+    {
+      "source": "detector:agent-ztna-path",
+      "target": "control:CTRL-ZTNA-AGENT-001",
+      "type": "validates"
+    },
+    {
+      "source": "detector:agent-dlp-inline",
+      "target": "control:CTRL-DLP-AGENT-001",
+      "type": "validates"
+    },
+    {
+      "source": "control:CTRL-MC-INVEST-001",
+      "target": "fw:nist-ai-rmf",
+      "type": "binds_to"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "control:CTRL-DLP-AGENT-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:zscaler-ai",
+      "target": "control:CTRL-ZTNA-AGENT-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "job:plaid-grc",
+      "target": "control:CTRL-MC-INVEST-001",
+      "type": "maps_to_role"
+    },
+    {
+      "source": "asset:investigation-bus",
+      "target": "evidence:investigation-pack",
+      "type": "produces"
+    }
+  ]
+}

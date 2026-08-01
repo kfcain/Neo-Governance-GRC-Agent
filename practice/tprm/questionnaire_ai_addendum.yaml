@@ -1,0 +1,60 @@
+# AI Vendor / TPRM questionnaire addendum (lab template)
+# Use alongside SIG/CAIQ — never instead of them.
+
+sections:
+  - id: inventory
+    title: AI inventory & AIBOM
+    questions:
+      - id: Q1
+        text: List every AI feature in scope and whether it is optional or default-on.
+      - id: Q2
+        text: Provide an AI Bill of Materials (models, versions/channels, providers, modalities).
+      - id: Q3
+        text: List all AI subprocessors and MCP/connectors in the request path.
+
+  - id: data
+    title: Data use, training, retention
+    questions:
+      - id: Q4
+        text: Is customer data used to train, fine-tune, or evaluate models? Contractual + technical opt-out?
+      - id: Q5
+        text: Prompt/output retention period, regions, and deletion including embeddings/caches?
+      - id: Q6
+        text: Do humans review customer prompts/outputs? Under what access controls?
+
+  - id: security
+    title: Security & autonomy
+    questions:
+      - id: Q7
+        text: What autonomous actions can the product take without a human?
+      - id: Q8
+        text: Kill switch / per-tenant disable SLA?
+      - id: Q9
+        text: Logging/trace retention sufficient for incident reconstruction?
+      - id: Q10
+        text: Controls for prompt injection, tool abuse, and secret redaction?
+
+  - id: quality
+    title: Quality, hallucination, modality
+    questions:
+      - id: Q11
+        text: How do you measure hallucination, bias, and robustness? Share recent eval results.
+      - id: Q12
+        text: Which modalities are enabled (text/image/audio/video)? What changed in the last 12 months?
+      - id: Q13
+        text: Notification window for model/provider/modality changes?
+
+  - id: regulatory
+    title: Regulatory cooperation
+    questions:
+      - id: Q14
+        text: Could our deployment be high-risk under the EU AI Act? What deployer docs do you provide?
+      - id: Q15
+        text: ISO 42001 / AI RMF alignment evidence available?
+
+red_flags:
+  - Training on customer data without irrevocable opt-out
+  - Refusal to disclose model providers / subprocessors
+  - Silent model channel updates with no notify clause
+  - Autonomy without logging or kill switch
+  - New modality enabled without reassessment rights

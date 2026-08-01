@@ -1,0 +1,39 @@
+{
+  "control_id": "CHG-01",
+  "title": "Change Management Program",
+  "family": "CHG",
+  "description": "Mechanisms exist to facilitate the implementation of a change management program.",
+  "scf_question": "Does the organization facilitate the implementation of a change management program?",
+  "evidence_requests": [
+    "E-CHG-02"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC2.2-POF13",
+      "CC3.4",
+      "CC3.4-POF4",
+      "CC6.8-POF3",
+      "CC8.1",
+      "CC8.1-POF1",
+      "CC8.1-POF2",
+      "CC8.1-POF3",
+      "CC8.1-POF4",
+      "CC8.1-POF5",
+      "CC8.1-POF6",
+      "CC8.1-POF7",
+      "CC8.1-POF8",
+      "CC8.1-POF9",
+      "CC8.1-POF10",
+      "CC8.1-POF11",
+      "CC8.1-POF13",
+      "CC8.1-POF14",
+      "CC8.1-POF16"
+    ],
+    "general-nist-800-53-r5-2": [
+      "CM-03"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "CM-03"
+    ]
+  }
+}

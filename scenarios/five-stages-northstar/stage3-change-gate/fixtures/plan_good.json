@@ -1,0 +1,36 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.analytics_export",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "analytics_export",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "bucket": "northstar-analytics-export-2026",
+          "acl": null
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.analytics_export",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "analytics_export",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": ["create"],
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        }
+      }
+    }
+  ]
+}

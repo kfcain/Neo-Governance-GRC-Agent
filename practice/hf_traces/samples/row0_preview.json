@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.2",
+  "config_path": "experiments/appworld_test_normal/claude_code/openai_Azure_DeepSeek-V3.2/config.json",
+  "run_id": "2a21e94e0687",
+  "session_id": "2a21e94e0687_01661087",
+  "harness": "claude_code",
+  "benchmark": "appworld",
+  "benchmark_subset": "test_normal",
+  "models": [
+    "DeepSeek-V3.2"
+  ],
+  "score": 0.14300000000000002,
+  "success": false,
+  "status": "unfinished",
+  "steps": 28,
+  "action_count": 28,
+  "agent_cost": 0.8935562000000001,
+  "benchmark_cost": 0.0,
+  "execution_time": 3586.249272108078,
+  "total_tokens": 3764729,
+  "max_tokens": 122895,
+  "spans": [
+    {
+      "span_id": "29f911a143e3283a",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:27:42.923007+00:00",
+      "end_time": "2026-04-12T07:29:00.483000+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"I need to understand the task: Ashley wants to update RSVPs in a CSV file based on friends' latest replies to phone messages. Let me start by exploring the available tools and then proceed step by step.\\n\\n\"}, {\"type\": \"tool_call\", \"id\": \"call_cad5f02bc9c8424abdc072de\", \"name\": \"TodoWrite\", \"arguments\": {\"todos\": [{\"content\": \"Explore s\u2026[truncated]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "4e5e5b80486b4bf6850b4a7e63c99ddc",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 112814,
+        "gen_ai.usage.output_tokens": 234
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "95c07a3c0667a563",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:29:00.639035+00:00",
+      "end_time": "2026-04-12T07:30:15.204296+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\\n\\n\"}, {\"type\": \"tool_call\", \"id\": \"call_756cbf88dc6643d9a2989f29\", \"name\": \"TodoWrite\", \"arguments\": {\"todos\": [{\"content\": \"Explore supervisor profile and credentials\", \"status\": \"in_progress\", \"activeForm\": \"Exploring supervisor profile and credentials\"}, {\"content\": \"Access file system to locate CSV file\", \"status\": \"pending\", \"act\u2026[truncated]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "e1ba2ddc7ea54f05a7398d89d0179a36",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 113092,
+        "gen_ai.usage.output_tokens": 194
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "3bdcd18f331713c8",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:30:15.286779+00:00",
+      "end_time": "2026-04-12T07:33:21.483472+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"First, I need to get the supervisor's profile and credentials to log into the phone and file system applications\"}, {\"type\": \"tool_call\", \"id\": \"call_9810fdbd31284e789663a2ab\", \"name\": \"mcp__environment__supervisor__show_profile\", \"arguments\": {}}], \"finish_reason\": \"stop\"}]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "a20c904daea04bd48832d9c713cc9d15",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 113333,
+        "gen_ai.usage.output_tokens": 57
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "54c693b969bf04c4",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:33:22.557159+00:00",
+      "end_time": "2026-04-12T07:34:56.856348+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"\\n\\n\"}, {\"type\": \"tool_call\", \"id\": \"call_9200d0f167804161b99d2e24\", \"name\": \"mcp__environment__supervisor__show_account_passwords\", \"arguments\": {}}], \"finish_reason\": \"stop\"}]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "09bbf0c9fe804a46a94c1192123ab9b2",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 113467,
+        "gen_ai.usage.output_tokens": 38
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "c3ed11c5c9275c00",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:34:57.864849+00:00",
+      "end_time": "2026-04-12T07:37:31.635558+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Now I have the credentials. Let me mark this task as completed and move to accessing the file system\"}, {\"type\": \"tool_call\", \"id\": \"call_b83de82288f84a07bb737840\", \"name\": \"TodoWrite\", \"arguments\": {\"todos\": [{\"content\": \"Explore supervisor profile and credentials\", \"status\": \"completed\", \"activeForm\": \"Exploring supervisor profile and\u2026[truncated]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "584803e5f77a4a26bd35c5bcda1a56da",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 113724,
+        "gen_ai.usage.output_tokens": 214
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "80e020008b843e04",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:37:31.714971+00:00",
+      "end_time": "2026-04-12T07:38:16.628424+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"First, I need to log into the file system application\\n\\n\"}, {\"type\": \"tool_call\", \"id\": \"call_83d0dd9a2c4f490f852a573c\", \"name\": \"mcp__environment__file_system__login\", \"arguments\": {\"username\": \"as_moore@gmail.com\", \"password\": \"M*}9H25\"}}], \"finish_reason\": \"stop\"}]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "9b49423895af446487046f0229d6e1ec",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 113982,
+        "gen_ai.usage.output_tokens": 88
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "5e4e4812084f09bc",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:38:17.683331+00:00",
+      "end_time": "2026-04-12T07:39:58.576260+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Now I have the file system access token. Let me explore the directory structure to find the CSV file in \\\"~/documents/personal/\"}, {\"type\": \"tool_call\", \"id\": \"call_a578fdfc237544eb9b01c652\", \"name\": \"mcp__environment__file_system__show_directory\", \"arguments\": {\"directory_path\": \"~/documents/personal\", \"access_token\": \"eyJhbGciOiJIUzI1\u2026[truncated]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "b6df20715dd64fa7ade86e0d1393ee3f",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 114210,
+        "gen_ai.usage.output_tokens": 210
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    },
+    {
+      "span_id": "247fdbe363610886",
+      "trace_id": "4caf14f2a545ad8bbabe39a4264eb575",
+      "parent_span_id": "0ab2dc6c2263514b",
+      "name": "chat openai/azure/DeepSeek-V3.2",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_time": "2026-04-12T07:39:59.999060+00:00",
+      "end_time": "2026-04-12T07:42:38.034505+00:00",
+      "status": {
+        "code": 1,
+        "message": ""
+      },
+      "attributes": {
+        "error.type": null,
+        "gen_ai.conversation.id": "01661087",
+        "gen_ai.input.messages": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Context: {'policy': \\\"This environment provides a set of applications, each exposing a predefined set of APIs that may be used to perform tasks on behalf of the supervisor. The applications include: supervisor, amazon, phone, file_system, spotify, venmo, gmail, splitwise, simple_note, todoist.\\\\n The available applications and their APIs are\u2026[truncated]",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.output.messages": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Great! I found the file: `reunion_party_invitees.csv`. Let me examine its\"}, {\"type\": \"tool_call\", \"id\": \"call_df7d50c0953242009654a25d\", \"name\": \"mcp__environment__file_system__show_file\", \"arguments\": {\"file_path\": \"~/documents/personal/reunion_party_invitees.csv\", \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmaWxl\u2026[truncated]",
+        "gen_ai.output.type": "tool_call",
+        "gen_ai.provider.name": "azure.ai.openai",
+        "gen_ai.request.max_tokens": 8192,
+        "gen_ai.request.model": "DeepSeek-V3.2",
+        "gen_ai.request.stop_sequences": null,
+        "gen_ai.request.temperature": 1.0,
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.response.id": "476fa3285460490d9bc905f140f1fc87",
+        "gen_ai.response.model": "DeepSeek-V3.2",
+        "gen_ai.system_instructions": null,
+        "gen_ai.tool.definitions": "[{\"type\": \"function\", \"name\": \"Task\", \"parameters\": {\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"type\": \"object\", \"properties\": {\"description\": {\"description\": \"A short (3-5 word) description of the task\", \"type\": \"string\"}, \"prompt\": {\"description\": \"The task for the agent to perform\", \"type\": \"string\"}, \"subagent_type\": {\"description\": \"The type of specialized agent to use for th\u2026[truncated]",
+        "gen_ai.usage.input_tokens": 114568,
+        "gen_ai.usage.output_tokens": 214
+      },
+      "resource_attributes": {
+        "deployment.environment.name": "dev",
+        "service.name": "exgentic",
+        "service.namespace": "exgentic",
+        "service.version": "1.0.0",
+        "telemetry.sdk.language": "python",
+        "telemetry.sdk.name": "opentelemetry",
+        "telemetry.sdk.version": "1.41.0"
+      },
+      "events": "[]"
+    }
+  ],
+  "collected_at": "2026-05-18T09:27:45.841329+00:00"
+}

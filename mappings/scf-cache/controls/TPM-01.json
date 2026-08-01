@@ -1,0 +1,45 @@
+{
+  "control_id": "TPM-01",
+  "title": "Third-Party Management",
+  "family": "TPM",
+  "description": "Mechanisms exist to facilitate the implementation of third-party management controls.",
+  "scf_question": "Does the organization facilitate the implementation of third-party management controls?",
+  "evidence_requests": [
+    "E-TPM-03",
+    "E-TPM-06"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC1.1-POF5",
+      "CC1.4-POF2",
+      "CC1.4-POF3",
+      "CC2.3-POF9",
+      "CC2.3-POF10",
+      "CC2.3-POF12",
+      "CC3.3",
+      "CC3.4-POF5",
+      "CC9.1",
+      "CC9.2",
+      "CC9.2-POF1",
+      "CC9.2-POF2",
+      "CC9.2-POF3",
+      "CC9.2-POF4",
+      "CC9.2-POF5",
+      "CC9.2-POF6",
+      "CC9.2-POF7",
+      "CC9.2-POF8",
+      "CC9.2-POF9",
+      "CC9.2-POF10",
+      "CC9.2-POF11",
+      "CC9.2-POF12"
+    ],
+    "general-nist-800-53-r5-2": [
+      "SA-04",
+      "SR-01"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "SA-04",
+      "SR-01"
+    ]
+  }
+}

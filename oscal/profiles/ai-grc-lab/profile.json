@@ -1,0 +1,21 @@
+{
+  "profile": {
+    "uuid": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
+    "metadata": {
+      "title": "AI GRC Governance Lab Control Profile",
+      "last-modified": "2026-07-31T20:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2"
+    },
+    "imports": [
+      {
+        "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.3.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+        "include-controls": [
+          {
+            "with-ids": ["ac-3", "au-3", "cm-3", "si-4"]
+          }
+        ]
+      }
+    ]
+  }
+}

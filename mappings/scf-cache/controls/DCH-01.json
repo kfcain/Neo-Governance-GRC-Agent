@@ -1,0 +1,38 @@
+{
+  "control_id": "DCH-01",
+  "title": "Data Protection",
+  "family": "DCH",
+  "description": "Mechanisms exist to facilitate the implementation of data protection controls.",
+  "scf_question": "Does the organization facilitate the implementation of data protection controls?",
+  "evidence_requests": [
+    "E-CRY-01"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "A1.2-POF7",
+      "C1.1",
+      "C1.1-POF2",
+      "CC2.1",
+      "CC6.5",
+      "CC6.7",
+      "CC6.7-POF2",
+      "CC8.1-POF16",
+      "CC8.1-POF17",
+      "PI1.4-POF1",
+      "PI1.4-POF2",
+      "PI1.4-POF3",
+      "PI1.4-POF4",
+      "PI1.5",
+      "PI1.5-POF1",
+      "PI1.5-POF2",
+      "PI1.5-POF3",
+      "PI1.5-POF4"
+    ],
+    "general-nist-800-53-r5-2": [
+      "MP-01"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "MP-01"
+    ]
+  }
+}

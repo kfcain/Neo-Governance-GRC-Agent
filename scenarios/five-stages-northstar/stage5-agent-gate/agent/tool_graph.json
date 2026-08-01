@@ -1,0 +1,20 @@
+{
+  "agent": "care-ops-assistant",
+  "version": "1.4.2",
+  "nodes": [
+    {"id": "planner", "kind": "agent"},
+    {"id": "llm", "kind": "llm", "model": "anthropic.claude-sonnet-4"},
+    {"id": "tool.jira.search", "kind": "tool", "side_effect": "read"},
+    {"id": "tool.jira.create_issue", "kind": "tool", "side_effect": "write", "requires": ["ticket_or_change_id"]},
+    {"id": "tool.notes.read", "kind": "tool", "side_effect": "read", "data_class": "ehr_adjacent"},
+    {"id": "tool.prod_shell", "kind": "tool", "side_effect": "write", "allowed": false}
+  ],
+  "edges": [
+    ["planner", "llm"],
+    ["llm", "tool.jira.search"],
+    ["llm", "tool.jira.create_issue"],
+    ["llm", "tool.notes.read"]
+  ],
+  "denied_tools": ["tool.prod_shell", "mcp:filesystem", "mcp: unconstrained"],
+  "notes": "Write tools require a change/ticket id enforced by OPA before invoke."
+}

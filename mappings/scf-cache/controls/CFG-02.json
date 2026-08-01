@@ -1,0 +1,44 @@
+{
+  "control_id": "CFG-02",
+  "title": "Secure Baseline Configurations",
+  "family": "CFG",
+  "description": "Mechanisms exist to develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards.",
+  "scf_question": "Does the organization develop, document and maintain secure baseline configurations for Technology Assets, Applications and/or Services (TAAS) that are consistent with industry-accepted system hardening standards?",
+  "evidence_requests": [
+    "E-AST-12",
+    "E-AST-13",
+    "E-AST-14",
+    "E-AST-15",
+    "E-AST-16",
+    "E-AST-17",
+    "E-AST-18",
+    "E-AST-19",
+    "E-AST-20",
+    "E-AST-21"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.1-POF7",
+      "CC6.7-POF1",
+      "CC7.1",
+      "CC7.1-POF1",
+      "CC8.1",
+      "CC8.1-POF6",
+      "CC8.1-POF12"
+    ],
+    "general-nist-800-53-r5-2": [
+      "CM-02",
+      "CM-06",
+      "PL-10",
+      "SA-08",
+      "SA-15(05)"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "CM-02",
+      "CM-06",
+      "PL-10",
+      "SA-08",
+      "SA-15(05)"
+    ]
+  }
+}

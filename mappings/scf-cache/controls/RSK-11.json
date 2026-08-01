@@ -1,0 +1,17 @@
+{
+  "control_id": "RSK-11",
+  "title": "Risk Monitoring",
+  "family": "RSK",
+  "description": "Mechanisms exist to ensure risk monitoring as an integral part of the continuous monitoring strategy that includes monitoring the effectiveness of security, compliance and resilience controls, compliance and change management.",
+  "scf_question": "Does the organization ensure risk monitoring as an integral part of the continuous monitoring strategy that includes monitoring the effectiveness of security, compliance and resilience controls, compliance and change management?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [
+      "CA-07(04)"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "CA-07(04)"
+    ]
+  }
+}

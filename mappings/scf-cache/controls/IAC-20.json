@@ -1,0 +1,21 @@
+{
+  "control_id": "IAC-20",
+  "title": "Access Enforcement",
+  "family": "IAC",
+  "description": "Mechanisms exist to enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege.\"",
+  "scf_question": "Does the organization enforce Logical Access Control (LAC) permissions that conform to the principle of \"least privilege?\"",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.1"
+    ],
+    "general-nist-800-53-r5-2": [
+      "AC-03",
+      "AC-06"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "AC-03",
+      "AC-06"
+    ]
+  }
+}

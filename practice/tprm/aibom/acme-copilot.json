@@ -1,0 +1,45 @@
+{
+  "component_id": "cmp-acme-support-agent",
+  "vendor_id": "acme-copilot",
+  "vendor_name": "AcmeCopilot",
+  "feature": "ticket_summarizer",
+  "models": [
+    {
+      "name": "gpt-lab",
+      "version": "2026-07-01",
+      "provider": "lab-provider",
+      "channel": "stable"
+    }
+  ],
+  "modalities": ["text"],
+  "data_classes": ["customer_support", "PII_possible"],
+  "training_on_customer_data": false,
+  "prompt_retention_days": 0,
+  "subprocessors": ["lab-provider"],
+  "connectors": [],
+  "autonomy_level": "draft_only",
+  "human_oversight": "required_before_send",
+  "eval_harness": {
+    "name": "hallucination_v1",
+    "hallucination_rate": 0.04,
+    "threshold": 0.08,
+    "last_run": "2026-07-20"
+  },
+  "change_notify_days": 30,
+  "security": {
+    "sso": true,
+    "dlp_integration": true,
+    "tenant_isolation": true,
+    "kill_switch": true
+  },
+  "contracts": {
+    "no_train_clause": true,
+    "model_change_notify": true,
+    "deletion_includes_embeddings": true
+  },
+  "owners": {
+    "business": "support-ops",
+    "tprm": "security-grc",
+    "escalation": "ciso-oncall"
+  }
+}

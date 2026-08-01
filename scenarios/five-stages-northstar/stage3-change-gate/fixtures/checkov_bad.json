@@ -1,0 +1,27 @@
+# Simulated Checkov findings for the BAD public bucket PR (no Checkov binary required in lab).
+[
+  {
+    "check_id": "CKV2_AWS_6",
+    "check_name": "Ensure that S3 bucket has Public Access block enabled",
+    "check_result": {"result": "FAILED"},
+    "file_path": "terraform/bad_public_bucket.tf",
+    "resource": "aws_s3_bucket_public_access_block.analytics_export",
+    "severity": "HIGH"
+  },
+  {
+    "check_id": "CKV_AWS_20",
+    "check_name": "Ensure the S3 bucket does not allow READ permissions to everyone",
+    "check_result": {"result": "FAILED"},
+    "file_path": "terraform/bad_public_bucket.tf",
+    "resource": "aws_s3_bucket.analytics_export",
+    "severity": "CRITICAL"
+  },
+  {
+    "check_id": "CKV_AWS_21",
+    "check_name": "Ensure S3 bucket has versioning enabled",
+    "check_result": {"result": "FAILED"},
+    "file_path": "terraform/bad_public_bucket.tf",
+    "resource": "aws_s3_bucket.analytics_export",
+    "severity": "MEDIUM"
+  }
+]

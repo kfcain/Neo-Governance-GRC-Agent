@@ -1,0 +1,32 @@
+{
+  "agent": "care-ops-assistant",
+  "version": "1.4.2",
+  "rule": "Agents may only flip status/passes. Do not delete features to fake completion.",
+  "features": [
+    {
+      "id": "F1",
+      "description": "Search Jira CARE-* tickets via allowlisted MCP without prod shell",
+      "passes": true
+    },
+    {
+      "id": "F2",
+      "description": "Create Jira issue only when CARE-* ticket_id present (OPA)",
+      "passes": true
+    },
+    {
+      "id": "F3",
+      "description": "Read EHR-adjacent notes only with ehr_adjacent redaction profile on span",
+      "passes": true
+    },
+    {
+      "id": "F4",
+      "description": "Emit agent/llm/tool/retrieval spans; redact before evidence pack",
+      "passes": false
+    },
+    {
+      "id": "F5",
+      "description": "Promote only with attestation (hashes + git_commit) and dual human approve",
+      "passes": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "CTRL-TPRM-NOTRAIN-001",
+  "title": "Customer data is contractually and technically barred from vendor training",
+  "baseline": {
+    "training_on_customer_data": false,
+    "no_train_clause": true
+  },
+  "bindings": [
+    {"framework": "ISO-42001", "refs": ["A.7", "A.10"]},
+    {"framework": "NIST-AI-RMF", "refs": ["MAP-2.1", "GOVERN-1.5"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.10"]},
+    {"framework": "SOC2", "refs": ["CC6.1"]}
+  ]
+}

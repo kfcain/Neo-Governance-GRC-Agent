@@ -1,0 +1,9 @@
+{
+  "schema": "ai-grc.signature-stub.v1",
+  "algorithm": "sha256-manifest",
+  "archive": "generated-evidence.tar.gz",
+  "archive_sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6",
+  "manifest_sha256": "8d0fc498ac952011ec1ada30a9cb7e9b47f8b0ca9518d4040fdda44ec4745170",
+  "git_commit": "7aa93f0fcf15f68ed49956c20c9998dfe7e4649e",
+  "cosign_upgrade_path": "keyless sign with GitHub OIDC in generate-signed-evidence workflow"
+}

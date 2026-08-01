@@ -1,0 +1,24 @@
+{
+  "id": "CTRL-CCM-OVERSIGHT-001",
+  "title": "Continuous controls monitoring oversight",
+  "baseline": {
+    "control_board_required": true,
+    "assurance_graph_verified": true
+  },
+  "detectors": [
+    {"type": "ccm_evaluator"},
+    {"type": "assurance_graph", "script": "scripts/verify-assurance-graph.sh"},
+    {"type": "funnel_routing", "harness": "practice/funnel"}
+  ],
+  "evidence": {
+    "artifacts": ["control_board.json", "framework-satisfaction.json", "ASSURANCE-CHECKLIST.md"]
+  },
+  "scf_hubs": ["CPL-02", "MON-01"],
+  "bindings": [
+    {"framework": "SOC2", "refs": ["CC2.2", "CC7.2"], "via_scf": true},
+    {"framework": "NIST-800-53-R5", "refs": ["CA-07", "SI-04"], "via_scf": true},
+    {"framework": "FedRAMP-Rev5-Mod", "refs": ["CA-07", "SI-04"], "via_scf": true},
+    {"framework": "FedRAMP-20x-KSI", "refs": ["KSI-ContinuousMonitoring"]},
+    {"framework": "FedRAMP-CR26", "refs": ["CA-7-collaborative-conmon", "RFC-0026"]}
+  ]
+}

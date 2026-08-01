@@ -1,0 +1,11 @@
+# Checkov soft config used alongside OPA in the PR gate
+compact: true
+framework:
+  - terraform
+quiet: false
+skip-check: []
+soft-fail: false
+# Orgs often pin critical CKVs as hard fails:
+# CKV_AWS_18 — access logging
+# CKV_AWS_21 — versioning
+# CKV2_AWS_6 — public access block

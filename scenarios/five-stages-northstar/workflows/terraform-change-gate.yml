@@ -1,0 +1,67 @@
+name: terraform-change-gate
+
+# Stage 3 — what must run when engineers open a PR that adds a public S3 bucket.
+# Correct pattern: terraform plan JSON → Conftest/OPA deny + Checkov; block merge; upload artifacts.
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+      - "**/*.tf"
+
+permissions:
+  contents: read
+  id-token: write   # OIDC to AWS for artifact upload
+  pull-requests: write
+
+jobs:
+  pac-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform init + plan
+        working-directory: terraform
+        run: |
+          terraform init -backend=false
+          terraform plan -out=tfplan
+          terraform show -json tfplan > plan.json
+
+      - name: Conftest / OPA policy gate
+        uses: open-policy-agent/conftest-action@v1
+        with:
+          files: terraform/plan.json
+          policy: policy/
+          # non-zero exit fails the job → blocks merge when required
+
+      - name: Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          config_file: .checkov.yaml
+          soft_fail: false
+          output_format: json
+          output_file_path: checkov.out.json
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/ci-terraform-gate
+          aws-region: us-east-1
+
+      - name: Upload gate artifacts (integrity for auditors)
+        run: |
+          STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          DEST=s3://northstar-ccm-evidence-prod/CI-GATES/terraform/${{ github.sha }}/${STAMP}/
+          aws s3 cp terraform/plan.json "$DEST"
+          aws s3 cp checkov.out.json "$DEST" || true
+          sha256sum terraform/plan.json checkov.out.json > manifest.sha256
+          aws s3 cp manifest.sha256 "$DEST"
+
+      # Branch protection: require this check. Not "LGTM from a teammate who glanced at the .tf"
+      # Not "merge now; let Wiz find it next week"

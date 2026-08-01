@@ -1,0 +1,25 @@
+{
+  "id": "CTRL-AI-TRACE-001",
+  "title": "Agent runs emit complete tool/LLM/retrieval traces",
+  "baseline": {
+    "required_span_kinds": ["agent", "llm", "tool", "retrieval"],
+    "redaction": "required"
+  },
+  "detectors": [
+    {"type": "span_coverage", "policy": "policies/agent_trace_coverage.rego"}
+  ],
+  "evidence": {
+    "artifacts": ["trace.json", "redaction_report.json", "evaluation.json"]
+  },
+  "bindings": [
+    {"framework": "NIST-AI-RMF", "refs": ["MEASURE-2.3", "GOVERN-1.5"]},
+    {"framework": "ISO-42001", "refs": ["A.6.2.6", "A.8.2"]},
+    {"framework": "EU-AI-Act", "refs": ["Art.12"]},
+    {"framework": "SOC2", "refs": ["CC7.2", "CC7.3"], "via_scf": true},
+    {"framework": "NIST-800-53-R5", "refs": ["AU-03", "AU-12", "SI-04"], "via_scf": true},
+    {"framework": "FedRAMP-Rev5-Mod", "refs": ["AU-03", "AU-12", "SI-04"], "via_scf": true},
+    {"framework": "FedRAMP-20x-KSI", "refs": ["KSI-Logging-Continuous"]},
+    {"framework": "FedRAMP-CR26", "refs": ["machine-readable-conmon-evidence"]}
+  ],
+  "scf_hubs": ["MON-01", "MON-03", "MON-06"]
+}

@@ -1,0 +1,21 @@
+{
+  "control_id": "DCH-02",
+  "title": "Data & Asset Classification",
+  "family": "DCH",
+  "description": "Mechanisms exist to ensure data and assets are categorized in accordance with applicable statutory, regulatory and contractual requirements.",
+  "scf_question": "Does the organization ensure data and assets are categorized in accordance with applicable statutory, regulatory and contractual requirements?",
+  "evidence_requests": [
+    "E-DCH-01",
+    "E-DCH-02"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "C1.1",
+      "CC2.1",
+      "CC2.1-POF7",
+      "CC6.1-POF1"
+    ],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": []
+  }
+}

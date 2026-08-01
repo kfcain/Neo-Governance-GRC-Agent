@@ -1,0 +1,26 @@
+{
+  "control_id": "IAC-02",
+  "title": "Identification & Authentication for Organizational Users",
+  "family": "IAC",
+  "description": "Mechanisms exist to uniquely identify and centrally Authenticate, Authorize and Audit (AAA) organizational users and processes acting on behalf of organizational users.",
+  "scf_question": "Does the organization uniquely identify and centrally Authenticate, Authorize and Audit (AAA) organizational users and processes acting on behalf of organizational users?",
+  "evidence_requests": [
+    "E-IAM-05",
+    "E-IAM-06",
+    "E-IAM-13"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.1",
+      "CC6.1-POF3",
+      "CC6.1-POF4",
+      "CC6.1-POF8"
+    ],
+    "general-nist-800-53-r5-2": [
+      "IA-02"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "IA-02"
+    ]
+  }
+}

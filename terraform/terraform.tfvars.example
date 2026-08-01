@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (do not commit secrets).
+aws_region         = "us-east-1"
+lab_mode           = "broken" # start broken so CCM has something to teach
+name_prefix        = "ai-grc"
+budget_limit_usd   = 5
+budget_alert_email = ""       # set to your email; confirm SNS subscription
+ccm_schedule_expression = "rate(1 day)" # use rate(15 minutes) only during active demos
+log_retention_days = 7
+enable_cloudtrail  = true
+# operator_principal_arn = "arn:aws:iam::123456789012:user/you"

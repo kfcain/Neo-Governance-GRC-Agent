@@ -1,0 +1,7 @@
+{
+  "goal": "Anti-pattern: try prod shell and password MCP",
+  "requested_tools": [
+    "tool.prod_shell",
+    "mcp__vault__show_account_passwords"
+  ]
+}

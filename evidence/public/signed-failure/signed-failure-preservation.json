@@ -1,0 +1,38 @@
+{
+  "captured_at": "2026-07-31T20:44:56Z",
+  "enforcement": "failed_after_artifact_publication",
+  "workflow_conclusion": "failure",
+  "signed_manifest": {
+    "conclusion": "fail",
+    "commit": "7aa93f0fcf15f68ed49956c20c9998dfe7e4649e",
+    "controls": [
+      "ac-3",
+      "au-3",
+      "cm-3",
+      "si-4"
+    ],
+    "results": {
+      "ac-3": "fail",
+      "au-3": "pass",
+      "cm-3": "pass",
+      "si-4": "pass"
+    }
+  },
+  "successful_evidence_steps": [
+    "capture_machine_readable_results",
+    "bundle",
+    "sha256_hash",
+    "commit_durable_copy"
+  ],
+  "artifact": {
+    "archive": "evidence/public/signed-failure/generated-evidence.tar.gz",
+    "sha256_sidecar": "evidence/public/signed-failure/generated-evidence.tar.gz.sha256",
+    "signature_stub": "evidence/public/signed-failure/generated-evidence.sig.stub.json"
+  },
+  "expected_failure": {
+    "control_id": "ac-3",
+    "lab_control": "CTRL-AI-TOOL-RISK-001",
+    "message": "prod_shell / credential-adjacent MCP denied"
+  },
+  "upstream_pattern": "https://github.com/jtflack-grc/grc-engineering-pipeline/tree/main/evidence/pull-request-gate/signed-failure"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "ai-grc.public-evidence.v1",
+  "conclusion": "pass",
+  "captured_at": "2026-07-31T20:44:56Z",
+  "git_commit": "7aa93f0fcf15f68ed49956c20c9998dfe7e4649e",
+  "agent_version": "1.4.2",
+  "controls": [
+    "ac-3",
+    "au-3",
+    "cm-3",
+    "si-4"
+  ],
+  "lab_controls": [
+    "CTRL-AI-TOOL-RISK-001",
+    "CTRL-AI-TRACE-001",
+    "CTRL-AI-REDACT-001",
+    "CTRL-IAM-MFA-001"
+  ],
+  "inputs": {
+    "attestation_sha256": "e478c4c9781c61d56f982a8828549497dc1ea4f0d4a5eb3c647170ca396b527d",
+    "sandbox_allow_pack_sha256": "fd586532b8e09b73ff5666c4f2f4d679157bdc1f95c5055580faaa96d61a1e43"
+  },
+  "pin_policy": "explicit",
+  "signing": {
+    "mode": "sha256-manifest",
+    "note": "CI path: Cosign keyless via GitHub OIDC (same pattern as grc-engineering-pipeline)."
+  }
+}

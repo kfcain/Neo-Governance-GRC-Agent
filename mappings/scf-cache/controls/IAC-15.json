@@ -1,0 +1,22 @@
+{
+  "control_id": "IAC-15",
+  "title": "Account Management",
+  "family": "IAC",
+  "description": "Mechanisms exist to proactively govern account management of individual, group, system, service, application, guest and temporary accounts.",
+  "scf_question": "Does the organization proactively govern account management of individual, group, system, service, application, guest and temporary accounts?",
+  "evidence_requests": [
+    "E-IAM-07",
+    "E-IAM-08"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC6.1"
+    ],
+    "general-nist-800-53-r5-2": [
+      "AC-02"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "AC-02"
+    ]
+  }
+}

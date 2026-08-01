@@ -1,0 +1,120 @@
+{
+  "component-definition": {
+    "uuid": "b2c3d4e5-f6a7-4890-b123-456789abcdef",
+    "metadata": {
+      "title": "AI GRC Governance Lab Component Definition",
+      "last-modified": "2026-07-31T20:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2"
+    },
+    "components": [
+      {
+        "uuid": "c3d4e5f6-a7b8-4901-c234-56789abcdef0",
+        "type": "software",
+        "title": "Sourceline AI GRC Governance Lab",
+        "description": "Evidence-first AI governance lab: pin-and-promote agent releases, MCP/tool allowlists, OTel trace packs, sandbox deny custody, and OSCAL traversal — aligned with public GRC engineering pipeline patterns while specializing in agentic systems.",
+        "purpose": "Provide machine-verifiable assurance for AI/agent controls and their supporting evidence without requiring AWS credentials for public review.",
+        "props": [
+          {
+            "name": "lab-differentiator",
+            "value": "agent-pin-and-promote"
+          },
+          {
+            "name": "lab-differentiator",
+            "value": "mcp-tool-allowlist-sandbox"
+          },
+          {
+            "name": "lab-differentiator",
+            "value": "otel-trace-evidence-packs"
+          },
+          {
+            "name": "lab-differentiator",
+            "value": "hf-agent-trace-governance"
+          },
+          {
+            "name": "upstream-pattern",
+            "value": "https://github.com/jtflack-grc/grc-engineering-pipeline"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "d4e5f6a7-b8c9-4012-d345-6789abcdef01",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.3.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "NIST SP 800-53 Rev. 5 controls bound to AI/agent implementations in this lab.",
+            "implemented-requirements": [
+              {
+                "uuid": "e5f6a7b8-c9d0-4123-e456-789abcdef012",
+                "control-id": "ac-3",
+                "description": "Least privilege for agents: git-versioned tool_graph + OPA deny for prod_shell / credential MCP; sandbox job fails closed on denied tools. Lab CTRL-AI-TOOL-RISK-001.",
+                "props": [
+                  { "name": "lab-control", "value": "CTRL-AI-TOOL-RISK-001" },
+                  { "name": "implementation", "value": "stage5-agent-gate/policy/agent_tools.rego" },
+                  { "name": "implementation", "value": "sandbox/agent-job/run_job.py" }
+                ],
+                "links": [
+                  {
+                    "href": "../../../evidence/public/signed-bundle/generated-evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Canonical pass evidence bundle (attestation + allow sandbox)"
+                  }
+                ]
+              },
+              {
+                "uuid": "f6a7b8c9-d0e1-4234-f567-89abcdef0123",
+                "control-id": "au-3",
+                "description": "Agent/llm/tool/retrieval spans required; redaction at collector; evidence packs hashed. Lab CTRL-AI-TRACE-001 / CTRL-AI-REDACT-001.",
+                "props": [
+                  { "name": "lab-control", "value": "CTRL-AI-TRACE-001" },
+                  { "name": "lab-control", "value": "CTRL-AI-REDACT-001" },
+                  { "name": "implementation", "value": "practice/agent_tracer" },
+                  { "name": "implementation", "value": "practice/hf_traces" }
+                ],
+                "links": [
+                  {
+                    "href": "../../../evidence/public/signed-bundle/generated-evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Canonical pass evidence bundle"
+                  }
+                ]
+              },
+              {
+                "uuid": "a7b8c9d0-e1f2-4345-a678-9abcdef01234",
+                "control-id": "cm-3",
+                "description": "Agent configuration changes via pin-and-promote: explicit AgentRelease version, stacked PR layers, dual human approve, attestation includes git_commit.",
+                "props": [
+                  { "name": "lab-control", "value": "CTRL-AI-PROMOTE-001" },
+                  { "name": "implementation", "value": "stage5-agent-gate/agent/agent.yaml" },
+                  { "name": "implementation", "value": "workflows/agent-promote.yml" }
+                ],
+                "links": [
+                  {
+                    "href": "../../../evidence/public/signed-bundle/generated-evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Canonical pass evidence bundle"
+                  }
+                ]
+              },
+              {
+                "uuid": "b8c9d0e1-f2a3-4456-b789-abcdef012345",
+                "control-id": "si-4",
+                "description": "Continuous monitoring of agent estate: CCM, HF/funnel scoring, gateway/Meridian hooks, control board freshness.",
+                "props": [
+                  { "name": "lab-control", "value": "CTRL-IAM-MFA-001" },
+                  { "name": "implementation", "value": "practice/funnel" },
+                  { "name": "implementation", "value": "scenarios/five-stages-northstar" }
+                ],
+                "links": [
+                  {
+                    "href": "../../../evidence/public/signed-bundle/generated-evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Canonical pass evidence bundle"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

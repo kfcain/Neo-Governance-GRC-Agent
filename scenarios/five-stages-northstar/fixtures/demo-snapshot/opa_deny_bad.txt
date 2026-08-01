@@ -1,0 +1,5 @@
+[
+  "S3 bucket aws_s3_bucket.analytics_export sets acl=public-read (CTRL-AWS-S3-PUBLIC-001)",
+  "aws_s3_bucket_public_access_block.analytics_export disables block_public_acls",
+  "aws_s3_bucket_public_access_block.analytics_export disables restrict_public_buckets"
+]

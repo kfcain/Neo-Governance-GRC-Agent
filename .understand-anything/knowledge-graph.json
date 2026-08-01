@@ -1,0 +1,1566 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "ai-grc-governance-lab",
+    "languages": [
+      "markdown",
+      "python",
+      "rego",
+      "json"
+    ],
+    "frameworks": [
+      "OpenTelemetry",
+      "OPA",
+      "NIST AI RMF",
+      "ISO 42001",
+      "FedRAMP 20x"
+    ],
+    "description": "Learning lab tying AI governance and agent tracing into GRC engineering for Plaid and Zscaler role readiness.",
+    "analyzedAt": "2026-07-31T03:14:42.261542+00:00",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "# AI GRC Governance Lab  Graph-backed learning system connecting **AI governance**, **agent tracing**, and **GRC engineering** \u2014 aimed at:  - [Plaid Security Engineer, GRC](https://speedrun-talent-network.com/jobs/security-engineer-grc-plai",
+      "tags": [
+        "meta"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "# AI GRC Governance Lab \u2014 Agent Schema  This is a Karpathy-pattern LLM wiki + practice lab. Agents must:  1. Treat `raw/` as immutable source material (jobs, standards digests). 2. Write synthesis only into `wiki/` using `[[wikilinks]]`. 3.",
+      "tags": [
+        "meta"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:index.md",
+      "type": "document",
+      "name": "index.md",
+      "filePath": "index.md",
+      "summary": "# AI GRC Governance Lab  A graph-backed learning system that ties **AI governance** and **agent tracing** into **GRC engineering** principles \u2014 mapped to the Plaid GRC Engineering role and the Zscaler Principal AI Security Specialist role, ",
+      "tags": [
+        "meta"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:log.md",
+      "type": "document",
+      "name": "log.md",
+      "filePath": "log.md",
+      "summary": "# Operation Log  ## 2026-07-31 \u2014 Lab bootstrap  - Ingested Plaid Security Engineer GRC JD and Zscaler Principal AI Security Specialist JD into `raw/`. - Synthesized wiki spine connecting GRC engineering \u2194 AI governance \u2194 agent tracing. - Sc",
+      "tags": [
+        "meta"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:wiki/agent-tracing-as-evidence.md",
+      "type": "document",
+      "name": "Agent Tracing as Evidence",
+      "filePath": "wiki/agent-tracing-as-evidence.md",
+      "summary": "# Agent Tracing as Evidence An agent trace is a **structured chronicle** of what an autonomous system did: prompts, model calls, tool/MCP invocations, retrievals, approvals, and outcomes. ## Why this is GRC If you cannot reconstruct an agent decision path, you cannot: - Prove Art",
+      "tags": [
+        "wiki",
+        "agent"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/ai-governance-spine.md",
+      "type": "document",
+      "name": "AI Governance Spine",
+      "filePath": "wiki/ai-governance-spine.md",
+      "summary": "# AI Governance Spine One shared spine for AI risk, expressed three ways: | Layer | Artifact | |---|---| | Law / regulation | [[eu-ai-act-obligations]] | | Management system | [[iso-42001-aims]] | | Risk practice | [[nist-ai-rmf]] | | Engineering implementation | [[controls-as-co",
+      "tags": [
+        "wiki",
+        "ai"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/assess-once-comply-many.md",
+      "type": "document",
+      "name": "Assess Once, Comply Many",
+      "filePath": "wiki/assess-once-comply-many.md",
+      "summary": "# Assess Once, Comply Many Technical control evaluated once; framework overlays bind many attestations. ## Example (this lab) `CTRL-AI-TRACE-001` (complete agent traces with redaction) binds to: | Framework | Why it counts | |---|---| | NIST AI RMF MEASURE / GOVERN | Monitoring +",
+      "tags": [
+        "wiki",
+        "assess"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/continuous-controls-monitoring.md",
+      "type": "document",
+      "name": "Continuous Controls Monitoring (CCM)",
+      "filePath": "wiki/continuous-controls-monitoring.md",
+      "summary": "# Continuous Controls Monitoring (CCM) CCM = continuously collect system state \u2192 evaluate against control baselines \u2192 alert on drift \u2192 retain evidence. ## Pipeline ``` sources \u2192 collectors \u2192 normalize \u2192 evaluate \u2192 evidence pack \u2192 bindings \u2192 risk KPI ``` ## AI estate additions For",
+      "tags": [
+        "wiki",
+        "continuous"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/controls-as-code.md",
+      "type": "document",
+      "name": "Controls as Code",
+      "filePath": "wiki/controls-as-code.md",
+      "summary": "# Controls as Code Represent each control as structured data + executable check \u2014 not a wiki paragraph. ## Minimum schema ```yaml id: CTRL-AI-TRACE-001 title: Agent runs emit complete tool-call traces baseline: required_span_kinds: [llm, tool, retrieval] redaction: required detec",
+      "tags": [
+        "wiki",
+        "controls"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/cursor-skills-map.md",
+      "type": "document",
+      "name": "Cursor Skills Map",
+      "filePath": "wiki/cursor-skills-map.md",
+      "summary": "# Cursor Skills Map Skills available in this environment that compound for AI\u00d7GRC learning: | Skill | Use in this lab | |---|---| | `understand` / `understand-domain` / `understand-knowledge` | Graph engineering on wiki + future repos | | `understand-chat` / `understand-diff` / `",
+      "tags": [
+        "wiki",
+        "cursor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/eu-ai-act-obligations.md",
+      "type": "document",
+      "name": "EU AI Act \u2014 Obligations (lab view)",
+      "filePath": "wiki/eu-ai-act-obligations.md",
+      "summary": "# EU AI Act \u2014 Obligations (lab view) Risk-tiered. High-risk systems carry the heavy engineering load: risk management, data governance, transparency, human oversight, accuracy/robustness/cybersecurity, **logging**, technical documentation, post-market monitoring. ## Traceability ",
+      "tags": [
+        "wiki",
+        "eu"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/eval-gates-as-controls.md",
+      "type": "document",
+      "name": "Eval Gates as Controls",
+      "filePath": "wiki/eval-gates-as-controls.md",
+      "summary": "# Eval Gates as Controls Evals are not only quality tools \u2014 they are **pre-deploy and continuous controls**. ## Mapping | Eval type | Control role | |---|---| | Capability eval | Proves intended behavior exists | | Regression eval | Detects control/behavior drift | | Safety / PII",
+      "tags": [
+        "wiki",
+        "eval"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/evidence-as-telemetry.md",
+      "type": "document",
+      "name": "Evidence as Telemetry",
+      "filePath": "wiki/evidence-as-telemetry.md",
+      "summary": "# Evidence as Telemetry Evidence is not a screenshot folder. It is structured, hashed, timestamped signal produced by living systems. ## Evidence pack v1 (this lab) ```json { \"pack_id\": \"...\", \"control_ids\": [\"CTRL-AI-TRACE-001\"], \"collected_at\": \"ISO-8601\", \"artifacts\": [{\"name\"",
+      "tags": [
+        "wiki",
+        "evidence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/fedramp-20x-ksi.md",
+      "type": "document",
+      "name": "FedRAMP 20x and Key Security Indicators",
+      "filePath": "wiki/fedramp-20x-ksi.md",
+      "summary": "# FedRAMP 20x and Key Security Indicators FedRAMP 20x replaces document theater with continuous, machine-readable validation of security outcomes (KSIs). ## Engineering stack that matches 20x 1. **Prevent** \u2014 org SCPs / guardrails 2. **Pre-deploy** \u2014 IaC + OPA/cfn-guard in CI 3. ",
+      "tags": [
+        "wiki",
+        "fedramp"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/graph-engineering-method.md",
+      "type": "document",
+      "name": "Graph Engineering Method",
+      "filePath": "wiki/graph-engineering-method.md",
+      "summary": "# Graph Engineering Method Use the same discipline as Cursor's **understand-anything** skills \u2014 but for GRC/AI governance knowledge, not only codebases. ## Layers | Layer | Content | |---|---| | Code graph | `/understand` on grc-lab / academy collectors | | Domain graph | `/under",
+      "tags": [
+        "wiki",
+        "graph"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/grc-engineering-principles.md",
+      "type": "document",
+      "name": "GRC Engineering Principles",
+      "filePath": "wiki/grc-engineering-principles.md",
+      "summary": "# GRC Engineering Principles GRC Engineering treats governance, risk, and compliance as **software systems** with: 1. **Structured sources of truth** \u2014 controls, policies, mappings as versioned data 2. **Live inputs** \u2014 cloud/SaaS/IdP/CI state, not screenshots 3. **Deterministic ",
+      "tags": [
+        "wiki",
+        "grc"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/grc-recovery-lab-bridge.md",
+      "type": "document",
+      "name": "GRC Recovery Lab Bridge",
+      "filePath": "wiki/grc-recovery-lab-bridge.md",
+      "summary": "# GRC Recovery Lab Bridge Prior agent: **GRC engineering concepts** \u00b7 branch `cursor/grc-recovery-lab-3ebd` ## Already built - Terraform compliant/broken targets - Domain packs + CCM evaluators - FedRAMP 20x lifecycle (SCP \u2192 IaC \u2192 runtime \u2192 threat \u2192 evidence) - SCF assess-once hu",
+      "tags": [
+        "wiki",
+        "grc"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/iso-42001-aims.md",
+      "type": "document",
+      "name": "ISO/IEC 42001 \u2014 AI Management System",
+      "filePath": "wiki/iso-42001-aims.md",
+      "summary": "# ISO/IEC 42001 \u2014 AI Management System Certifiable AIMS. Think ISO 27001 for AI: policy, roles, risk, lifecycle, suppliers, monitoring, improvement. ## Why GRC engineers care 42001 forces **evidence of operation**, not policy PDFs. That matches [[evidence-as-telemetry]]. Useful A",
+      "tags": [
+        "wiki",
+        "iso"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/learning-loop.md",
+      "type": "document",
+      "name": "Learning Loop",
+      "filePath": "wiki/learning-loop.md",
+      "summary": "# Learning Loop Not a reading list \u2014 a repeating build loop. ## Weekly cadence (Plaid-shaped build, Zscaler-shaped explain) 1. **Pick one failure mode** (e.g. missing tool spans, plaintext secret in trace, unsanctioned MCP). 2. **Break it** in the practice harness (`practice/agen",
+      "tags": [
+        "wiki",
+        "learning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/nist-ai-rmf.md",
+      "type": "document",
+      "name": "NIST AI RMF",
+      "filePath": "wiki/nist-ai-rmf.md",
+      "summary": "# NIST AI RMF Four functions: **GOVERN \u00b7 MAP \u00b7 MEASURE \u00b7 MANAGE**. ## Engineering hooks | Function | Agent/trace hook | |---|---| | GOVERN | Roles for who can deploy agents; redaction ownership at collector | | MAP | Inventory models, tools, MCP servers, data classes | | MEASURE ",
+      "tags": [
+        "wiki",
+        "nist"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/otel-openllmetry-audit-trails.md",
+      "type": "document",
+      "name": "OpenTelemetry / OpenLLMetry Audit Trails",
+      "filePath": "wiki/otel-openllmetry-audit-trails.md",
+      "summary": "# OpenTelemetry / OpenLLMetry Audit Trails Use OTEL as the transport; OpenLLMetry (or compatible gen_ai semantic conventions) as the vocabulary for LLM/tool spans. ## Architecture for compliance ``` Agent runtime \u2192 OTLP exporter \u2192 Collector (redact/transform) \u2192 sinks \u2502 \u251c\u2500 LangSmi",
+      "tags": [
+        "wiki",
+        "otel"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/plaid-grc-engineer.md",
+      "type": "document",
+      "name": "Plaid \u2014 Security Engineer, GRC",
+      "filePath": "wiki/plaid-grc-engineer.md",
+      "summary": "# Plaid \u2014 Security Engineer, GRC Job signal: own [[grc-engineering-principles]] as a productized discipline, not a ticket queue. ## What \"good\" looks like for this role | JD ask | Lab translation | |---|---| | Codified controls/policies/mappings | [[controls-as-code]] + SCF-style",
+      "tags": [
+        "wiki",
+        "plaid"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/practice-agent-trace-evidence.md",
+      "type": "document",
+      "name": "Practice: Agent Trace \u2192 Evidence",
+      "filePath": "wiki/practice-agent-trace-evidence.md",
+      "summary": "# Practice: Agent Trace \u2192 Evidence Offline harness that simulates an agent run, emits OTEL-like spans, redacts, evaluates controls, and writes a hashed evidence pack. ## Commands ```bash cd /agent/ai-grc-governance-lab python -m practice.agent_tracer run --scenario happy python -",
+      "tags": [
+        "wiki",
+        "practice"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/role-overlap-map.md",
+      "type": "document",
+      "name": "Role Overlap Map",
+      "filePath": "wiki/role-overlap-map.md",
+      "summary": "# Role Overlap Map Both jobs sit on the same spine: **govern AI and automation with measurable controls**. ``` \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 \u2502 AI / Agent Systems \u2502 \u2502 LLM \u00b7 RAG \u00b7 MCP \u00b7 tools\u2502 \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518 \u2502 \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510 \u2502 \u2502 \u2502 \u25bc \u25bc \u25bc Identity/ZT",
+      "tags": [
+        "wiki",
+        "role"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/shadow-ai-and-mcp-risk.md",
+      "type": "document",
+      "name": "Shadow AI and MCP Risk",
+      "filePath": "wiki/shadow-ai-and-mcp-risk.md",
+      "summary": "# Shadow AI and MCP Risk Shadow AI = unsanctioned models, plugins, or MCP servers outside the governed gateway. ## Attack / failure surface 1. Sensitive prompts leaving the trust boundary 2. MCP tools with over-broad filesystem/API access 3. Untracked agents changing production s",
+      "tags": [
+        "wiki",
+        "shadow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/sourceline-bridge.md",
+      "type": "document",
+      "name": "Sourceline Bridge",
+      "filePath": "wiki/sourceline-bridge.md",
+      "summary": "# Sourceline Bridge Prior agent: **Sourceline Academy Site** \u00b7 live `https://sourceline-academy.vercel.app` ## Already built (reuse, don't rewrite) - Evidence pack schemas + hash custody - Multi-framework bindings (HIPAA/SOC2/ISO/FedRAMP/CMMC) - AI / orchestration governance less",
+      "tags": [
+        "wiki",
+        "sourceline"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/trace-redaction-and-pii.md",
+      "type": "document",
+      "name": "Trace Redaction and PII",
+      "filePath": "wiki/trace-redaction-and-pii.md",
+      "summary": "# Trace Redaction and PII Traces often contain the most sensitive payload in the company: customer prompts, retrieved documents, tool arguments with secrets. ## Controls 1. Client-side anonymizers where available 2. **Collector-side** transform processors stripping `gen_ai.prompt",
+      "tags": [
+        "wiki",
+        "trace"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:wiki/zscaler-ai-security-specialist.md",
+      "type": "document",
+      "name": "Zscaler \u2014 Principal AI Security Specialist",
+      "filePath": "wiki/zscaler-ai-security-specialist.md",
+      "summary": "# Zscaler \u2014 Principal AI Security Specialist Job signal: teach enterprises how to adopt GenAI without losing data or trust \u2014 using Zero Trust + DLP + AI pattern fluency (RAG, agents, [[shadow-ai-and-mcp-risk|MCP]]). ## What \"good\" looks like for this role | JD ask | Lab translati",
+      "tags": [
+        "wiki",
+        "zscaler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:raw/framework-digests.md",
+      "type": "document",
+      "name": "framework-digests",
+      "filePath": "raw/framework-digests.md",
+      "summary": "# Raw: Framework digests (AI governance \u2229 GRC engineering)  Captured: 2026-07-31 \u00b7 Research synthesis for lab use (not official text)  ## FedRAMP 20x  - Shift from narrative packages \u2192 continuous, machine-readable evidence. - Key Security I",
+      "tags": [
+        "raw",
+        "source"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:raw/plaid-grc-jd.md",
+      "type": "document",
+      "name": "plaid-grc-jd",
+      "filePath": "raw/plaid-grc-jd.md",
+      "summary": "# Raw: Plaid \u2014 Security Engineer, GRC  Source: https://speedrun-talent-network.com/jobs/security-engineer-grc-plaid-587e83dd Also: https://plaid.com/careers/openings/security/security-engineer-grc/ Captured: 2026-07-31  ## Essence  Own GRC ",
+      "tags": [
+        "raw",
+        "source"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:raw/zscaler-ai-security-jd.md",
+      "type": "document",
+      "name": "zscaler-ai-security-jd",
+      "filePath": "raw/zscaler-ai-security-jd.md",
+      "summary": "# Raw: Zscaler \u2014 Principal AI Security Specialist (East)  Source: http://job-boards.greenhouse.io/zscaler/jobs/5174759007 Captured: 2026-07-31  ## Essence  Field-facing principal who bridges GenAI adoption with enterprise security \u2014 Solutio",
+      "tags": [
+        "raw",
+        "source"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:practice/agent_tracer/__init__.py",
+      "type": "file",
+      "name": "agent_tracer",
+      "filePath": "practice/agent_tracer/__init__.py",
+      "summary": "Offline agent-trace to hashed evidence pack harness with span coverage and redaction controls.",
+      "tags": [
+        "practice",
+        "tracing",
+        "python"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/query_control_graph.py",
+      "type": "file",
+      "name": "query_control_graph",
+      "filePath": "scripts/query_control_graph.py",
+      "summary": "Query assurance topology for job and control stories.",
+      "tags": [
+        "graph",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:practice/controls/CTRL-AI-REDACT-001.json",
+      "type": "config",
+      "name": "CTRL-AI-REDACT-001",
+      "filePath": "practice/controls/CTRL-AI-REDACT-001.json",
+      "summary": "Sensitive prompt/tool attributes are redacted before evidence storage",
+      "tags": [
+        "control",
+        "grc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:practice/controls/CTRL-AI-TRACE-001.json",
+      "type": "config",
+      "name": "CTRL-AI-TRACE-001",
+      "filePath": "practice/controls/CTRL-AI-TRACE-001.json",
+      "summary": "Agent runs emit complete tool/LLM/retrieval traces",
+      "tags": [
+        "control",
+        "grc"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "concept:asset:agent-runtime",
+      "type": "concept",
+      "name": "Agent runtime",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Planner/executor with tools and memory",
+      "tags": [
+        "control-graph",
+        "asset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:asset:mcp-server",
+      "type": "concept",
+      "name": "MCP server",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Tool bridge with authz boundary risk",
+      "tags": [
+        "control-graph",
+        "asset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:asset:llm-gateway",
+      "type": "concept",
+      "name": "LLM gateway",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Enterprise model access + DLP point",
+      "tags": [
+        "control-graph",
+        "asset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:asset:rag-corpus",
+      "type": "concept",
+      "name": "RAG corpus",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Retrieval store requiring tenancy/ACL",
+      "tags": [
+        "control-graph",
+        "asset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:cap:tool-calling",
+      "type": "concept",
+      "name": "Tool calling",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Agent invokes external tools/MCP",
+      "tags": [
+        "control-graph",
+        "agent_capability"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:cap:retrieval",
+      "type": "concept",
+      "name": "Retrieval",
+      "filePath": "mappings/control-graph.json",
+      "summary": "RAG fetch with ACL decisions",
+      "tags": [
+        "control-graph",
+        "agent_capability"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:cap:autonomous-action",
+      "type": "concept",
+      "name": "Autonomous action",
+      "filePath": "mappings/control-graph.json",
+      "summary": "State-changing actions needing oversight",
+      "tags": [
+        "control-graph",
+        "agent_capability"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:risk:shadow-ai",
+      "type": "concept",
+      "name": "Shadow AI",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Unsanctioned models/tools outside gateway",
+      "tags": [
+        "control-graph",
+        "risk"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:risk:data-leakage",
+      "type": "concept",
+      "name": "Data leakage",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Sensitive prompts/secrets leave trust boundary",
+      "tags": [
+        "control-graph",
+        "risk"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:risk:unauditable-action",
+      "type": "concept",
+      "name": "Unauditable action",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Actions without reconstructable traces",
+      "tags": [
+        "control-graph",
+        "risk"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:control:CTRL-AI-TRACE-001",
+      "type": "concept",
+      "name": "CTRL-AI-TRACE-001",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Complete agent/llm/tool/retrieval spans",
+      "tags": [
+        "control-graph",
+        "control"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:control:CTRL-AI-REDACT-001",
+      "type": "concept",
+      "name": "CTRL-AI-REDACT-001",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Redact sensitive span attributes before storage",
+      "tags": [
+        "control-graph",
+        "control"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:detector:span-coverage",
+      "type": "concept",
+      "name": "Span coverage detector",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Compares span kinds to baseline",
+      "tags": [
+        "control-graph",
+        "detector"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:detector:redaction",
+      "type": "concept",
+      "name": "Redaction detector",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Ensures strip rules fired; no residual secrets",
+      "tags": [
+        "control-graph",
+        "detector"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:evidence:trace-pack",
+      "type": "concept",
+      "name": "Trace evidence pack",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Hashed trace + redaction report + evaluation",
+      "tags": [
+        "control-graph",
+        "evidence"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:fw:nist-ai-rmf",
+      "type": "concept",
+      "name": "NIST AI RMF",
+      "filePath": "mappings/control-graph.json",
+      "summary": "GOVERN/MAP/MEASURE/MANAGE",
+      "tags": [
+        "control-graph",
+        "framework"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:fw:iso-42001",
+      "type": "concept",
+      "name": "ISO 42001",
+      "filePath": "mappings/control-graph.json",
+      "summary": "AI management system",
+      "tags": [
+        "control-graph",
+        "framework"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:fw:eu-ai-act",
+      "type": "concept",
+      "name": "EU AI Act",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Risk-tiered legal obligations",
+      "tags": [
+        "control-graph",
+        "framework"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:fw:soc2",
+      "type": "concept",
+      "name": "SOC 2",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Trust services criteria",
+      "tags": [
+        "control-graph",
+        "framework"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:fw:fedramp-20x",
+      "type": "concept",
+      "name": "FedRAMP 20x",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Continuous machine-readable KSIs",
+      "tags": [
+        "control-graph",
+        "framework"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:job:plaid-grc",
+      "type": "concept",
+      "name": "Plaid GRC Engineer",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Own GRC Eng; compliance-agents-as-code",
+      "tags": [
+        "control-graph",
+        "job_signal"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:job:zscaler-ai",
+      "type": "concept",
+      "name": "Zscaler AI Security Specialist",
+      "filePath": "mappings/control-graph.json",
+      "summary": "Field AI security; RAG/agents/MCP",
+      "tags": [
+        "control-graph",
+        "job_signal"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:wiki/agent-tracing-as-evidence.md",
+      "target": "document:wiki/nist-ai-rmf.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/agent-tracing-as-evidence.md",
+      "target": "document:wiki/evidence-as-telemetry.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:wiki/eu-ai-act-obligations.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:wiki/iso-42001-aims.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:wiki/nist-ai-rmf.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:wiki/controls-as-code.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:wiki/agent-tracing-as-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:wiki/eval-gates-as-controls.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/assess-once-comply-many.md",
+      "target": "document:wiki/grc-recovery-lab-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/continuous-controls-monitoring.md",
+      "target": "document:wiki/eval-gates-as-controls.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/continuous-controls-monitoring.md",
+      "target": "document:wiki/otel-openllmetry-audit-trails.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/continuous-controls-monitoring.md",
+      "target": "document:wiki/sourceline-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/controls-as-code.md",
+      "target": "document:wiki/graph-engineering-method.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/fedramp-20x-ksi.md",
+      "target": "document:wiki/grc-recovery-lab-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/grc-engineering-principles.md",
+      "target": "document:wiki/assess-once-comply-many.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/grc-engineering-principles.md",
+      "target": "document:wiki/grc-recovery-lab-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/grc-engineering-principles.md",
+      "target": "document:wiki/sourceline-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/iso-42001-aims.md",
+      "target": "document:wiki/evidence-as-telemetry.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/iso-42001-aims.md",
+      "target": "document:wiki/eu-ai-act-obligations.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/grc-engineering-principles.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/continuous-controls-monitoring.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/agent-tracing-as-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/otel-openllmetry-audit-trails.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/trace-redaction-and-pii.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/ai-governance-spine.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/shadow-ai-and-mcp-risk.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/fedramp-20x-ksi.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/learning-loop.md",
+      "target": "document:wiki/eval-gates-as-controls.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/nist-ai-rmf.md",
+      "target": "document:wiki/otel-openllmetry-audit-trails.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/otel-openllmetry-audit-trails.md",
+      "target": "document:wiki/trace-redaction-and-pii.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/grc-engineering-principles.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/controls-as-code.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/continuous-controls-monitoring.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/evidence-as-telemetry.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/assess-once-comply-many.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/practice-agent-trace-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/fedramp-20x-ksi.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/agent-tracing-as-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:wiki/grc-recovery-lab-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/practice-agent-trace-evidence.md",
+      "target": "document:wiki/controls-as-code.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/practice-agent-trace-evidence.md",
+      "target": "document:wiki/assess-once-comply-many.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/practice-agent-trace-evidence.md",
+      "target": "document:wiki/sourceline-bridge.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/role-overlap-map.md",
+      "target": "document:wiki/controls-as-code.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/role-overlap-map.md",
+      "target": "document:wiki/agent-tracing-as-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/role-overlap-map.md",
+      "target": "document:wiki/ai-governance-spine.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/role-overlap-map.md",
+      "target": "document:wiki/assess-once-comply-many.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/role-overlap-map.md",
+      "target": "document:wiki/shadow-ai-and-mcp-risk.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/role-overlap-map.md",
+      "target": "document:wiki/learning-loop.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/shadow-ai-and-mcp-risk.md",
+      "target": "document:wiki/agent-tracing-as-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/shadow-ai-and-mcp-risk.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/trace-redaction-and-pii.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/ai-governance-spine.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/iso-42001-aims.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/practice-agent-trace-evidence.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/nist-ai-rmf.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:wiki/role-overlap-map.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:raw/plaid-grc-jd.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/grc-engineering-principles.md",
+      "target": "document:raw/plaid-grc-jd.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/grc-recovery-lab-bridge.md",
+      "target": "document:raw/plaid-grc-jd.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/plaid-grc-engineer.md",
+      "target": "document:raw/plaid-grc-jd.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/ai-governance-spine.md",
+      "target": "document:raw/zscaler-ai-security-jd.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/zscaler-ai-security-specialist.md",
+      "target": "document:raw/zscaler-ai-security-jd.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/practice-agent-trace-evidence.md",
+      "target": "file:practice/agent_tracer/__init__.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:wiki/graph-engineering-method.md",
+      "target": "file:scripts/query_control_graph.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:practice/agent_tracer/__init__.py",
+      "target": "config:practice/controls/CTRL-AI-REDACT-001.json",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:practice/agent_tracer/__init__.py",
+      "target": "config:practice/controls/CTRL-AI-TRACE-001.json",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:cap:tool-calling",
+      "target": "concept:asset:agent-runtime",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:cap:tool-calling",
+      "target": "concept:asset:mcp-server",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:cap:retrieval",
+      "target": "concept:asset:rag-corpus",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:risk:shadow-ai",
+      "target": "concept:asset:llm-gateway",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:risk:unauditable-action",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-REDACT-001",
+      "target": "concept:risk:data-leakage",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:cap:tool-calling",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:cap:autonomous-action",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:detector:span-coverage",
+      "target": "concept:control:CTRL-AI-TRACE-001",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:detector:redaction",
+      "target": "concept:control:CTRL-AI-REDACT-001",
+      "type": "validates",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:evidence:trace-pack",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-REDACT-001",
+      "target": "concept:evidence:trace-pack",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:fw:nist-ai-rmf",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:fw:iso-42001",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:fw:eu-ai-act",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:fw:soc2",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-TRACE-001",
+      "target": "concept:fw:fedramp-20x",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-REDACT-001",
+      "target": "concept:fw:nist-ai-rmf",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-REDACT-001",
+      "target": "concept:fw:iso-42001",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-REDACT-001",
+      "target": "concept:fw:eu-ai-act",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:control:CTRL-AI-REDACT-001",
+      "target": "concept:fw:soc2",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:plaid-grc",
+      "target": "concept:control:CTRL-AI-TRACE-001",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:plaid-grc",
+      "target": "concept:evidence:trace-pack",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:plaid-grc",
+      "target": "concept:fw:fedramp-20x",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:zscaler-ai",
+      "target": "concept:risk:shadow-ai",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:zscaler-ai",
+      "target": "concept:asset:mcp-server",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:zscaler-ai",
+      "target": "concept:control:CTRL-AI-REDACT-001",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "concept:job:zscaler-ai",
+      "target": "concept:asset:llm-gateway",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:meta",
+      "name": "Lab meta",
+      "description": "README, schema, index, log",
+      "nodeIds": [
+        "document:README.md",
+        "document:AGENTS.md",
+        "document:index.md",
+        "document:log.md"
+      ]
+    },
+    {
+      "id": "layer:jobs",
+      "name": "Jobs & positioning",
+      "description": "Role wiki + raw JDs",
+      "nodeIds": [
+        "document:wiki/plaid-grc-engineer.md",
+        "document:wiki/role-overlap-map.md",
+        "document:wiki/zscaler-ai-security-specialist.md",
+        "document:raw/plaid-grc-jd.md",
+        "document:raw/zscaler-ai-security-jd.md",
+        "concept:job:plaid-grc",
+        "concept:job:zscaler-ai"
+      ]
+    },
+    {
+      "id": "layer:grc-core",
+      "name": "GRC engineering core",
+      "description": "CCM, controls-as-code, evidence, FedRAMP",
+      "nodeIds": [
+        "document:wiki/assess-once-comply-many.md",
+        "document:wiki/continuous-controls-monitoring.md",
+        "document:wiki/controls-as-code.md",
+        "document:wiki/evidence-as-telemetry.md",
+        "document:wiki/fedramp-20x-ksi.md",
+        "document:wiki/grc-engineering-principles.md"
+      ]
+    },
+    {
+      "id": "layer:ai-gov",
+      "name": "AI governance",
+      "description": "RMF, 42001, AI Act, shadow AI",
+      "nodeIds": [
+        "document:wiki/ai-governance-spine.md",
+        "document:wiki/eu-ai-act-obligations.md",
+        "document:wiki/iso-42001-aims.md",
+        "document:wiki/nist-ai-rmf.md",
+        "document:wiki/shadow-ai-and-mcp-risk.md"
+      ]
+    },
+    {
+      "id": "layer:tracing",
+      "name": "Agent tracing assurance",
+      "description": "OTEL, redaction, evals, practice",
+      "nodeIds": [
+        "document:wiki/agent-tracing-as-evidence.md",
+        "document:wiki/eval-gates-as-controls.md",
+        "document:wiki/learning-loop.md",
+        "document:wiki/otel-openllmetry-audit-trails.md",
+        "document:wiki/practice-agent-trace-evidence.md",
+        "document:wiki/trace-redaction-and-pii.md",
+        "file:practice/agent_tracer/__init__.py"
+      ]
+    },
+    {
+      "id": "layer:bridges",
+      "name": "Prior art & skills",
+      "description": "Sourceline, grc-lab, cursor skills, graph method",
+      "nodeIds": [
+        "document:wiki/cursor-skills-map.md",
+        "document:wiki/graph-engineering-method.md",
+        "document:wiki/grc-recovery-lab-bridge.md",
+        "document:wiki/sourceline-bridge.md",
+        "file:scripts/query_control_graph.py"
+      ]
+    },
+    {
+      "id": "layer:controls-config",
+      "name": "Executable controls",
+      "description": "Control JSON configs",
+      "nodeIds": [
+        "config:practice/controls/CTRL-AI-REDACT-001.json",
+        "config:practice/controls/CTRL-AI-TRACE-001.json"
+      ]
+    },
+    {
+      "id": "layer:concepts",
+      "name": "Control graph concepts",
+      "description": "Assurance topology concepts",
+      "nodeIds": [
+        "concept:asset:agent-runtime",
+        "concept:asset:mcp-server",
+        "concept:asset:llm-gateway",
+        "concept:asset:rag-corpus",
+        "concept:cap:tool-calling",
+        "concept:cap:retrieval",
+        "concept:cap:autonomous-action",
+        "concept:risk:shadow-ai",
+        "concept:risk:data-leakage",
+        "concept:risk:unauditable-action",
+        "concept:control:CTRL-AI-TRACE-001",
+        "concept:control:CTRL-AI-REDACT-001",
+        "concept:detector:span-coverage",
+        "concept:detector:redaction",
+        "concept:evidence:trace-pack",
+        "concept:fw:nist-ai-rmf",
+        "concept:fw:iso-42001",
+        "concept:fw:eu-ai-act",
+        "concept:fw:soc2",
+        "concept:fw:fedramp-20x",
+        "concept:job:plaid-grc",
+        "concept:job:zscaler-ai"
+      ]
+    },
+    {
+      "id": "layer:other",
+      "name": "Other",
+      "description": "Uncategorized",
+      "nodeIds": [
+        "document:raw/framework-digests.md"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Why these two jobs share a spine",
+      "description": "Start with role overlap: Plaid builds the GRC Eng system; Zscaler teaches enterprises to secure AI estates. Same controls, different customer.",
+      "nodeIds": [
+        "document:wiki/role-overlap-map.md",
+        "document:wiki/plaid-grc-engineer.md",
+        "document:wiki/zscaler-ai-security-specialist.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "GRC engineering principles",
+      "description": "Internalize controls-as-code, CCM, evidence-as-telemetry, assess-once/comply-many.",
+      "nodeIds": [
+        "document:wiki/grc-engineering-principles.md",
+        "document:wiki/continuous-controls-monitoring.md",
+        "document:wiki/controls-as-code.md",
+        "document:wiki/evidence-as-telemetry.md"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "AI governance spine",
+      "description": "Map NIST AI RMF, ISO 42001, and EU AI Act onto the same engineering controls.",
+      "nodeIds": [
+        "document:wiki/ai-governance-spine.md",
+        "document:wiki/nist-ai-rmf.md",
+        "document:wiki/iso-42001-aims.md",
+        "document:wiki/eu-ai-act-obligations.md"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Agent tracing as audit evidence",
+      "description": "Treat OTEL/OpenLLMetry spans as CCM inputs with redaction and eval gates.",
+      "nodeIds": [
+        "document:wiki/agent-tracing-as-evidence.md",
+        "document:wiki/otel-openllmetry-audit-trails.md",
+        "document:wiki/trace-redaction-and-pii.md",
+        "document:wiki/eval-gates-as-controls.md"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Run the practice loop",
+      "description": "Execute happy / missing_tool_span / leaky_secret scenarios and inspect evidence packs.",
+      "nodeIds": [
+        "document:wiki/practice-agent-trace-evidence.md",
+        "file:practice/agent_tracer/__init__.py",
+        "config:practice/controls/CTRL-AI-REDACT-001.json",
+        "config:practice/controls/CTRL-AI-TRACE-001.json"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Graph the assurance topology",
+      "description": "Query control-graph stories for each job; extend with understand-anything skills when repos are attached.",
+      "nodeIds": [
+        "document:wiki/graph-engineering-method.md",
+        "file:scripts/query_control_graph.py",
+        "document:wiki/cursor-skills-map.md"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Bridge into Sourceline + grc-lab",
+      "description": "Port packs into academy Monitor and grc-lab domain packs; add FedRAMP 20x KSI mindset.",
+      "nodeIds": [
+        "document:wiki/sourceline-bridge.md",
+        "document:wiki/grc-recovery-lab-bridge.md",
+        "document:wiki/fedramp-20x-ksi.md",
+        "document:wiki/learning-loop.md"
+      ]
+    }
+  ]
+}
