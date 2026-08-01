@@ -1,0 +1,7 @@
+service: neo-control-plane
+tls_min_version: "1.2"
+public_port: 443
+encryption_in_transit: TLS
+auth: oidc
+log_level: info
+data_classification: moderate

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/package-metadata.schema.json",
+  "title": "CR26 Package Metadata Envelope",
+  "description": "Local envelope that adds SDR-CSO-MTD / CPO-CSO-MTD style versioning on top of FedRAMP package JSON files, plus content hashes for git-history evidence.",
+  "type": "object",
+  "required": ["artifact", "version", "lastUpdated", "sourceOfUpdate", "contentPath", "contentSha256", "scopeVersion"],
+  "additionalProperties": false,
+  "properties": {
+    "artifact": { "type": "string", "enum": ["cpo", "sdr", "scg", "scope"] },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "lastUpdated": { "type": "string", "format": "date-time" },
+    "sourceOfUpdate": { "type": "string" },
+    "contentPath": { "type": "string" },
+    "contentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "scopeVersion": { "type": "string" },
+    "humanReadablePath": { "type": ["string", "null"] },
+    "responsibleOfficial": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "relatedChangeRecordIds": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

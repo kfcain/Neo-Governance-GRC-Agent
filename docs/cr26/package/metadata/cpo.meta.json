@@ -1,0 +1,18 @@
+{
+  "artifact": "cpo",
+  "version": "1.0.0",
+  "lastUpdated": "2026-08-01T04:29:33Z",
+  "sourceOfUpdate": "Annotate CHG-2026-08-01-002 commit",
+  "contentPath": "package/cpo/cpo.json",
+  "contentSha256": "40f7b465cf5fa3f9ad45bb49c89a3c8d5e4df600563b658aaca180af28050a2d",
+  "scopeVersion": "1.0.0",
+  "humanReadablePath": "rendered/cpo.md",
+  "responsibleOfficial": {
+    "name": "Kyle Cain",
+    "title": "Responsible Official / Package Owner",
+    "email": "cainfkyle@gmail.com"
+  },
+  "relatedChangeRecordIds": [
+    "CHG-2026-08-01-001"
+  ]
+}

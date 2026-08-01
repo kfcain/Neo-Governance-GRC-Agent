@@ -1,0 +1,7 @@
+workflow: cr26-package-gate
+required_checks:
+  - validate-scope
+  - validate-package
+  - alignment-system-docs
+fail_on_open_material_changes: true
+artifact_upload: true

@@ -1,0 +1,8 @@
+# Top-level admin SSO
+mfa_required: true
+session_max_hours: 8
+break_glass_accounts: 2
+privileged_role_prefix: "neo-priv-"
+toplevel_admin_role: "neo-org-admin"
+password_min_length: 16
+idle_timeout_minutes: 10

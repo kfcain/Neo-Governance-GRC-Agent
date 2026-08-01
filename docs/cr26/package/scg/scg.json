@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "version": "1.1.0",
+    "lastUpdated": "2026-08-01T12:00:00Z",
+    "sourceOfUpdate": "Tighten SSO idle timeout to 15->10 minutes",
+    "serviceAcronym": "NEO-GRC",
+    "howToObtain": "Customers obtain the Secure Configuration Guide from the Trust Center (machine-readable JSON) and rendered/scg.md in this repository. Package instructions are also referenced from the Certification Package Overview."
+  },
+  "adminAccountLifecycle": {
+    "access": "Access top-level administrative accounts only through the workforce SSO IdP (AST-IDP). Require MFA. Do not create long-lived local passwords for neo-org-admin.",
+    "configure": "Assign the neo-org-admin role only to named break-glass and compliance owners. Privileged operators receive neo-priv-* roles with least privilege.",
+    "operate": "Use short sessions (max 8 hours). Idle timeout is 15 minutes. All admin actions write audit evidence to the evidence lake.",
+    "decommission": "Disable the IdP user, revoke sessions, remove neo-org-admin / neo-priv-* assignments, and record a change record with evidence of revocation.",
+    "accountNaming": {
+      "topLevelAdmin": "neo-org-admin",
+      "privileged": "neo-priv-*"
+    }
+  },
+  "settings": [
+    {
+      "id": "SCG-IDP-MFA",
+      "name": "MFA required for all workforce accounts",
+      "scopeIds": [
+        "AST-IDP",
+        "PLT-AWS-USE1"
+      ],
+      "operatorRole": "top-level-admin",
+      "secureDefault": true,
+      "allowedValues": [
+        true
+      ],
+      "securityImplication": "Disabling MFA allows account takeover of administrative and privileged operators.",
+      "required": true,
+      "systemPath": "fixtures/system/identity/sso-settings.yaml",
+      "configKey": "mfa_required"
+    },
+    {
+      "id": "SCG-IDP-SESSION",
+      "name": "Maximum SSO session length (hours)",
+      "scopeIds": [
+        "AST-IDP"
+      ],
+      "operatorRole": "top-level-admin",
+      "secureDefault": 8,
+      "allowedValues": [
+        4,
+        8
+      ],
+      "securityImplication": "Longer sessions increase the window for stolen session tokens.",
+      "required": true,
+      "systemPath": "fixtures/system/identity/sso-settings.yaml",
+      "configKey": "session_max_hours"
+    },
+    {
+      "id": "SCG-IDP-IDLE",
+      "name": "Idle timeout (minutes)",
+      "scopeIds": [
+        "AST-IDP"
+      ],
+      "operatorRole": "privileged",
+      "secureDefault": 10,
+      "allowedValues": [
+        5,
+        10,
+        15
+      ],
+      "securityImplication": "Long idle windows leave unattended admin consoles active.",
+      "required": true,
+      "systemPath": "fixtures/system/identity/sso-settings.yaml",
+      "configKey": "idle_timeout_minutes"
+    },
+    {
+      "id": "SCG-API-TLS",
+      "name": "API minimum TLS version",
+      "scopeIds": [
+        "AST-API"
+      ],
+      "operatorRole": "privileged",
+      "secureDefault": "1.2",
+      "allowedValues": [
+        "1.2",
+        "1.3"
+      ],
+      "securityImplication": "TLS below 1.2 weakens confidentiality of customer and evidence traffic.",
+      "required": true,
+      "systemPath": "fixtures/system/api/config.yaml",
+      "configKey": "tls_min_version"
+    },
+    {
+      "id": "SCG-LAKE-PUBLIC",
+      "name": "Evidence lake public access block",
+      "scopeIds": [
+        "AST-EVIDENCE-LAKE"
+      ],
+      "operatorRole": "top-level-admin",
+      "secureDefault": true,
+      "allowedValues": [
+        true
+      ],
+      "securityImplication": "Public access to the evidence lake can expose compliance and customer artifacts.",
+      "required": true,
+      "systemPath": "fixtures/system/storage/evidence-bucket.yaml",
+      "configKey": "public_access_block"
+    },
+    {
+      "id": "SCG-AGENT-PIN",
+      "name": "Disallow floating latest agent tags",
+      "scopeIds": [
+        "AST-AGENT-RUNTIME"
+      ],
+      "operatorRole": "privileged",
+      "secureDefault": false,
+      "allowedValues": [
+        false
+      ],
+      "securityImplication": "Floating latest tags break provenance and pin-and-promote accountability.",
+      "required": true,
+      "systemPath": "fixtures/system/agents/runtime-policy.yaml",
+      "configKey": "allow_floating_latest"
+    },
+    {
+      "id": "SCG-CI-ALIGN",
+      "name": "Fail CI on open material doc/system misalignment",
+      "scopeIds": [
+        "AST-CI-GATES"
+      ],
+      "operatorRole": "privileged",
+      "secureDefault": true,
+      "allowedValues": [
+        true
+      ],
+      "securityImplication": "Without this gate, system changes can ship without SDR/SCG updates required by CR26 persistence rules.",
+      "required": true,
+      "systemPath": "fixtures/system/ci/policy-gate.yaml",
+      "configKey": "fail_on_open_material_changes"
+    }
+  ],
+  "releaseHistory": [
+    {
+      "version": "1.1.0",
+      "releasedAt": "2026-08-01T12:00:00Z",
+      "summary": "Reduce idle timeout secure default from 15 to 10 minutes for top-level and privileged sessions.",
+      "settingIdsChanged": [
+        "SCG-IDP-IDLE"
+      ],
+      "changeRecordId": "CHG-2026-08-01-002"
+    },
+    {
+      "version": "1.0.0",
+      "releasedAt": "2026-08-01T00:00:00Z",
+      "summary": "Initial secure defaults for IdP, API TLS, evidence lake, agent pinning, and CI alignment gate.",
+      "settingIdsChanged": [
+        "SCG-IDP-MFA",
+        "SCG-IDP-SESSION",
+        "SCG-IDP-IDLE",
+        "SCG-API-TLS",
+        "SCG-LAKE-PUBLIC",
+        "SCG-AGENT-PIN",
+        "SCG-CI-ALIGN"
+      ],
+      "changeRecordId": "CHG-2026-08-01-001"
+    }
+  ]
+}

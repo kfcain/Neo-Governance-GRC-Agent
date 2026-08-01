@@ -1,0 +1,287 @@
+{
+  "certificationPackageOverviewUri": "https://example.com/neo-grc/package/cpo/cpo.json",
+  "portsAndProtocols": [
+    {
+      "serviceName": "Neo Control Plane HTTPS",
+      "portNumber": "443",
+      "transportProtocol": "TCP",
+      "encryption": "TLS 1.2+",
+      "purpose": "Customer and operator access to the control plane API and UI.",
+      "scopeAssetIds": [
+        "AST-API"
+      ]
+    },
+    {
+      "serviceName": "Evidence Lake HTTPS",
+      "portNumber": "443",
+      "transportProtocol": "TCP",
+      "encryption": "TLS 1.2+",
+      "purpose": "Encrypted write/read of hashed evidence objects.",
+      "scopeAssetIds": [
+        "AST-EVIDENCE-LAKE"
+      ]
+    }
+  ],
+  "securityControls": [
+    {
+      "controlId": "AC-2",
+      "controlImplementationStatus": "Implemented",
+      "controlImplementationDescription": "Workforce accounts are provisioned through SSO (`AST-IDP`). Top-level admin and privileged roles use named prefixes. MFA is required. Deprovisioning is automated on IdP disable.",
+      "scopeAssetIds": [
+        "AST-IDP"
+      ],
+      "parameterValues": [
+        {
+          "parameterId": "ac-2_prm_1",
+          "parameterValue": "SSO IdP with MFA and 8-hour session max"
+        }
+      ]
+    },
+    {
+      "controlId": "AU-2",
+      "controlImplementationStatus": "Implemented",
+      "controlImplementationDescription": "Control evaluations, agent traces, and CI gate decisions are recorded as hashed evidence objects in `AST-EVIDENCE-LAKE`.",
+      "scopeAssetIds": [
+        "AST-EVIDENCE-LAKE",
+        "AST-AGENT-RUNTIME",
+        "AST-CI-GATES"
+      ]
+    },
+    {
+      "controlId": "CM-2",
+      "controlImplementationStatus": "Implemented",
+      "controlImplementationDescription": "Secure baselines for admin settings live in the SCG and fixtures/system. Changes require a CR26 change record and CI alignment gate.",
+      "scopeAssetIds": [
+        "AST-IDP",
+        "AST-CI-GATES",
+        "AST-API"
+      ]
+    },
+    {
+      "controlId": "SC-8",
+      "controlImplementationStatus": "Implemented",
+      "controlImplementationDescription": "All in-boundary information flows use TLS 1.2+ on port 443 as recorded in scope informationFlows.",
+      "scopeAssetIds": [
+        "AST-API",
+        "AST-EVIDENCE-LAKE",
+        "AST-TRUST-CENTER"
+      ]
+    },
+    {
+      "controlId": "CA-7",
+      "controlImplementationStatus": "Implemented",
+      "controlImplementationDescription": "Continuous monitoring uses scheduled evidence collection and Trust Center refresh. Package maintenance cadence for Class B is monthly (CPO-CSX-CPM).",
+      "scopeAssetIds": [
+        "AST-TRUST-CENTER",
+        "AST-EVIDENCE-LAKE",
+        "AST-CI-GATES"
+      ]
+    }
+  ],
+  "fedRampRequirements": [
+    {
+      "frrID": "SDR-CSO-FRR",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "This Security Decision Record is maintained as machine-readable JSON under package/sdr with human-readable render under rendered/sdr.md. Each applicable FRR and KSI entry includes implementation, verification, and validation statements."
+      ],
+      "frrValidation": [
+        "tools/cr26_docctl.py validate-package confirms required SDR fields and scope ID references."
+      ],
+      "frrAssessment": [
+        "Independent assessor reviews git history of package/sdr and linked change records during assessment."
+      ],
+      "scopeAssetIds": [
+        "AST-TRUST-CENTER",
+        "AST-CI-GATES"
+      ]
+    },
+    {
+      "frrID": "SDR-CSO-MTD",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "Package metadata envelopes record version, lastUpdated, and sourceOfUpdate for SDR, CPO, SCG, and scope."
+      ],
+      "frrValidation": [
+        "validate-package checks metadata envelopes and content hashes."
+      ],
+      "frrAssessment": [
+        "Assessor compares metadata versions to git tags and change records."
+      ]
+    },
+    {
+      "frrID": "SCG-CSO-RSC",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "Secure Configuration Guide covers top-level admin lifecycle and security-related settings for SSO, API, evidence lake, CI gates, Trust Center, and agent runtime."
+      ],
+      "frrValidation": [
+        "SCG settings are compared to fixtures/system values by alignment-system-docs."
+      ],
+      "frrAssessment": [
+        "Assessor samples SCG settings against live or fixture configuration."
+      ],
+      "scopeAssetIds": [
+        "AST-IDP"
+      ]
+    },
+    {
+      "frrID": "SCG-ENH-VRH",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "SCG releaseHistory records every secure-default change with version, timestamp, setting IDs, and change record ID.",
+        "SCG v1.1.0 records idle timeout change via releaseHistory and CHG-2026-08-01-002."
+      ],
+      "frrValidation": [
+        "Git history of package/scg/scg.json plus releaseHistory provide the release trail."
+      ],
+      "frrAssessment": [
+        "Assessor reviews releaseHistory continuity across versions."
+      ]
+    },
+    {
+      "frrID": "CPO-CSO-OVR",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "Certification Package Overview summarizes the offering, contacts, third parties, and Minimum Assessment Scope IDs that resolve through scope/inventory.json."
+      ],
+      "frrValidation": [
+        "CPO scope references are validated against the inventory."
+      ],
+      "frrAssessment": [
+        "Assessor confirms CPO matches the assessed boundary."
+      ]
+    },
+    {
+      "frrID": "CPO-CSX-CPM",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "Class B package persistence is automated: CI gates on every material change, monthly Trust Center refresh, and change records that close only when docs and system hashes align."
+      ],
+      "frrValidation": [
+        "alignment-system-docs and change-ledger checks run in CI."
+      ],
+      "frrAssessment": [
+        "Assessor reviews CI evidence and monthly maintenance commits."
+      ],
+      "scopeAssetIds": [
+        "AST-CI-GATES",
+        "AST-TRUST-CENTER"
+      ]
+    },
+    {
+      "frrID": "MAS-CSO-IIR",
+      "frrImplementationStatus": "Implemented",
+      "frrImplementation": [
+        "Information resources are inventoried in scope/inventory.json and referenced from the CPO minimumAssessmentScope block."
+      ],
+      "frrValidation": [
+        "validate-scope verifies IR IDs and asset bindings."
+      ],
+      "frrAssessment": [
+        "Assessor walks information resources against data flows."
+      ]
+    }
+  ],
+  "keySecurityIndicators": [
+    {
+      "ksiId": "KSI-IAM",
+      "ksiImplementationStatus": "Implemented",
+      "ksiImplementation": [
+        "SSO MFA, named admin roles, and pin-and-promote for agents demonstrate identity and access measures on AST-IDP and AST-AGENT-RUNTIME."
+      ],
+      "ksiValidation": [
+        "Internal review compares IdP settings to SCG secure defaults weekly."
+      ],
+      "ksiAssessment": [
+        "Independent assessment samples IdP configuration and agent allowlists."
+      ],
+      "ksiTests": [
+        "tests/test_alignment.py::test_scg_matches_system_fixtures",
+        "IdP MFA enforcement check"
+      ],
+      "ksiEvidence": [
+        {
+          "evidenceType": "Configuration",
+          "evidenceDescription": "SSO settings fixture with MFA and session limits",
+          "evidenceLocation": "fixtures/system/identity/sso-settings.yaml",
+          "lastUpdated": "2026-08-01"
+        }
+      ],
+      "scopeAssetIds": [
+        "AST-IDP",
+        "AST-AGENT-RUNTIME"
+      ],
+      "persistentCycle": "Weekly automated comparison of live/fixture IdP settings to SCG; evidence hashed into the lake.",
+      "metricsSummary30d": {
+        "mfaCoveragePct": 100,
+        "privilegedAccountsReviewed": 12
+      }
+    },
+    {
+      "ksiId": "KSI-CMT",
+      "ksiImplementationStatus": "Implemented",
+      "ksiImplementation": [
+        "Change management uses CR26 change records that bind system path hashes to package document versions and requirement IDs. CI fails if material system changes lack a closed or in-progress change record."
+      ],
+      "ksiValidation": [
+        "tools/cr26_docctl.py check-alignment enforces the binding."
+      ],
+      "ksiAssessment": [
+        "Assessor samples change records and matching git commits."
+      ],
+      "ksiTests": [
+        "tests/test_alignment.py::test_change_records_cover_system_paths"
+      ],
+      "ksiEvidence": [
+        {
+          "evidenceType": "Report",
+          "evidenceDescription": "Change ledger index with hashes",
+          "evidenceLocation": "changes/ledger.json",
+          "lastUpdated": "2026-08-01"
+        }
+      ],
+      "scopeAssetIds": [
+        "AST-CI-GATES"
+      ],
+      "persistentCycle": "Every pull request and every closed change record.",
+      "metricsSummary30d": {
+        "changeRecordsClosed": 1,
+        "alignmentCheckPassRatePct": 100
+      }
+    },
+    {
+      "ksiId": "KSI-MLA",
+      "ksiImplementationStatus": "Implemented",
+      "ksiImplementation": [
+        "Monitoring and logging persist agent traces and control evaluations as hashed evidence (AST-EVIDENCE-LAKE) with Trust Center visibility."
+      ],
+      "ksiValidation": [
+        "Evidence object hashes verified by verify-manifest tooling."
+      ],
+      "ksiAssessment": [
+        "Assessor validates sample evidence objects and retention settings."
+      ],
+      "ksiTests": [
+        "Object Lock and hash verification sample"
+      ],
+      "ksiEvidence": [
+        {
+          "evidenceType": "Configuration",
+          "evidenceDescription": "Evidence lake bucket baseline",
+          "evidenceLocation": "fixtures/system/storage/evidence-bucket.yaml",
+          "lastUpdated": "2026-08-01"
+        }
+      ],
+      "scopeAssetIds": [
+        "AST-EVIDENCE-LAKE",
+        "AST-AGENT-RUNTIME"
+      ],
+      "persistentCycle": "Continuous write on evaluation events; monthly Trust Center rollup.",
+      "metricsSummary30d": {
+        "evidenceObjectsWritten": 128,
+        "hashMismatches": 0
+      }
+    }
+  ]
+}

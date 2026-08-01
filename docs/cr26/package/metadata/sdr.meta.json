@@ -1,0 +1,19 @@
+{
+  "artifact": "sdr",
+  "version": "1.0.1",
+  "lastUpdated": "2026-08-01T04:29:33Z",
+  "sourceOfUpdate": "Annotate CHG-2026-08-01-002 commit",
+  "contentPath": "package/sdr/sdr.json",
+  "contentSha256": "7ca5dcbc5756e9718e7e96427f53728d80802fbb8296f012f124d312bde0c4f0",
+  "scopeVersion": "1.0.0",
+  "humanReadablePath": "rendered/sdr.md",
+  "responsibleOfficial": {
+    "name": "Kyle Cain",
+    "title": "Responsible Official / Package Owner",
+    "email": "cainfkyle@gmail.com"
+  },
+  "relatedChangeRecordIds": [
+    "CHG-2026-08-01-001",
+    "CHG-2026-08-01-002"
+  ]
+}

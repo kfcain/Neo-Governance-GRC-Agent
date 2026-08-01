@@ -1,0 +1,9 @@
+pinning_mode: pin-and-promote
+allow_floating_latest: false
+mcp_default_deny: true
+tool_allowlist:
+  - evidence.write
+  - policy.evaluate
+  - trust.export
+trace_retention_days: 90
+human_approval_for_promote: true
