@@ -63,7 +63,7 @@ cp -R skills/* .claude/skills/
 
 ### With the CR26 package tree
 
-If this repo includes `package/`, `scope/`, and `tools/cr26_docctl.py`, the FedRAMP skill calls those tools. If not, the generic skills still apply to `policies/`, `procedures/`, and `standards/`.
+This package includes starter `policies/`, `procedures/`, and `standards/` plus `package/`, `scope/`, and `tools/cr26_docctl.py`. If a target repo includes those paths, the FedRAMP skill calls those tools. If not, the generic skills still apply to `policies/`, `procedures/`, and `standards/`.
 
 ## Agent operating rule
 

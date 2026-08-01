@@ -40,3 +40,15 @@ Full write-up: `wiki/agent-sdlc-best-practices.md`
 - Replacing formal legal advice or certification bodies.
 - Building a multi-tenant SaaS GRC product in this lab.
 - Auto-remediating production systems without human gates.
+
+## Documentation governance (CR26 + org docs)
+
+Controlled documentation lives under `docs/cr26/` with agent skills in `.cursor/skills/`.
+
+When changing policies, procedures, standards, or FedRAMP package artifacts:
+
+1. Load `docs-as-code-governance`
+2. Open a change record (`doc-change-record`)
+3. Load `policy-procedure-lifecycle` and/or `fedramp-20x-cr26-package`
+4. Finish with `doc-alignment-review` and `python docs/cr26/tools/cr26_docctl.py validate`
+

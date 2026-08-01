@@ -1,0 +1,40 @@
+id: STD-SSO-SESSION
+title: SSO session secure baseline
+class: standard
+version: 1.1.0
+status: active
+owner: identity-team
+lastUpdated: "2026-08-01T12:00:00Z"
+sourceOfUpdate: CHG-2026-08-01-002
+appliesToScopeIds: [AST-IDP]
+requirementIds: [AC-2, CM-2, SCG-IDP-MFA, SCG-IDP-SESSION, SCG-IDP-IDLE]
+settings:
+  - id: STD-SSO-MFA
+    name: MFA required
+    secureDefault: true
+    systemPath: fixtures/system/identity/sso-settings.yaml
+    configKey: mfa_required
+    securityImplication: Disabling MFA enables account takeover.
+  - id: STD-SSO-SESSION-MAX
+    name: Maximum session hours
+    secureDefault: 8
+    systemPath: fixtures/system/identity/sso-settings.yaml
+    configKey: session_max_hours
+    securityImplication: Longer sessions increase stolen-token window.
+  - id: STD-SSO-IDLE
+    name: Idle timeout minutes
+    secureDefault: 10
+    systemPath: fixtures/system/identity/sso-settings.yaml
+    configKey: idle_timeout_minutes
+    securityImplication: Long idle windows leave admin consoles unattended.
+releaseHistory:
+  - version: 1.1.0
+    releasedAt: "2026-08-01T12:00:00Z"
+    summary: Idle timeout 15 to 10 minutes
+    settingIdsChanged: [STD-SSO-IDLE]
+    changeRecordId: CHG-2026-08-01-002
+  - version: 1.0.0
+    releasedAt: "2026-08-01T00:00:00Z"
+    summary: Initial SSO baseline
+    settingIdsChanged: [STD-SSO-MFA, STD-SSO-SESSION-MAX, STD-SSO-IDLE]
+    changeRecordId: CHG-2026-08-01-001

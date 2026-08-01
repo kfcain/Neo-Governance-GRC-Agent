@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-01T04:29:33Z",
+  "generatedAt": "2026-08-01T15:41:18Z",
   "files": [
     {
       "path": "scope/inventory.json",
@@ -19,7 +19,7 @@
     },
     {
       "path": "changes/ledger.json",
-      "sha256": "ad8baeaacd65c0d8521cc658b54bf0ec73e0da6b8876908a4f98c3d89be5504c"
+      "sha256": "62edf1ee6f0f1e6632fc18cef7fce879c1bef13181e8e75b590da2b29f33a22a"
     },
     {
       "path": "changes/records/CHG-2026-08-01-001.json",
@@ -27,7 +27,7 @@
     },
     {
       "path": "changes/records/CHG-2026-08-01-002.json",
-      "sha256": "5c9871e3c87ef90d64a722c422be6909234b6f1842968c913795b29b6c75341d"
+      "sha256": "759038d493320d44952f812d6438f825bc4824c5e88b4c946f668f9014e3a731"
     },
     {
       "path": "fixtures/system/agents/runtime-policy.yaml",

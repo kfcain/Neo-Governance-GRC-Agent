@@ -1,8 +1,8 @@
 {
   "artifact": "scope",
   "version": "1.0.0",
-  "lastUpdated": "2026-08-01T04:29:33Z",
-  "sourceOfUpdate": "Annotate CHG-2026-08-01-002 commit",
+  "lastUpdated": "2026-08-01T15:41:18Z",
+  "sourceOfUpdate": "Loop revise: add policies/procedures/standards",
   "contentPath": "scope/inventory.json",
   "contentSha256": "f08828d03597143367109474e4da9f5b5d199bcc728f969b2a44b2eab0ea7bce",
   "scopeVersion": "1.0.0",

@@ -1,8 +1,8 @@
 {
   "artifact": "sdr",
   "version": "1.0.1",
-  "lastUpdated": "2026-08-01T04:29:33Z",
-  "sourceOfUpdate": "Annotate CHG-2026-08-01-002 commit",
+  "lastUpdated": "2026-08-01T15:41:18Z",
+  "sourceOfUpdate": "Loop revise: add policies/procedures/standards",
   "contentPath": "package/sdr/sdr.json",
   "contentSha256": "7ca5dcbc5756e9718e7e96427f53728d80802fbb8296f012f124d312bde0c4f0",
   "scopeVersion": "1.0.0",

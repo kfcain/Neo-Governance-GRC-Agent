@@ -73,5 +73,16 @@ class Cr26DocTests(unittest.TestCase):
             self.assertEqual(meta["contentSha256"], docctl.sha256_file(path), artifact)
 
 
+    def test_standard_matches_fixtures(self) -> None:
+        std_path = ROOT / "standards" / "STD-SSO-SESSION.json"
+        if not std_path.exists():
+            self.skipTest("no SSO standard")
+        std = docctl.load_json(std_path)
+        for setting in std.get("settings", []):
+            cfg = docctl.parse_simple_yaml(ROOT / setting["systemPath"])
+            self.assertEqual(cfg[setting["configKey"]], setting["secureDefault"], setting["id"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

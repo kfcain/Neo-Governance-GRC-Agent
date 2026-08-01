@@ -1,8 +1,8 @@
 {
   "artifact": "scg",
   "version": "1.1.0",
-  "lastUpdated": "2026-08-01T04:29:33Z",
-  "sourceOfUpdate": "Annotate CHG-2026-08-01-002 commit",
+  "lastUpdated": "2026-08-01T15:41:18Z",
+  "sourceOfUpdate": "Loop revise: add policies/procedures/standards",
   "contentPath": "package/scg/scg.json",
   "contentSha256": "95358bc9ca5b41080ac6de80a0c06f975decfbb821457516a98644e89d4fee38",
   "scopeVersion": "1.0.0",

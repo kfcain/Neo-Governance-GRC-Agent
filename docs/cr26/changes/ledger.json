@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastUpdated": "2026-08-01T04:29:33Z",
+  "lastUpdated": "2026-08-01T15:41:18Z",
   "description": "Index of CR26 documentation/system change records. Git history is the immutable audit trail; this ledger is the queryable tip-of-tree index.",
   "entries": [
     {

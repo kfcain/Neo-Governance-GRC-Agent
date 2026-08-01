@@ -21,7 +21,10 @@ python -m unittest discover -s tests -v
 
 **No material system change merges without a change record that cites scope IDs, requirement IDs, system hashes, and matching document updates.**
 
-## Location in Neo Governance
+## Controlled documents
 
-This package is published under `docs/cr26/` in [Neo-Governance-GRC-Agent](https://github.com/kfcain/Neo-Governance-GRC-Agent). Treat this tree as the document repository for CR26 package artifacts.
+Starter `policies/`, `procedures/`, and `standards/` show the generic org lifecycle beside the CR26 package.
 
+## Skills
+
+Agent skills for docs-as-code and FedRAMP 20x package work: [`skills/`](skills/) (see [`skills/README.md`](skills/README.md)).

@@ -1,8 +1,8 @@
 {
   "artifact": "cpo",
   "version": "1.0.0",
-  "lastUpdated": "2026-08-01T04:29:33Z",
-  "sourceOfUpdate": "Annotate CHG-2026-08-01-002 commit",
+  "lastUpdated": "2026-08-01T15:41:18Z",
+  "sourceOfUpdate": "Loop revise: add policies/procedures/standards",
   "contentPath": "package/cpo/cpo.json",
   "contentSha256": "40f7b465cf5fa3f9ad45bb49c89a3c8d5e4df600563b658aaca180af28050a2d",
   "scopeVersion": "1.0.0",

@@ -94,3 +94,18 @@ python -m unittest discover -s tests -v
 ## Lab note
 
 This is a **reference implementation / lab package** for Neo Governance GRC documentation practice. It is not a submitted FedRAMP certification package. Replace example.com URLs, contacts, and inheritance claims with production values before any real submission.
+
+## Agent skills
+
+Reusable Cursor/Claude skills for this model (and for any org docs-as-code program) live in [`skills/`](../skills/) and are mirrored to [`.cursor/skills/`](../.cursor/skills/).
+
+| Skill | Use |
+|-------|-----|
+| `docs-as-code-governance` | Base model for any org |
+| `doc-change-record` | Open/close CHG evidence |
+| `policy-procedure-lifecycle` | Policies, procedures, standards |
+| `fedramp-20x-cr26-package` | CPO / SDR / SCG / KSI |
+| `doc-alignment-review` | Pre-merge gate |
+
+See [`skills/HOW-TO-EXTEND.md`](../skills/HOW-TO-EXTEND.md) to add SOC 2 / CMMC / ISO overlays.
+
