@@ -10,13 +10,14 @@ mkdir -p "$OUT/trust"
 copy_tree() {
   local src="$1" dest="$2"
   mkdir -p "$dest"
-  # Prefer rsync when available; fall back to cp so CI/agents without rsync still work.
+  # Prefer rsync when available; fall back to tar so agents without rsync still work.
+  # Skip README (copied selectively) and encode intermediates under assets/frames/.
   if command -v rsync >/dev/null 2>&1; then
-    rsync -a --exclude 'README.md' "$src/" "$dest/"
+    rsync -a --exclude 'README.md' --exclude 'assets/frames/' "$src/" "$dest/"
   else
     (
       cd "$src"
-      tar --exclude='./README.md' -cf - .
+      tar --exclude='./README.md' --exclude='./assets/frames' -cf - .
     ) | (
       cd "$dest"
       tar -xf -
