@@ -71,6 +71,17 @@ PYTHONPATH=. python3 -m practice.evidence_lake cycle
 Schedule via local cron, copy `deploy/evidence-cron/github-actions-evidence-cron.yml` into `.github/workflows/`, or deploy `deploy/evidence-cron` (Lambda + EventBridge).  
 Docs: `PACKAGE.md` · `wiki/evidence-lake.md` · `wiki/trust-center.md`
 
+## Scroll world (cinematic demo)
+
+Fly the assurance spine — datacenter packets, encryption, AI agents, evidence lake, frameworks, Trust Center — as a scroll-scrubbed camera flight.
+
+```bash
+python3 -m http.server 8765
+# → http://localhost:8765/world/
+```
+
+Gist / talking points: `world/GIST.md` · Upgrade to Seedance-style flights: `world/pipeline/`
+
 ## SCF framework mappings (SOC2 · 800-53 · FedRAMP · ISO 42001 · AI RMF · AIUC-1 · KSI · CR26)
 
 ```bash
@@ -132,7 +143,7 @@ Prose companion: **[docs/program-operating-model.md](docs/program-operating-mode
 
 | Path | Purpose |
 |---|---|
-| `practice/` · `mappings/` · `evidence/` · `trust/` · `oscal/` · `sandbox/` · `deploy/` | **Standalone Neo Governance package** |
+| `practice/` · `mappings/` · `evidence/` · `trust/` · `world/` · `oscal/` · `sandbox/` · `deploy/` | **Standalone Neo Governance package** |
 | `PACKAGE.md` | Boundary: package vs academy |
 | `academy/` | Separate Sourceline learning site (optional) |
 | `scenarios/five-stages-northstar/` | End-to-end quiz scenario with tf/rego/ci/agent |

@@ -12,6 +12,7 @@ Operable assurance runtime: controls, evidence lake, collectors, framework bindi
 | `mappings/` | Lab CTRL catalog + SCF cache + satisfaction report |
 | `evidence/` | Public pass/fail bundles + content-addressed `lake/` |
 | `trust/` | **Trust Center export** (JSON + static `index.html`) |
+| `world/` | **Scroll cinematic** — fly the assurance spine (standalone showcase) |
 | `oscal/` | Profile + component definitions |
 | `sandbox/` | Agent job image / deny fixtures |
 | `deploy/evidence-cron/` | Lambda SAM + Actions template |
@@ -25,6 +26,8 @@ PYTHONPATH=. python3 -m practice.evidence_lake cycle
 ```
 
 No Node.js. No `academy/` imports. Lake export target is always `trust/` (override with `--trust-dir`).
+
+Scroll experience: `python3 -m http.server 8765` → http://localhost:8765/world/
 
 Installable entry (optional):
 

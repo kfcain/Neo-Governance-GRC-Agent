@@ -19,6 +19,7 @@ A graph-backed learning system that ties **AI governance** and **agent tracing**
 - [[scf-framework-mappings]] — SOC2 · 800-53 · FedRAMP · ISO 42001 · NIST AI RMF · AIUC-1 · 20x KSI · CR26
 - [[evidence-lake]] — hashed evidence backend + scheduled collectors (standalone package)
 - [[trust-center]] — `trust/` persistence + control/KSI/framework view (not academy)
+- [[scroll-world]] — cinematic scroll flight through the assurance spine
 - [[cloudgrc-incorporation]] — multi-cloud posture collector as signal connector
 
 ### AI Governance

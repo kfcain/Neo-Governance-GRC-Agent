@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Neo Governance — Scroll the Assurance World</title>
+  <meta name="description" content="Scroll to fly through Neo Governance: datacenter packets, encryption, AI agents, evidence lake, frameworks, Trust Center." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, .sw-root {
+      --sw-bg: #0c1416;
+      --sw-ink: #e8f0ec;
+      --sw-ink-soft: #b7c7c0;
+      --sw-accent: #2dd4bf;
+      --sw-font-display: "Syne", system-ui, sans-serif;
+      --sw-font-body: "Outfit", system-ui, sans-serif;
+    }
+    html, body { margin: 0; background: var(--sw-bg); color: var(--sw-ink); }
+    #lightning {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      mix-blend-mode: screen;
+      opacity: 0.55;
+    }
+    .paper-dock {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 40;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      max-width: min(420px, calc(100vw - 2rem));
+      justify-content: flex-end;
+    }
+    .paper-dock a {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: #0c1416;
+      background: #d8ff3e;
+      border-radius: 999px;
+      padding: 0.55rem 0.85rem;
+    }
+    .paper-dock a.ghost {
+      background: transparent;
+      color: #e8f0ec;
+      border: 1px solid rgba(232, 240, 236, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div id="top"></div>
+  <canvas id="lightning" aria-hidden="true"></canvas>
+  <div id="world"></div>
+  <div class="paper-dock">
+    <a class="ghost" href="../trust/">Trust Center</a>
+    <a class="ghost" href="./GIST.md">Gist / paper</a>
+    <a href="../PACKAGE.md">Package</a>
+  </div>
+
+  <script src="vendor/scrub-engine.js"></script>
+  <script src="neo-lightning.js"></script>
+  <script>
+    mountScrollWorld(document.getElementById('world'), {
+      brand: { name: 'Neo Governance', href: '#top' },
+      cta: { label: 'Open Trust Center', href: '../trust/' },
+      hint: 'scroll to fly the assurance spine',
+      diveScroll: 1.45,
+      connScroll: 0.85,
+      crossfade: 0.14,
+      atmosphere: true,
+      sections: [
+        {
+          id: 'edge',
+          label: 'Edge',
+          still: 'assets/stills/world-scene-edge.jpg',
+          clip: 'assets/vid/edge-dive.mp4',
+          accent: '#2dd4bf',
+          scroll: 1.7,
+          linger: 0.42,
+          eyebrow: 'Before the gate',
+          title: 'Agents arrive at the perimeter.',
+          body: 'Shadow AI, MCP tools, and prompts hit the identity edge. Nothing reaches prod without a path through the governance spine.',
+          tags: ['ZTNA', 'Least agency', 'CTRL-ZTNA-AGENT-001'],
+        },
+        {
+          id: 'datacenter',
+          label: 'Datacenter',
+          still: 'assets/stills/world-scene-datacenter.jpg',
+          clip: 'assets/vid/datacenter-dive.mp4',
+          accent: '#5eead4',
+          scroll: 1.55,
+          linger: 0.38,
+          eyebrow: 'Packets at light-speed',
+          title: 'Data streaks the racks.',
+          body: 'Invocation telemetry, tool spans, and cloud findings race the fabric — the same spine as asset → control → signal → evidence.',
+          tags: ['OTel spans', 'Cloud posture', 'CTRL-AI-TRACE-001'],
+        },
+        {
+          id: 'encrypt',
+          label: 'Encrypt',
+          still: 'assets/stills/world-scene-encrypt.jpg',
+          clip: 'assets/vid/encrypt-dive.mp4',
+          accent: '#d8ff3e',
+          scroll: 1.4,
+          linger: 0.4,
+          eyebrow: 'Protect in motion',
+          title: 'Redaction and crypto lock the payload.',
+          body: 'Sensitive attributes shred before storage. Evidence buckets encrypt at rest. Public packs stay sanitized — no reconnaissance metadata.',
+          tags: ['CTRL-AI-REDACT-001', 'CTRL-AWS-S3-ENCRYPT-001', 'KSI-DataProtection'],
+        },
+        {
+          id: 'agents',
+          label: 'Agents',
+          still: 'assets/stills/world-scene-agents.jpg',
+          clip: 'assets/vid/agents-dive.mp4',
+          accent: '#2dd4bf',
+          scroll: 1.65,
+          linger: 0.45,
+          eyebrow: 'Interwoven cognition',
+          title: 'Agents braid context — then hit the gate.',
+          body: 'Allowlisted tools, deny for prod_shell and credential MCP, pin-and-promote releases. Failures keep custody too.',
+          tags: ['CTRL-AI-TOOL-RISK-001', 'CTRL-AI-PROMOTE-001', 'AIUC-1 D003'],
+        },
+        {
+          id: 'lake',
+          label: 'Evidence lake',
+          still: 'assets/stills/world-scene-lake.jpg',
+          clip: 'assets/vid/lake-dive.mp4',
+          accent: '#14b8a6',
+          scroll: 1.5,
+          linger: 0.4,
+          eyebrow: 'Hash everything',
+          title: 'Evidence crystallizes by SHA-256.',
+          body: 'Collectors run on cron, Actions, or Lambda. Objects land content-addressed. Controls and KSIs evaluate every cycle.',
+          tags: ['evidence_lake', 'ASSURANCE GRAPH', 'KSI-ContinuousMonitoring'],
+        },
+        {
+          id: 'frameworks',
+          label: 'Frameworks',
+          still: 'assets/stills/world-scene-frameworks.jpg',
+          clip: 'assets/vid/frameworks-dive.mp4',
+          accent: '#a3e635',
+          scroll: 1.55,
+          linger: 0.42,
+          eyebrow: 'Assess once · bind many',
+          title: 'One control lights many frameworks.',
+          body: 'SCF hubs expand to SOC 2, 800-53, FedRAMP, ISO 42001, NIST AI RMF — with AIUC-1 and 20x KSI overlays.',
+          tags: ['ISO 42001', 'AI RMF', 'AIUC-1', 'FedRAMP 20x'],
+        },
+        {
+          id: 'trust',
+          label: 'Trust Center',
+          still: 'assets/stills/world-scene-trust.jpg',
+          clip: 'assets/vid/trust-dive.mp4',
+          accent: '#d8ff3e',
+          scroll: 1.8,
+          linger: 0.5,
+          eyebrow: 'Persistence made visible',
+          title: 'The flight ends in proof.',
+          body: 'Trust Center publishes the latest evaluation, assurance streak, and cross-framework bindings — the gist of continuous AI governance.',
+          tags: ['trust/', 'SoA', 'Buyer-ready'],
+          cta: {
+            primary: { label: 'Open Trust Center', href: '../trust/' },
+            secondary: { label: 'Read the gist', href: './GIST.md' },
+          },
+        },
+      ],
+      connectors: [
+        'assets/vid/conn-edge-to-datacenter.mp4',
+        'assets/vid/conn-datacenter-to-encrypt.mp4',
+        'assets/vid/conn-encrypt-to-agents.mp4',
+        'assets/vid/conn-agents-to-lake.mp4',
+        'assets/vid/conn-lake-to-frameworks.mp4',
+        'assets/vid/conn-frameworks-to-trust.mp4',
+      ],
+    });
+
+    if (window.NeoLightning) {
+      NeoLightning.mount(document.getElementById('lightning'));
+    }
+  </script>
+</body>
+</html>
