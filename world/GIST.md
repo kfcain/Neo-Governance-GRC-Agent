@@ -22,10 +22,12 @@ asset → control → signal → evidence → framework binding → decision
 
 ## How to experience it
 
+**Live:** https://kfcain.github.io/Neo-Governance-GRC-Agent/
+
 ```bash
-# from repo root
-python3 -m http.server 8765
-# open http://localhost:8765/world/
+# optional local preview (same layout as Pages)
+./scripts/build-public-site.sh
+python3 -m http.server 8765 --directory _site
 ```
 
 Scroll. The camera is pre-rendered; scroll only drives time (Apple product-page technique). A particle overlay adds “lightning” packet/agent motion on top.

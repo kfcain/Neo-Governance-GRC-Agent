@@ -27,7 +27,8 @@ PYTHONPATH=. python3 -m practice.evidence_lake cycle
 
 No Node.js. No `academy/` imports. Lake export target is always `trust/` (override with `--trust-dir`).
 
-Scroll experience: `python3 -m http.server 8765` → http://localhost:8765/world/
+Scroll experience (live): https://kfcain.github.io/Neo-Governance-GRC-Agent/  
+Local preview of the same tree: `./scripts/build-public-site.sh && python3 -m http.server 8765 --directory _site`
 
 Installable entry (optional):
 

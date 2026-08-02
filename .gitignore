@@ -29,6 +29,7 @@ terraform/*.zip
 .understand-anything/intermediate/
 .understand-anything/tmp/
 .vercel/
+_site/
 
 # scroll-world intermediates
 world/assets/frames/

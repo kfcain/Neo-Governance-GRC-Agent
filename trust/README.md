@@ -2,11 +2,14 @@
 
 Static export from the evidence lake. **Not** part of `academy/`.
 
+**Live (with scroll world):** https://kfcain.github.io/Neo-Governance-GRC-Agent/trust/
+
 ```bash
 PYTHONPATH=. python3 -m practice.evidence_lake cycle
-# open index.html in a browser, or:
-python3 -m http.server 8090 --directory trust
-# → http://localhost:8090
+# Public site rebuild after refresh:
+./scripts/publish-gh-pages.sh
+# Local preview of the same tree:
+./scripts/build-public-site.sh && python3 -m http.server 8765 --directory _site
 ```
 
 Files:

@@ -75,12 +75,10 @@ Docs: `PACKAGE.md` · `wiki/evidence-lake.md` · `wiki/trust-center.md`
 
 Fly the assurance spine — datacenter packets, encryption, AI agents, evidence lake, frameworks, Trust Center — as a scroll-scrubbed camera flight.
 
-```bash
-python3 -m http.server 8765
-# → http://localhost:8765/world/
-```
+**Live:** [https://kfcain.github.io/Neo-Governance-GRC-Agent/](https://kfcain.github.io/Neo-Governance-GRC-Agent/) · Trust Center: [/trust/](https://kfcain.github.io/Neo-Governance-GRC-Agent/trust/)
 
-Gist / talking points: `world/GIST.md` · Upgrade to Seedance-style flights: `world/pipeline/`
+Publish / rebuild: `./scripts/publish-gh-pages.sh` · docs: `deploy/pages/README.md`  
+Gist: `world/GIST.md` · Seedance upgrade: `world/pipeline/`
 
 ## SCF framework mappings (SOC2 · 800-53 · FedRAMP · ISO 42001 · AI RMF · AIUC-1 · KSI · CR26)
 

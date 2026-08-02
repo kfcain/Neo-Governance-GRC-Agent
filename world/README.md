@@ -4,15 +4,24 @@ Immersive **scroll-scrubbed camera flight** through the assurance spine — data
 
 Part of the **standalone package** (not the academy). Technique adapted from the portable scroll-scrub engine (MIT).
 
-## Run
+## Live (canonical)
+
+**https://kfcain.github.io/Neo-Governance-GRC-Agent/**
+
+Trust Center (same site): **https://kfcain.github.io/Neo-Governance-GRC-Agent/trust/**
+
+Publish updates: `./scripts/publish-gh-pages.sh` · see `deploy/pages/README.md`.
+
+## Local preview (same layout as production)
 
 ```bash
-# repo root
-python3 -m http.server 8765
-open http://localhost:8765/world/
+# repo root — builds world at / and trust at /trust/
+./scripts/build-public-site.sh
+python3 -m http.server 8765 --directory _site
+# → http://localhost:8765/
 ```
 
-Needs byte-range-friendly hosting for scrubbing — the engine loads clips as **Blobs**, so plain `http.server` works.
+Needs byte-range-friendly hosting for scrubbing — the engine loads clips as **Blobs**, so plain `http.server` and GitHub Pages both work.
 
 ## Story beats
 
