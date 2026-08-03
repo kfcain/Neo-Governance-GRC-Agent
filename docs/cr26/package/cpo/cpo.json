@@ -1,0 +1,109 @@
+{
+  "serviceIdentification": {
+    "providerName": "Sourceline Neo Labs",
+    "serviceName": "Neo Governance GRC Agent",
+    "serviceAcronym": "NEO-GRC",
+    "serviceDescription": "Neo Governance is a SaaS governance, risk, and compliance control plane for cloud and AI-agent estates. It assesses controls once, binds them to multiple frameworks (including FedRAMP 20x / CR26 KSIs), stores hashed evidence, and publishes a Trust Center export.",
+    "certificationType": "20x",
+    "fedRampPackageId": "NEO-GRC-LAB-2026",
+    "website": "https://example.com/neo-grc",
+    "logo": "https://example.com/neo-grc/logo.png",
+    "ueiNumber": ""
+  },
+  "serviceProperties": {
+    "serviceType": ["SaaS"],
+    "deploymentModel": "Public Cloud",
+    "businessCategory": [
+      "Governance, Risk, and Compliance (GRC)",
+      "Cybersecurity & Risk Management",
+      "Artificial Intelligence (AI)"
+    ],
+    "trustCenter": {
+      "repositoryType": ["Trust Center", "Secure Configuration Guidance"],
+      "url": "https://example.com/neo-grc/trust",
+      "repositoryDescription": "Public machine-readable posture JSON, SCG, and assessment-oriented package summaries.",
+      "authenticationRequired": false
+    }
+  },
+  "contactInformation": [
+    {
+      "contactType": "Security",
+      "contactName": "Kyle Cain",
+      "contactEmail": "cainfkyle@gmail.com",
+      "contactPhone": "555-010-0000"
+    },
+    {
+      "contactType": "Sales",
+      "contactName": "Neo GRC Sales Desk",
+      "contactEmail": "sales@example.com",
+      "contactPhone": "555-010-0001"
+    },
+    {
+      "contactType": "Primary",
+      "contactName": "Kyle Cain — Responsible Official",
+      "contactEmail": "cainfkyle@gmail.com",
+      "contactPhone": "555-010-0000"
+    }
+  ],
+  "certifiedServices": [
+    {
+      "serviceName": "Neo Control Plane",
+      "serviceDescription": "API and UI for control evaluation, agent governance, and evidence persistence.",
+      "dateAvailable": "2026-08-01",
+      "scopeAssetIds": ["AST-API", "AST-IDP", "AST-AGENT-RUNTIME"]
+    },
+    {
+      "serviceName": "Evidence Lake and Trust Center",
+      "serviceDescription": "Hashed evidence storage and public Trust Center export.",
+      "dateAvailable": "2026-08-01",
+      "scopeAssetIds": ["AST-EVIDENCE-LAKE", "AST-TRUST-CENTER"]
+    },
+    {
+      "serviceName": "CI Policy Gates",
+      "serviceDescription": "Automated gates that keep system changes aligned with the CR26 package.",
+      "dateAvailable": "2026-08-01",
+      "scopeAssetIds": ["AST-CI-GATES"]
+    }
+  ],
+  "thirdPartyInformationResources": {
+    "certified": [
+      {
+        "fedRampCertifiedThirdPartyInformationResource": "AWS",
+        "useCase": "IaaS hosting for compute, storage, and identity integrations inside the authorization boundary (TPR-AWS)."
+      }
+    ],
+    "nonCertified": [
+      {
+        "name": "GitHub Actions",
+        "provider": "GitHub",
+        "website": "https://github.com",
+        "useCase": "Supporting CI/CD policy gates only; no customer data retention in Actions logs by policy (TPR-GITHUB)."
+      }
+    ]
+  },
+  "minimumAssessmentScope": {
+    "platforms": ["PLT-AWS-USE1", "PLT-GHA"],
+    "assets": [
+      "AST-API",
+      "AST-EVIDENCE-LAKE",
+      "AST-IDP",
+      "AST-CI-GATES",
+      "AST-TRUST-CENTER",
+      "AST-AGENT-RUNTIME"
+    ],
+    "informationResources": [
+      "IR-CUSTOMER-TENANT",
+      "IR-ADMIN-CREDS",
+      "IR-EVIDENCE-OBJECTS",
+      "IR-AGENT-TRACES"
+    ],
+    "informationFlows": [
+      "FLOW-API-EVIDENCE",
+      "FLOW-IDP-API",
+      "FLOW-CI-API",
+      "FLOW-AGENT-LAKE",
+      "FLOW-LAKE-TRUST"
+    ],
+    "reference": "scope/inventory.json"
+  }
+}

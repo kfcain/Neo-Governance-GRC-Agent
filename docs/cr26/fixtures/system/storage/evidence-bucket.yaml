@@ -1,0 +1,6 @@
+bucket: neo-evidence-lake
+encryption: aws:kms
+object_lock: enabled
+versioning: enabled
+public_access_block: true
+retention_days: 365

@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-08-01T15:41:18Z",
+  "files": [
+    {
+      "path": "scope/inventory.json",
+      "sha256": "f08828d03597143367109474e4da9f5b5d199bcc728f969b2a44b2eab0ea7bce"
+    },
+    {
+      "path": "package/cpo/cpo.json",
+      "sha256": "40f7b465cf5fa3f9ad45bb49c89a3c8d5e4df600563b658aaca180af28050a2d"
+    },
+    {
+      "path": "package/sdr/sdr.json",
+      "sha256": "7ca5dcbc5756e9718e7e96427f53728d80802fbb8296f012f124d312bde0c4f0"
+    },
+    {
+      "path": "package/scg/scg.json",
+      "sha256": "95358bc9ca5b41080ac6de80a0c06f975decfbb821457516a98644e89d4fee38"
+    },
+    {
+      "path": "changes/ledger.json",
+      "sha256": "62edf1ee6f0f1e6632fc18cef7fce879c1bef13181e8e75b590da2b29f33a22a"
+    },
+    {
+      "path": "changes/records/CHG-2026-08-01-001.json",
+      "sha256": "df77f88230018c289f9bcde801f502114e4c2d16ece18b9d51d5b870737dc299"
+    },
+    {
+      "path": "changes/records/CHG-2026-08-01-002.json",
+      "sha256": "759038d493320d44952f812d6438f825bc4824c5e88b4c946f668f9014e3a731"
+    },
+    {
+      "path": "fixtures/system/agents/runtime-policy.yaml",
+      "sha256": "902daad4b7e626896480eaa9ad08a2c6b8f7cfb591bef414d218cc6f5148488a"
+    },
+    {
+      "path": "fixtures/system/api/config.yaml",
+      "sha256": "f8c58c17c34bcb05db7dd7af4aace1d1e0fd411543e6308b6b9f7673f8ae9fb2"
+    },
+    {
+      "path": "fixtures/system/ci/policy-gate.yaml",
+      "sha256": "558b8d10b251d278df06c6bad5e0a381943ae269027e0255ed00dfdee8ba9a19"
+    },
+    {
+      "path": "fixtures/system/identity/sso-settings.yaml",
+      "sha256": "98544dd10bc520bacdd7204b166f4072c2bbbb6c60281d44292888386307b8c1"
+    },
+    {
+      "path": "fixtures/system/storage/evidence-bucket.yaml",
+      "sha256": "f73542ddd490d4e39cca3c00340c7cea68a58f35934c8ff78dadd5fe54056309"
+    },
+    {
+      "path": "fixtures/system/trust/export-config.yaml",
+      "sha256": "878ee807cd41085dca772d74946bb0dad3e96bfd625c14e3a41ebaef45b4f85b"
+    }
+  ]
+}

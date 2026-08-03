@@ -1,0 +1,194 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "lastUpdated": "2026-08-01T00:00:00Z",
+    "sourceOfUpdate": "Initial CR26 scope baseline for Neo Governance lab CSO",
+    "certificationClass": "B",
+    "certificationType": "20x",
+    "serviceAcronym": "NEO-GRC",
+    "boundarySummary": "Authorization boundary covers the SaaS control plane, evidence lake, CI policy gates, and Trust Center export in AWS us-east-1. Customer tenancy data stays encrypted at rest. Out of boundary: customer identity IdP and public CDN edge."
+  },
+  "platforms": [
+    {
+      "id": "PLT-AWS-USE1",
+      "name": "Amazon Web Services (us-east-1)",
+      "provider": "AWS",
+      "role": "primary",
+      "regions": ["us-east-1"],
+      "inheritsFrom": ["FedRAMP Moderate / Class C inheritance for IaaS controls where applicable"],
+      "notes": "Primary hosting platform for compute, storage, and identity integrations."
+    },
+    {
+      "id": "PLT-GHA",
+      "name": "GitHub Actions",
+      "provider": "GitHub",
+      "role": "supporting",
+      "regions": ["global"],
+      "notes": "CI/CD and policy-as-code gates. Build runners are ephemeral."
+    }
+  ],
+  "assets": [
+    {
+      "id": "AST-API",
+      "name": "Neo Control Plane API",
+      "kind": "application",
+      "platformId": "PLT-AWS-USE1",
+      "inBoundary": true,
+      "owners": ["platform-engineering"],
+      "systemPaths": ["fixtures/system/api/config.yaml"],
+      "securityCategories": ["confidentiality", "integrity", "availability"],
+      "notes": "Customer-facing API that records governance decisions and control evaluations."
+    },
+    {
+      "id": "AST-EVIDENCE-LAKE",
+      "name": "Evidence Lake (S3)",
+      "kind": "storage",
+      "platformId": "PLT-AWS-USE1",
+      "inBoundary": true,
+      "owners": ["security-engineering"],
+      "systemPaths": ["fixtures/system/storage/evidence-bucket.yaml"],
+      "securityCategories": ["confidentiality", "integrity"],
+      "notes": "Hashed evidence objects with Object Lock."
+    },
+    {
+      "id": "AST-IDP",
+      "name": "Workforce Identity (SSO)",
+      "kind": "identity",
+      "platformId": "PLT-AWS-USE1",
+      "inBoundary": true,
+      "owners": ["identity-team"],
+      "systemPaths": ["fixtures/system/identity/sso-settings.yaml"],
+      "securityCategories": ["confidentiality", "integrity"],
+      "notes": "Top-level administrative and privileged account source."
+    },
+    {
+      "id": "AST-CI-GATES",
+      "name": "CI Policy Gates",
+      "kind": "pipeline",
+      "platformId": "PLT-GHA",
+      "inBoundary": true,
+      "owners": ["platform-engineering"],
+      "systemPaths": ["fixtures/system/ci/policy-gate.yaml"],
+      "securityCategories": ["integrity"],
+      "notes": "Blocks deploy when IaC or package docs fail alignment checks."
+    },
+    {
+      "id": "AST-TRUST-CENTER",
+      "name": "Public Trust Center Export",
+      "kind": "application",
+      "platformId": "PLT-AWS-USE1",
+      "inBoundary": true,
+      "owners": ["compliance"],
+      "systemPaths": ["fixtures/system/trust/export-config.yaml"],
+      "securityCategories": ["integrity", "availability"],
+      "notes": "Machine-readable posture snapshot for agencies and customers."
+    },
+    {
+      "id": "AST-AGENT-RUNTIME",
+      "name": "Governed Agent Runtime",
+      "kind": "agent",
+      "platformId": "PLT-AWS-USE1",
+      "inBoundary": true,
+      "owners": ["ai-platform"],
+      "systemPaths": ["fixtures/system/agents/runtime-policy.yaml"],
+      "securityCategories": ["confidentiality", "integrity"],
+      "notes": "Pinned agent versions with MCP tool allowlists."
+    }
+  ],
+  "informationResources": [
+    {
+      "id": "IR-CUSTOMER-TENANT",
+      "name": "Customer tenant records",
+      "category": "customer-data",
+      "assetIds": ["AST-API", "AST-EVIDENCE-LAKE"],
+      "sensitivity": "moderate",
+      "notes": "Tenant metadata and control evaluation results."
+    },
+    {
+      "id": "IR-ADMIN-CREDS",
+      "name": "Administrative credentials and session tokens",
+      "category": "credentials",
+      "assetIds": ["AST-IDP"],
+      "sensitivity": "high"
+    },
+    {
+      "id": "IR-EVIDENCE-OBJECTS",
+      "name": "Hashed compliance evidence objects",
+      "category": "evidence",
+      "assetIds": ["AST-EVIDENCE-LAKE", "AST-TRUST-CENTER"],
+      "sensitivity": "moderate"
+    },
+    {
+      "id": "IR-AGENT-TRACES",
+      "name": "Agent decision traces",
+      "category": "logs",
+      "assetIds": ["AST-AGENT-RUNTIME", "AST-EVIDENCE-LAKE"],
+      "sensitivity": "moderate"
+    }
+  ],
+  "informationFlows": [
+    {
+      "id": "FLOW-API-EVIDENCE",
+      "name": "API writes evidence objects",
+      "fromAssetId": "AST-API",
+      "toAssetId": "AST-EVIDENCE-LAKE",
+      "dataCategories": ["evidence", "customer-data"],
+      "encryptedInTransit": true,
+      "ports": ["443"]
+    },
+    {
+      "id": "FLOW-IDP-API",
+      "name": "SSO authenticates API operators",
+      "fromAssetId": "AST-IDP",
+      "toAssetId": "AST-API",
+      "dataCategories": ["credentials"],
+      "encryptedInTransit": true,
+      "ports": ["443"]
+    },
+    {
+      "id": "FLOW-CI-API",
+      "name": "CI publishes attestation to control plane",
+      "fromAssetId": "AST-CI-GATES",
+      "toAssetId": "AST-API",
+      "dataCategories": ["configuration", "evidence"],
+      "encryptedInTransit": true,
+      "ports": ["443"]
+    },
+    {
+      "id": "FLOW-AGENT-LAKE",
+      "name": "Agent runtime deposits traces",
+      "fromAssetId": "AST-AGENT-RUNTIME",
+      "toAssetId": "AST-EVIDENCE-LAKE",
+      "dataCategories": ["logs", "evidence"],
+      "encryptedInTransit": true,
+      "ports": ["443"]
+    },
+    {
+      "id": "FLOW-LAKE-TRUST",
+      "name": "Evidence lake feeds Trust Center export",
+      "fromAssetId": "AST-EVIDENCE-LAKE",
+      "toAssetId": "AST-TRUST-CENTER",
+      "dataCategories": ["evidence"],
+      "encryptedInTransit": true,
+      "ports": ["443"]
+    }
+  ],
+  "thirdParties": [
+    {
+      "id": "TPR-AWS",
+      "name": "Amazon Web Services",
+      "role": "iaas",
+      "relatedAssetIds": ["AST-API", "AST-EVIDENCE-LAKE", "AST-IDP", "AST-TRUST-CENTER", "AST-AGENT-RUNTIME"],
+      "fedrampStatus": "FedRAMP certified IaaS inheritance candidate",
+      "notes": "Inherited physical and hypervisor controls."
+    },
+    {
+      "id": "TPR-GITHUB",
+      "name": "GitHub",
+      "role": "saas",
+      "relatedAssetIds": ["AST-CI-GATES"],
+      "fedrampStatus": "Supporting service; scoped to CI only",
+      "notes": "No customer data in Actions logs by policy."
+    }
+  ]
+}

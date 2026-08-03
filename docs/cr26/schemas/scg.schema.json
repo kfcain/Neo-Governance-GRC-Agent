@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/scg.schema.json",
+  "title": "Secure Configuration Guide (machine-readable)",
+  "description": "Machine-readable Secure Configuration Guide aligned to SCG-CSO-RSC and SCG-ENH-* (including versioning SCG-ENH-VRH). Settings MUST reference in-scope assets/platforms.",
+  "type": "object",
+  "required": ["metadata", "adminAccountLifecycle", "settings", "releaseHistory"],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["version", "lastUpdated", "sourceOfUpdate", "serviceAcronym"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "lastUpdated": { "type": "string", "format": "date-time" },
+        "sourceOfUpdate": { "type": "string" },
+        "serviceAcronym": { "type": "string" },
+        "howToObtain": { "type": "string" }
+      }
+    },
+    "adminAccountLifecycle": {
+      "type": "object",
+      "required": ["access", "configure", "operate", "decommission", "accountNaming"],
+      "additionalProperties": false,
+      "properties": {
+        "access": { "type": "string" },
+        "configure": { "type": "string" },
+        "operate": { "type": "string" },
+        "decommission": { "type": "string" },
+        "accountNaming": {
+          "type": "object",
+          "required": ["topLevelAdmin", "privileged"],
+          "additionalProperties": false,
+          "properties": {
+            "topLevelAdmin": { "type": "string" },
+            "privileged": { "type": "string" }
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "scopeIds",
+          "operatorRole",
+          "secureDefault",
+          "securityImplication",
+          "required"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^SCG-[A-Z0-9-]+$" },
+          "name": { "type": "string" },
+          "scopeIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^(PLT|AST)-[A-Z0-9-]+$" }
+          },
+          "operatorRole": { "type": "string", "enum": ["top-level-admin", "privileged", "standard"] },
+          "secureDefault": { "type": ["string", "boolean", "number"] },
+          "allowedValues": { "type": "array", "items": { "type": ["string", "boolean", "number"] } },
+          "securityImplication": { "type": "string" },
+          "required": { "type": "boolean" },
+          "systemPath": { "type": "string" },
+          "configKey": { "type": "string" }
+        }
+      }
+    },
+    "releaseHistory": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["version", "releasedAt", "summary", "settingIdsChanged"],
+        "additionalProperties": false,
+        "properties": {
+          "version": { "type": "string" },
+          "releasedAt": { "type": "string", "format": "date-time" },
+          "summary": { "type": "string" },
+          "settingIdsChanged": { "type": "array", "items": { "type": "string" } },
+          "changeRecordId": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

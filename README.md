@@ -147,3 +147,14 @@ Prose companion: **[docs/program-operating-model.md](docs/program-operating-mode
 ## Principles
 
 Compliance into code · evidence into telemetry · traces into audit controls · assess once / comply many.
+
+## CR26 documentation package
+
+FedRAMP CR26 (CPO / SDR / SCG) documentation-as-code lives under [`docs/cr26/`](docs/cr26/). It uses a change ledger and CI validators so system configuration and package documents stay aligned to scope and requirement IDs.
+
+```bash
+cd docs/cr26
+pip install -r requirements.txt
+python tools/cr26_docctl.py validate
+```
+

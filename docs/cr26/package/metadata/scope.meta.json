@@ -1,0 +1,18 @@
+{
+  "artifact": "scope",
+  "version": "1.0.0",
+  "lastUpdated": "2026-08-01T15:41:18Z",
+  "sourceOfUpdate": "Loop revise: add policies/procedures/standards",
+  "contentPath": "scope/inventory.json",
+  "contentSha256": "f08828d03597143367109474e4da9f5b5d199bcc728f969b2a44b2eab0ea7bce",
+  "scopeVersion": "1.0.0",
+  "humanReadablePath": "rendered/scope.md",
+  "responsibleOfficial": {
+    "name": "Kyle Cain",
+    "title": "Responsible Official / Package Owner",
+    "email": "cainfkyle@gmail.com"
+  },
+  "relatedChangeRecordIds": [
+    "CHG-2026-08-01-001"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-08-01T15:41:18Z",
+  "description": "Index of CR26 documentation/system change records. Git history is the immutable audit trail; this ledger is the queryable tip-of-tree index.",
+  "entries": [
+    {
+      "id": "CHG-2026-08-01-001",
+      "title": "Initial CR26 package baseline scoped to Neo GRC assets and platforms",
+      "status": "closed",
+      "openedAt": "2026-08-01T00:00:00Z",
+      "closedAt": "2026-08-01T00:00:00Z",
+      "changeType": "scope-add",
+      "requirementIds": [
+        "SDR-CSO-FRR",
+        "SDR-CSO-MTD",
+        "SDR-CSX-KSI",
+        "SDR-CSX-KMT",
+        "SCG-CSO-RSC",
+        "SCG-CSO-AUP",
+        "SCG-ENH-VRH",
+        "SCG-ENH-MRG",
+        "CPO-CSO-OVR",
+        "CPO-CSO-MTD",
+        "CPO-CSX-CPM",
+        "MAS-CSO-IIR",
+        "MAS-CSO-FLO",
+        "MAS-CSO-TPR",
+        "CM-2",
+        "AC-2",
+        "AU-2",
+        "SC-8",
+        "CA-7",
+        "KSI-IAM",
+        "KSI-CMT",
+        "KSI-MLA"
+      ],
+      "scopeIds": [
+        "PLT-AWS-USE1",
+        "PLT-GHA",
+        "AST-API",
+        "AST-EVIDENCE-LAKE",
+        "AST-IDP",
+        "AST-CI-GATES",
+        "AST-TRUST-CENTER",
+        "AST-AGENT-RUNTIME",
+        "IR-CUSTOMER-TENANT",
+        "IR-ADMIN-CREDS",
+        "IR-EVIDENCE-OBJECTS",
+        "IR-AGENT-TRACES",
+        "FLOW-API-EVIDENCE",
+        "FLOW-IDP-API",
+        "FLOW-CI-API",
+        "FLOW-AGENT-LAKE",
+        "FLOW-LAKE-TRUST",
+        "TPR-AWS",
+        "TPR-GITHUB"
+      ],
+      "recordPath": "changes/records/CHG-2026-08-01-001.json",
+      "recordSha256": "df77f88230018c289f9bcde801f502114e4c2d16ece18b9d51d5b870737dc299"
+    },
+    {
+      "id": "CHG-2026-08-01-002",
+      "title": "Tighten SSO idle timeout secure default (15m to 10m)",
+      "status": "closed",
+      "openedAt": "2026-08-01T12:00:00Z",
+      "closedAt": "2026-08-01T12:00:00Z",
+      "changeType": "scg-setting",
+      "requirementIds": [
+        "SCG-CSO-RSC",
+        "SCG-ENH-VRH",
+        "SCG-ENH-MRG",
+        "AC-2",
+        "CM-2",
+        "KSI-IAM"
+      ],
+      "scopeIds": [
+        "AST-IDP",
+        "PLT-AWS-USE1",
+        "IR-ADMIN-CREDS"
+      ],
+      "recordPath": "changes/records/CHG-2026-08-01-002.json",
+      "recordSha256": "759038d493320d44952f812d6438f825bc4824c5e88b4c946f668f9014e3a731"
+    }
+  ]
+}

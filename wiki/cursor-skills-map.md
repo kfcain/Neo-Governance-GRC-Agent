@@ -17,6 +17,13 @@ Skills available in this environment that compound for AI×GRC learning:
 | `deep-research` / Exa fetch | Keep framework digests current |
 | `cli-for-agents` | Durable CLI for CCM runners |
 
+
+| `docs-as-code-governance` | Base docs-as-code model for policies/package docs |
+| `doc-change-record` | CHG ledger: scope + requirements + hashes |
+| `policy-procedure-lifecycle` | Author/update policies, procedures, standards |
+| `fedramp-20x-cr26-package` | Operate CPO/SDR/SCG under CR26 |
+| `doc-alignment-review` | Pre-merge documentation alignment gate |
+
 ## Operating rule
 
 When practicing, load the skill that matches the **control layer** you are implementing — not a generic chat about governance.

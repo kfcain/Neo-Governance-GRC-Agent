@@ -1,0 +1,5 @@
+export_format: json
+refresh_cadence: monthly
+include_ksi_summaries: true
+public: true
+signed_manifest: true

@@ -1,0 +1,43 @@
+{
+  "id": "STD-SSO-SESSION",
+  "title": "SSO session secure baseline",
+  "class": "standard",
+  "version": "1.1.0",
+  "status": "active",
+  "owner": "identity-team",
+  "lastUpdated": "2026-08-01T12:00:00Z",
+  "sourceOfUpdate": "CHG-2026-08-01-002",
+  "appliesToScopeIds": [
+    "AST-IDP"
+  ],
+  "requirementIds": [
+    "AC-2",
+    "CM-2",
+    "SCG-IDP-MFA",
+    "SCG-IDP-SESSION",
+    "SCG-IDP-IDLE"
+  ],
+  "settings": [
+    {
+      "id": "STD-SSO-MFA",
+      "name": "MFA required",
+      "secureDefault": true,
+      "systemPath": "fixtures/system/identity/sso-settings.yaml",
+      "configKey": "mfa_required"
+    },
+    {
+      "id": "STD-SSO-SESSION-MAX",
+      "name": "Maximum session hours",
+      "secureDefault": 8,
+      "systemPath": "fixtures/system/identity/sso-settings.yaml",
+      "configKey": "session_max_hours"
+    },
+    {
+      "id": "STD-SSO-IDLE",
+      "name": "Idle timeout minutes",
+      "secureDefault": 10,
+      "systemPath": "fixtures/system/identity/sso-settings.yaml",
+      "configKey": "idle_timeout_minutes"
+    }
+  ]
+}

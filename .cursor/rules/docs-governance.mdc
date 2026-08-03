@@ -1,0 +1,27 @@
+---
+description: Prefer documentation governance skills for policy, procedure, and FedRAMP package work
+alwaysApply: false
+globs:
+  - policies/**
+  - procedures/**
+  - standards/**
+  - package/**
+  - scope/**
+  - changes/**
+  - docs/cr26/**
+  - "**/scg.json"
+  - "**/sdr.json"
+  - "**/cpo.json"
+---
+
+# Documentation governance
+
+When editing controlled documents or FedRAMP package artifacts:
+
+1. Read `skills/docs-as-code-governance/SKILL.md` (or `.cursor/skills/...`).
+2. Open or update a change record via `doc-change-record` before material edits.
+3. Use `policy-procedure-lifecycle` for policies/procedures/standards.
+4. Use `fedramp-20x-cr26-package` for CPO/SDR/SCG/KSI work.
+5. Finish with `doc-alignment-review` and run `python tools/cr26_docctl.py validate` when that tool exists.
+
+Do not treat chat text as the audit trail. Prefer machine-readable sources plus generated renders.

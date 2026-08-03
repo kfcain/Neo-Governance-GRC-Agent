@@ -1,0 +1,195 @@
+{
+  "id": "CHG-2026-08-01-001",
+  "title": "Initial CR26 package baseline scoped to Neo GRC assets and platforms",
+  "status": "closed",
+  "openedAt": "2026-08-01T00:00:00Z",
+  "closedAt": "2026-08-01T00:00:00Z",
+  "openedBy": "kyle.cain",
+  "approvedBy": "kyle.cain",
+  "changeType": "scope-add",
+  "scopeIds": [
+    "PLT-AWS-USE1",
+    "PLT-GHA",
+    "AST-API",
+    "AST-EVIDENCE-LAKE",
+    "AST-IDP",
+    "AST-CI-GATES",
+    "AST-TRUST-CENTER",
+    "AST-AGENT-RUNTIME",
+    "IR-CUSTOMER-TENANT",
+    "IR-ADMIN-CREDS",
+    "IR-EVIDENCE-OBJECTS",
+    "IR-AGENT-TRACES",
+    "FLOW-API-EVIDENCE",
+    "FLOW-IDP-API",
+    "FLOW-CI-API",
+    "FLOW-AGENT-LAKE",
+    "FLOW-LAKE-TRUST",
+    "TPR-AWS",
+    "TPR-GITHUB"
+  ],
+  "requirementIds": [
+    "SDR-CSO-FRR",
+    "SDR-CSO-MTD",
+    "SDR-CSX-KSI",
+    "SDR-CSX-KMT",
+    "SCG-CSO-RSC",
+    "SCG-CSO-AUP",
+    "SCG-ENH-VRH",
+    "SCG-ENH-MRG",
+    "CPO-CSO-OVR",
+    "CPO-CSO-MTD",
+    "CPO-CSX-CPM",
+    "MAS-CSO-IIR",
+    "MAS-CSO-FLO",
+    "MAS-CSO-TPR",
+    "CM-2",
+    "AC-2",
+    "AU-2",
+    "SC-8",
+    "CA-7",
+    "KSI-IAM",
+    "KSI-CMT",
+    "KSI-MLA"
+  ],
+  "systemChanges": [
+    {
+      "path": "fixtures/system/identity/sso-settings.yaml",
+      "summary": "Baseline configuration for fixtures/system/identity/sso-settings.yaml",
+      "beforeHash": null,
+      "afterHash": "318e9efa60d2f4cee071f25b5119c78f4c9591f5ddae3e0b682abae2c5780626"
+    },
+    {
+      "path": "fixtures/system/api/config.yaml",
+      "summary": "Baseline configuration for fixtures/system/api/config.yaml",
+      "beforeHash": null,
+      "afterHash": "f8c58c17c34bcb05db7dd7af4aace1d1e0fd411543e6308b6b9f7673f8ae9fb2"
+    },
+    {
+      "path": "fixtures/system/storage/evidence-bucket.yaml",
+      "summary": "Baseline configuration for fixtures/system/storage/evidence-bucket.yaml",
+      "beforeHash": null,
+      "afterHash": "f73542ddd490d4e39cca3c00340c7cea68a58f35934c8ff78dadd5fe54056309"
+    },
+    {
+      "path": "fixtures/system/ci/policy-gate.yaml",
+      "summary": "Baseline configuration for fixtures/system/ci/policy-gate.yaml",
+      "beforeHash": null,
+      "afterHash": "558b8d10b251d278df06c6bad5e0a381943ae269027e0255ed00dfdee8ba9a19"
+    },
+    {
+      "path": "fixtures/system/trust/export-config.yaml",
+      "summary": "Baseline configuration for fixtures/system/trust/export-config.yaml",
+      "beforeHash": null,
+      "afterHash": "878ee807cd41085dca772d74946bb0dad3e96bfd625c14e3a41ebaef45b4f85b"
+    },
+    {
+      "path": "fixtures/system/agents/runtime-policy.yaml",
+      "summary": "Baseline configuration for fixtures/system/agents/runtime-policy.yaml",
+      "beforeHash": null,
+      "afterHash": "902daad4b7e626896480eaa9ad08a2c6b8f7cfb591bef414d218cc6f5148488a"
+    }
+  ],
+  "documentChanges": [
+    {
+      "artifact": "scope",
+      "path": "scope/inventory.json",
+      "summary": "Initial SCOPE artifact",
+      "beforeVersion": null,
+      "afterVersion": "1.0.0"
+    },
+    {
+      "artifact": "cpo",
+      "path": "package/cpo/cpo.json",
+      "summary": "Initial CPO artifact",
+      "beforeVersion": null,
+      "afterVersion": "1.0.0"
+    },
+    {
+      "artifact": "sdr",
+      "path": "package/sdr/sdr.json",
+      "summary": "Initial SDR artifact",
+      "beforeVersion": null,
+      "afterVersion": "1.0.0"
+    },
+    {
+      "artifact": "scg",
+      "path": "package/scg/scg.json",
+      "summary": "Initial SCG artifact",
+      "beforeVersion": null,
+      "afterVersion": "1.0.0"
+    }
+  ],
+  "rationale": "Establish the Minimum Assessment Scope inventory and the CR26 Certification Package (CPO, SDR, SCG) so every documented decision and secure default maps to in-boundary platforms and assets. Git history plus this change record provide evidence that system fixtures and package documents were introduced together.",
+  "customerRiskIfNotDone": "Without a scoped, versioned package and change ledger, agencies cannot see that documentation remains current with the system (CPO-CSX-CPM / VDR-CSO-DET risk of stale SDR).",
+  "evidence": [
+    {
+      "kind": "config",
+      "location": "fixtures/system/identity/sso-settings.yaml",
+      "sha256": "318e9efa60d2f4cee071f25b5119c78f4c9591f5ddae3e0b682abae2c5780626",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "config",
+      "location": "fixtures/system/api/config.yaml",
+      "sha256": "f8c58c17c34bcb05db7dd7af4aace1d1e0fd411543e6308b6b9f7673f8ae9fb2",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "config",
+      "location": "fixtures/system/storage/evidence-bucket.yaml",
+      "sha256": "f73542ddd490d4e39cca3c00340c7cea68a58f35934c8ff78dadd5fe54056309",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "config",
+      "location": "fixtures/system/ci/policy-gate.yaml",
+      "sha256": "558b8d10b251d278df06c6bad5e0a381943ae269027e0255ed00dfdee8ba9a19",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "config",
+      "location": "fixtures/system/trust/export-config.yaml",
+      "sha256": "878ee807cd41085dca772d74946bb0dad3e96bfd625c14e3a41ebaef45b4f85b",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "config",
+      "location": "fixtures/system/agents/runtime-policy.yaml",
+      "sha256": "902daad4b7e626896480eaa9ad08a2c6b8f7cfb591bef414d218cc6f5148488a",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "other",
+      "location": "scope/inventory.json",
+      "sha256": "f08828d03597143367109474e4da9f5b5d199bcc728f969b2a44b2eab0ea7bce",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "other",
+      "location": "package/cpo/cpo.json",
+      "sha256": "40f7b465cf5fa3f9ad45bb49c89a3c8d5e4df600563b658aaca180af28050a2d",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "other",
+      "location": "package/sdr/sdr.json",
+      "sha256": "e427a96a6a0c6229485ae54e828c88c5580ebdf8f8f61276bbaba48d17362951",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    },
+    {
+      "kind": "other",
+      "location": "package/scg/scg.json",
+      "sha256": "a2b9099c7534d1905abab43dee4005a5225d3d5a59fd36c5b3e7cf0d2dc90163",
+      "capturedAt": "2026-08-01T00:00:00Z"
+    }
+  ],
+  "git": {
+    "openingCommit": "615de5f1fd152c736e25651b92576dc851793337",
+    "closingCommit": "615de5f1fd152c736e25651b92576dc851793337",
+    "relatedCommits": [
+      "615de5f1fd152c736e25651b92576dc851793337"
+    ]
+  },
+  "notes": "Baseline closed change. Subsequent material system edits MUST open a new change record before merge."
+}
