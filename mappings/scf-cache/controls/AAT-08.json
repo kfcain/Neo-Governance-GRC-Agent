@@ -1,0 +1,24 @@
+{
+  "control_id": "AAT-08",
+  "title": "Assigned Responsibilities for AI & Autonomous Technologies",
+  "family": "AAT",
+  "description": "Mechanisms exist to define and differentiate roles and responsibilities for:\n(1) Artificial Intelligence (AI) and Autonomous Technologies (AAT) configurations; and\n(2) Oversight of AAT systems.",
+  "scf_question": "Does the organization define and differentiate roles and responsibilities for:\n(1) Artificial Intelligence (AI) and Autonomous Technologies (AAT) configurations; and\n(2) Oversight of AAT systems?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "5.3",
+      "5.3(a)",
+      "5.3(b)",
+      "A.3.2"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 2.1",
+      "GOVERN 3.2",
+      "MAP 1.2"
+    ]
+  }
+}

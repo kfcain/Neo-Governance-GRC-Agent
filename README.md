@@ -8,7 +8,7 @@ Aimed at roles like:
 - [Zscaler Principal AI Security Specialist](https://job-boards.greenhouse.io/zscaler/jobs/5174759007)
 
 Grounded in prior work: [Sourceline Academy](https://sourceline-academy.vercel.app) + GRC recovery lab.  
-Public proof patterns aligned with [jtflack-grc/grc-engineering-pipeline](https://github.com/jtflack-grc/grc-engineering-pipeline) (pass **and** fail custody, OSCAL traversal, offline verify).
+Public proof patterns aligned with public GRC engineering pipeline patterns (pass **and** fail custody, OSCAL traversal, offline verify).
 
 ## Choose your review path
 
@@ -58,16 +58,29 @@ export BUDGET_EMAIL=you@example.com
 
 Budget target: **≤ $5/mo** if forgotten, **~$0** if destroyed after class. No VPC/NAT/ALB/Config/GuardDuty.
 
-## SCF framework mappings (SOC2 · 800-53 · FedRAMP · KSI · CR26)
+## Evidence lake + Trust Center
+
+Continuous hashed collection against controls / KSIs, with a public Trust Center view.
 
 ```bash
-PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs
-PYTHONPATH=. python3 -m practice.scf_mapper map --offline
-# → mappings/framework-satisfaction.json
+PYTHONPATH=. python3 -m practice.evidence_lake cycle
+# → evidence/lake/ + academy/public/trust/
+# Academy UI: #/trust
 ```
 
-Wiki: `wiki/scf-framework-mappings.md` · Attribution: `docs/SCF-ATTRIBUTION.md`  
-API: [hackIDLE/scf-api](https://github.com/hackIDLE/scf-api) (ethanolivertroy)
+Schedule via local cron, copy `deploy/evidence-cron/github-actions-evidence-cron.yml` into `.github/workflows/`, or deploy `deploy/evidence-cron` (Lambda + EventBridge).  
+Wiki: `wiki/evidence-lake.md` · `wiki/trust-center.md`
+
+## SCF framework mappings (SOC2 · 800-53 · FedRAMP · ISO 42001 · AI RMF · AIUC-1 · KSI · CR26)
+
+```bash
+PYTHONPATH=. python3 -m practice.scf_mapper map --offline
+# → mappings/framework-satisfaction.json
+# Optional online hub refresh: set SCF_API_BASE, then cache-hubs --force
+```
+
+Wiki: `wiki/scf-framework-mappings.md` · `wiki/iso-42001-aims.md` · `wiki/nist-ai-rmf.md` · `wiki/aiuc-1.md`  
+Attribution: `docs/SCF-ATTRIBUTION.md` (SCF CC BY-ND 4.0; offline cache default)
 
 ## Hugging Face agent traces
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Verifies control claim ↔ OSCAL ↔ hashed evidence (pass + deny) form one graph.
-# Adapted from jtflack-grc/grc-engineering-pipeline scripts/verify-assurance-graph.sh
+# Adapted from public GRC engineering pipeline patterns scripts/verify-assurance-graph.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

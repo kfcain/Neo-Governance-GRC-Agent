@@ -4,7 +4,7 @@
 
 A public, evidence-first lab that takes **AI/agent governance** from “we have a policy doc” to claims another person can verify offline: pin-and-promote agent releases, MCP/tool allowlists, sandbox deny custody, OTel-style evidence packs, and OSCAL traversal.
 
-It deliberately mirrors the public proof shape of [jtflack-grc/grc-engineering-pipeline](https://github.com/jtflack-grc/grc-engineering-pipeline) (Terraform → Rego → PR gate → signed pass/fail evidence → OSCAL), then specializes where agents differ.
+It deliberately mirrors the public proof shape of public GRC engineering pipeline patterns (Terraform → Rego → PR gate → signed pass/fail evidence → OSCAL), then specializes where agents differ.
 
 ## Six-stage spine (aligned)
 

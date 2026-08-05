@@ -1,0 +1,27 @@
+{
+  "control_id": "AAT-12.1",
+  "title": "Data Source Identification",
+  "family": "AAT",
+  "description": "Mechanisms exist to identify and document data sources utilized in the training and/or operation of Artificial Intelligence and Autonomous Technologies (AAT).",
+  "scf_question": "Does the organization identify and document data sources utilized in the training and/or operation of Artificial Intelligence and Autonomous Technologies (AAT)?",
+  "evidence_requests": [
+    "E-AAT-10"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "A.4.3",
+      "A.6.1.3",
+      "A.6.2.3",
+      "A.7",
+      "A.7.2",
+      "A.7.3",
+      "A.7.4",
+      "A.7.5",
+      "A.7.6"
+    ],
+    "general-nist-100-1-ai-rmf": []
+  }
+}

@@ -16,6 +16,10 @@
       "CC6.1-POF1"
     ],
     "general-nist-800-53-r5-2": [],
-    "usa-federal-gsa-fedramp-5-mod": []
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 1.6"
+    ]
   }
 }

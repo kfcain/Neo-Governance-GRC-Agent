@@ -32,6 +32,10 @@
       "CA-07",
       "CA-07(01)",
       "PM-14"
+    ],
+    "general-iso-42001-2023": [],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 1.5"
     ]
   }
 }

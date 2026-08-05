@@ -13,6 +13,7 @@ practice/funnel/out/
 practice/meridian_adapter/state/
 practice/tprm/observed/
 practice/tprm/packets/
+evidence/lake/objects/
 sandbox/agent-job/fixtures/*/evidence_pack.json
 sandbox/agent-job/fixtures/*/agent-progress.md
 scenarios/five-stages-northstar/out/
