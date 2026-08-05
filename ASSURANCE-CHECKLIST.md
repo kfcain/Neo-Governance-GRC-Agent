@@ -1,6 +1,6 @@
 # Assurance verification checklist
 
-Public reviewer matrix — same job as [jtflack-grc/grc-engineering-pipeline ASSURANCE-CHECKLIST](https://github.com/jtflack-grc/grc-engineering-pipeline/blob/main/ASSURANCE-CHECKLIST.md), specialized for **AI/agent** assurance.
+Public reviewer matrix — same job as public GRC engineering pipeline patterns ASSURANCE-CHECKLIST, specialized for **AI/agent** assurance.
 
 ## Technical verification
 

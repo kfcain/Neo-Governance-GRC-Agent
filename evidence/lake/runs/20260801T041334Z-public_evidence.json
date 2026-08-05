@@ -1,0 +1,83 @@
+{
+  "run_id": "20260801T041334Z-public_evidence",
+  "collector": "public_evidence",
+  "started_at": "2026-08-01T04:13:34Z",
+  "status": "ok",
+  "notes": "Pass + fail public bundles",
+  "objects": [
+    {
+      "sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6",
+      "media_type": "application/octet-stream",
+      "meta": {
+        "kind": "public_evidence",
+        "label": "signed_bundle",
+        "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-bundle/generated-evidence.tar.gz"
+      }
+    },
+    {
+      "sha256": "7b1bff8aca0af11ace898161448877b928dd1cef79754822071b1e9c518c3923",
+      "media_type": "application/octet-stream",
+      "meta": {
+        "kind": "public_evidence",
+        "label": "signed_bundle_sha",
+        "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-bundle/generated-evidence.tar.gz.sha256"
+      }
+    },
+    {
+      "sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071",
+      "media_type": "application/octet-stream",
+      "meta": {
+        "kind": "public_evidence",
+        "label": "signed_failure",
+        "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/generated-evidence.tar.gz"
+      }
+    },
+    {
+      "sha256": "6a4ae6de32f157666924fad0ed1a77423aef23e1b3f83053d81a900f5f3d9fe5",
+      "media_type": "application/octet-stream",
+      "meta": {
+        "kind": "public_evidence",
+        "label": "signed_failure_sha",
+        "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/generated-evidence.tar.gz.sha256"
+      }
+    },
+    {
+      "sha256": "86b9321fe6652ee01c28505573ffad2945748811fa0dbdbf5baef693e1279a0d",
+      "media_type": "application/json",
+      "meta": {
+        "kind": "public_evidence",
+        "label": "signed_failure_preservation",
+        "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/signed-failure-preservation.json"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "severity": "ok",
+      "artifact": "signed_bundle",
+      "sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6"
+    },
+    {
+      "severity": "ok",
+      "artifact": "signed_bundle_sha",
+      "sha256": "7b1bff8aca0af11ace898161448877b928dd1cef79754822071b1e9c518c3923"
+    },
+    {
+      "severity": "ok",
+      "artifact": "signed_failure",
+      "sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071"
+    },
+    {
+      "severity": "ok",
+      "artifact": "signed_failure_sha",
+      "sha256": "6a4ae6de32f157666924fad0ed1a77423aef23e1b3f83053d81a900f5f3d9fe5"
+    },
+    {
+      "severity": "ok",
+      "artifact": "signed_failure_preservation",
+      "sha256": "86b9321fe6652ee01c28505573ffad2945748811fa0dbdbf5baef693e1279a0d"
+    }
+  ],
+  "finished_at": "2026-08-01T04:13:34Z",
+  "manifest_sha256": "e83cad7f0adce6a5b26a4723d75a8f9deb82caa5eec4d95de80f39b42f610692"
+}

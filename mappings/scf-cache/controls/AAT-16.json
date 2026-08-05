@@ -1,0 +1,19 @@
+{
+  "control_id": "AAT-16",
+  "title": "AI & Autonomous Technologies Production Monitoring",
+  "family": "AAT",
+  "description": "Mechanisms exist to monitor the functionality and behavior of the deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+  "scf_question": "Does the organization monitor the functionality and behavior of the deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "A.6.2.6"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "MEASURE 2.4"
+    ]
+  }
+}

@@ -33,7 +33,7 @@
           },
           {
             "name": "upstream-pattern",
-            "value": "https://github.com/jtflack-grc/grc-engineering-pipeline"
+            "value": "Neo Governance GRC Agent"
           }
         ],
         "control-implementations": [

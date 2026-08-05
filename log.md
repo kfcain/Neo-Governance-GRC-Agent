@@ -73,7 +73,7 @@
 
 ## 2026-07-31 — Public parity with grc-engineering-pipeline
 
-- Aligned with https://github.com/jtflack-grc/grc-engineering-pipeline public proof patterns.
+- Aligned with  public proof patterns.
 - Added `oscal/` (ac-3, au-3, cm-3, si-4 → lab CTRLs), `evidence/public/` pass + signed-failure custody.
 - `scripts/build-public-evidence.sh` + `scripts/verify-assurance-graph.sh` → `ASSURANCE GRAPH VERIFIED`.
 - `ASSURANCE-CHECKLIST.md`, `PORTFOLIO-CASE-STUDY.md`, wiki `grc-pipeline-alignment`.
@@ -81,7 +81,7 @@
 
 ## 2026-07-31 — SCF API framework mappings (SOC2 / 800-53 / FedRAMP / KSI / CR26)
 
-- Integrated ethanolivertroy/hackIDLE SCF static API (`practice/scf_mapper`).
+- Integrated Secure Controls Framework crosswalk data SCF static API (`practice/scf_mapper`).
 - Curated `mappings/lab-control-scf.json` hubs + satisfy_how; offline cache + `framework-satisfaction.json`.
 - Overlaid FedRAMP 20x KSIs and CR26 themes (not SCF sheets).
 - Wiki `scf-framework-mappings`; control JSON bindings updated; academy lesson + practice commands.

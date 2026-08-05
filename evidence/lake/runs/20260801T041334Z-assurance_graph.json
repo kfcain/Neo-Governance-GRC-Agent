@@ -1,0 +1,25 @@
+{
+  "run_id": "20260801T041334Z-assurance_graph",
+  "collector": "assurance_graph",
+  "started_at": "2026-08-01T04:13:34Z",
+  "status": "ok",
+  "notes": "Offline assurance graph verifier",
+  "objects": [
+    {
+      "sha256": "70be4fea49b9db4d3b3e458cc3f144021196d837075a5bb68203250cda898191",
+      "media_type": "application/json",
+      "meta": {
+        "kind": "assurance_graph_run"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "severity": "ok",
+      "exit_code": 0,
+      "sha256": "70be4fea49b9db4d3b3e458cc3f144021196d837075a5bb68203250cda898191"
+    }
+  ],
+  "finished_at": "2026-08-01T04:13:34Z",
+  "manifest_sha256": "63e4ea838b571697429ada45e617fdea961e53e98c1248a413d63b3f10ec14fe"
+}

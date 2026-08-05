@@ -40,6 +40,14 @@
     "usa-federal-gsa-fedramp-5-mod": [
       "SA-04",
       "SR-01"
+    ],
+    "general-iso-42001-2023": [
+      "A.10",
+      "A.10.2",
+      "A.10.3"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "MANAGE 3.0"
     ]
   }
 }

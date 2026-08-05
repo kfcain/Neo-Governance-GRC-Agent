@@ -1,0 +1,47 @@
+{
+  "control_id": "GOV-05",
+  "title": "Measures of Performance",
+  "family": "GOV",
+  "description": "Mechanisms exist to develop, report and monitor Security, Compliance & Resilience Program (SCRP) measures of performance.",
+  "scf_question": "Does the organization develop, report and monitor Security, Compliance & Resilience Program (SCRP) measures of performance?",
+  "evidence_requests": [
+    "E-GOV-13"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC1.1-POF3",
+      "CC1.2",
+      "CC1.5",
+      "CC1.5-POF2",
+      "CC1.5-POF5",
+      "CC2.1-POF4",
+      "CC2.2",
+      "CC4.1",
+      "CC4.1-POF2",
+      "CC4.2-POF1",
+      "CC5.3-POF6"
+    ],
+    "general-nist-800-53-r5-2": [
+      "PM-06"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "PM-06"
+    ],
+    "general-iso-42001-2023": [
+      "5.1",
+      "9.3.2(d)",
+      "9.3.2(d)(1)",
+      "9.3.2(d)(2)",
+      "9.3.2(d)(3)"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 1.5",
+      "MAP 5.2",
+      "MEASURE 1.0",
+      "MEASURE 1.1",
+      "MEASURE 1.2",
+      "MEASURE 4.0",
+      "MEASURE 4.3"
+    ]
+  }
+}

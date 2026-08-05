@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neo-governance-grc-agent"
+version = "0.1.0"
+description = "Standalone AI governance evidence lake, control/KSI evaluation, and Trust Center export"
+readme = "PACKAGE.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Neo Governance" }]
+dependencies = []
+
+[project.optional-dependencies]
+hf = ["datasets>=2.18"]
+
+[project.scripts]
+neo-evidence = "practice.evidence_lake.__main__:cli"
+
+[tool.setuptools.packages.find]
+include = ["practice*"]
+exclude = ["academy*", "boards*", "research*"]
+
+[tool.setuptools.package-data]
+practice = ["**/*.json", "**/*.md", "**/*.yaml", "**/*.yml"]

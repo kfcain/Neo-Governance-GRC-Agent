@@ -1,7 +1,7 @@
 {
   "schema": "ai-grc.scf-satisfaction.v1",
-  "attribution": "Control mappings provided by the Secure Controls Framework (https://securecontrolsframework.com), licensed under CC BY-ND 4.0. Served via ethanolivertroy/hackIDLE scf-api.",
-  "scf_api_base": "https://hackidle.github.io/scf-api/api",
+  "attribution": "Control mappings provided by the Secure Controls Framework (https://securecontrolsframework.com), licensed under CC BY-ND 4.0. Consumed via local SCF crosswalk cache.",
+  "scf_api_base": null,
   "offline": true,
   "frameworks": {
     "soc2_tsc_2017": {
@@ -25,6 +25,19 @@
       "scf_crosswalk_id": null,
       "display_name": "FedRAMP Consolidated Rules for 2026 (CR26)",
       "note": "Umbrella ruleset for 20x + Rev5 review expectations; local overlay"
+    },
+    "iso_42001_2023": {
+      "scf_crosswalk_id": "general-iso-42001-2023",
+      "display_name": "ISO/IEC 42001:2023 AI Management System"
+    },
+    "nist_ai_rmf_100_1": {
+      "scf_crosswalk_id": "general-nist-100-1-ai-rmf",
+      "display_name": "NIST AI RMF 1.0 (AI 100-1)"
+    },
+    "aiuc_1": {
+      "scf_crosswalk_id": null,
+      "display_name": "AIUC-1 (AI agent security, safety & reliability)",
+      "note": "Not an SCF sheet \u2014 local overlay to AIUC-1 requirement IDs (A/B/C/D/E/F). See https://www.aiuc-1.com/"
     }
   },
   "controls": [
@@ -56,7 +69,9 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "AU-01",
               "SI-04"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -78,7 +93,9 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "AU-03"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -102,6 +119,49 @@
               "AU-07",
               "AU-07(01)",
               "AU-12"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-16",
+          "title": "AI & Autonomous Technologies Production Monitoring",
+          "family": "AAT",
+          "description": "Mechanisms exist to monitor the functionality and behavior of the deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization monitor the functionality and behavior of the deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.2.6"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MEASURE 2.4"
+            ]
+          }
+        },
+        {
+          "control_id": "AAT-10.13",
+          "title": "AI TEVV Post-Deployment Monitoring",
+          "family": "AAT",
+          "description": "Mechanisms exist to proactively and continuously monitor deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization proactively and continuously monitor deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.2.6",
+              "A.9.4"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MEASURE 2.4",
+              "MEASURE 2.6",
+              "MANAGE 4.1"
             ]
           }
         }
@@ -130,12 +190,24 @@
           "AU-12",
           "SI-04"
         ],
+        "ISO_42001_2023": [
+          "A.6.2.6",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MANAGE 4.1",
+          "MEASURE 2.4",
+          "MEASURE 2.6"
+        ],
         "FedRAMP_20x_KSI": [
           "KSI-Logging-Continuous"
         ],
         "FedRAMP_CR26": [
           "machine-readable continuous monitoring evidence",
           "CA-7 ConMon information sharing pattern"
+        ],
+        "AIUC_1": [
+          "E015"
         ]
       },
       "satisfy_how": [
@@ -183,7 +255,13 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "MP-01"
-            ]
+            ],
+            "general-iso-42001-2023": [
+              "7.5.3",
+              "7.5.3(a)",
+              "7.5.3(b)"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -204,7 +282,11 @@
               "CC6.1-POF1"
             ],
             "general-nist-800-53-r5-2": [],
-            "usa-federal-gsa-fedramp-5-mod": []
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 1.6"
+            ]
           }
         },
         {
@@ -223,7 +305,68 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "AC-20"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "DCH-22",
+          "title": "Data Quality Operations",
+          "family": "DCH",
+          "description": "Mechanisms exist to check for Redundant, Obsolete/Outdated, Toxic or Trivial (ROTT) data to ensure the accuracy, relevance, timeliness, impact, completeness and de-identification of information throughout the information lifecycle.",
+          "scf_question": "Does the organization check for Redundant, Obsolete/Outdated, Toxic or Trivial (ROTT) data to ensure the accuracy, relevance, timeliness, impact, completeness and de-identification of information throughout the information lifecycle.",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.1",
+              "CC2.1-POF4",
+              "CC2.1-POF8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "PM-22",
+              "SI-18",
+              "SI-18(01)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "PM-22"
+            ],
+            "general-iso-42001-2023": [
+              "A.7",
+              "A.7.2",
+              "A.7.3",
+              "A.7.4",
+              "A.7.5",
+              "A.7.6"
+            ],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-12.1",
+          "title": "Data Source Identification",
+          "family": "AAT",
+          "description": "Mechanisms exist to identify and document data sources utilized in the training and/or operation of Artificial Intelligence and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization identify and document data sources utilized in the training and/or operation of Artificial Intelligence and Autonomous Technologies (AAT)?",
+          "evidence_requests": [
+            "E-AAT-10"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.4.3",
+              "A.6.1.3",
+              "A.6.2.3",
+              "A.7",
+              "A.7.2",
+              "A.7.3",
+              "A.7.4",
+              "A.7.5",
+              "A.7.6"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         }
       ],
@@ -233,7 +376,9 @@
           "C1.1",
           "C1.1-POF2",
           "CC2.1",
+          "CC2.1-POF4",
           "CC2.1-POF7",
+          "CC2.1-POF8",
           "CC6.1-POF1",
           "CC6.5",
           "CC6.7",
@@ -252,17 +397,42 @@
         ],
         "NIST_800_53_R5": [
           "AC-20",
-          "MP-01"
+          "MP-01",
+          "PM-22",
+          "SI-18",
+          "SI-18(01)"
         ],
         "FedRAMP_Rev5_Moderate": [
           "AC-20",
-          "MP-01"
+          "MP-01",
+          "PM-22"
+        ],
+        "ISO_42001_2023": [
+          "7.5.3",
+          "7.5.3(a)",
+          "7.5.3(b)",
+          "A.4.3",
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.7",
+          "A.7.2",
+          "A.7.3",
+          "A.7.4",
+          "A.7.5",
+          "A.7.6"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.6"
         ],
         "FedRAMP_20x_KSI": [
           "KSI-DataProtection"
         ],
         "FedRAMP_CR26": [
           "sanitized public artifacts; no reconnaissance-quality metadata in packs"
+        ],
+        "AIUC_1": [
+          "A006",
+          "A008"
         ]
       },
       "satisfy_how": [
@@ -293,7 +463,9 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "AC-03",
               "AC-06"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -325,7 +497,9 @@
               "SC-07",
               "SC-07(09)",
               "SC-07(11)"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -359,12 +533,115 @@
               "SI-05",
               "SI-07",
               "SI-10"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-14",
+          "title": "AI & Autonomous Technologies Requirements Definitions",
+          "family": "AAT",
+          "description": "Mechanisms exist to take socio-technical implications into account to address risks associated with Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization take socio-technical implications into account to address risks associated with Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "4.1",
+              "5.1",
+              "A.5.4",
+              "A.5.5",
+              "A.6.2.2",
+              "A.6.2.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MAP 1.6"
             ]
+          }
+        },
+        {
+          "control_id": "OPS-03",
+          "title": "Service Delivery\n(Business Process Support)",
+          "family": "OPS",
+          "description": "Mechanisms exist to define supporting business processes and implement appropriate governance and service management to ensure appropriate planning, delivery and support of the organization's technology capabilities supporting business functions, workforce, and/or customers based on industry-recognized standards to achieve the specific goals of the process area.",
+          "scf_question": "Does the organization define supporting business processes and implement appropriate governance and service management to ensure appropriate planning, delivery and support of its technology capabilities supporting business functions, workforce, and/or customers based on industry-recognized standards to achieve the specific goals of the process area?",
+          "evidence_requests": [
+            "E-TPM-04"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.1",
+              "CC2.1-POF1",
+              "CC2.1-POF2",
+              "CC2.1-POF3",
+              "CC2.1-POF4",
+              "CC2.2-POF1",
+              "CC2.3-POF2",
+              "CC2.3-POF6",
+              "CC3.1-POF7",
+              "CC3.1-POF8",
+              "CC3.1-POF9",
+              "CC3.1-POF10",
+              "CC3.1-POF11",
+              "CC3.1-POF12",
+              "CC3.1-POF13",
+              "CC3.1-POF14",
+              "CC3.1-POF15",
+              "CC3.1-POF16",
+              "CC5.3-POF3",
+              "PI1.1",
+              "PI1.3-POF1",
+              "PI1.3-POF2",
+              "PI1.3-POF3",
+              "PI1.3-POF4",
+              "PI1.3-POF5",
+              "PI1.4-POF1",
+              "PI1.4-POF2",
+              "PI1.4-POF3",
+              "PI1.4-POF4",
+              "PI1.5-POF1",
+              "PI1.5-POF2",
+              "PI1.5-POF3",
+              "PI1.5-POF4"
+            ],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.2.7",
+              "A.6.2.8",
+              "A.9",
+              "A.9.2",
+              "A.9.3",
+              "A.9.4"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         }
       ],
       "framework_bindings": {
         "SOC2_TSC_2017": [
+          "CC2.1",
+          "CC2.1-POF1",
+          "CC2.1-POF2",
+          "CC2.1-POF3",
+          "CC2.1-POF4",
+          "CC2.2-POF1",
+          "CC2.3-POF2",
+          "CC2.3-POF6",
+          "CC3.1-POF10",
+          "CC3.1-POF11",
+          "CC3.1-POF12",
+          "CC3.1-POF13",
+          "CC3.1-POF14",
+          "CC3.1-POF15",
+          "CC3.1-POF16",
+          "CC3.1-POF7",
+          "CC3.1-POF8",
+          "CC3.1-POF9",
+          "CC5.3-POF3",
           "CC6.1",
           "CC6.1-POF5",
           "CC6.6",
@@ -372,7 +649,21 @@
           "CC6.6-POF2",
           "CC6.6-POF3",
           "CC6.6-POF4",
-          "CC6.8"
+          "CC6.8",
+          "PI1.1",
+          "PI1.3-POF1",
+          "PI1.3-POF2",
+          "PI1.3-POF3",
+          "PI1.3-POF4",
+          "PI1.3-POF5",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
         ],
         "NIST_800_53_R5": [
           "AC-02",
@@ -402,12 +693,34 @@
           "SI-07",
           "SI-10"
         ],
+        "ISO_42001_2023": [
+          "4.1",
+          "5.1",
+          "A.5.4",
+          "A.5.5",
+          "A.6.2.2",
+          "A.6.2.3",
+          "A.6.2.7",
+          "A.6.2.8",
+          "A.9",
+          "A.9.2",
+          "A.9.3",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MAP 1.6"
+        ],
         "FedRAMP_20x_KSI": [
           "KSI-LeastPrivilege",
           "KSI-NetworkBoundary"
         ],
         "FedRAMP_CR26": [
           "fail-closed enforcement with durable decision evidence"
+        ],
+        "AIUC_1": [
+          "D003",
+          "B006",
+          "A008"
         ]
       },
       "satisfy_how": [
@@ -456,7 +769,11 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "CM-03"
-            ]
+            ],
+            "general-iso-42001-2023": [
+              "6.3"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -497,7 +814,11 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "CM-03",
               "SA-08(31)"
-            ]
+            ],
+            "general-iso-42001-2023": [
+              "6.3"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -541,6 +862,102 @@
               "PL-10",
               "SA-08",
               "SA-15(05)"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-10",
+          "title": "Artificial Intelligence Test, Evaluation, Validation & Verification (AI TEVV)",
+          "family": "AAT",
+          "description": "Mechanisms exist to implement Artificial Intelligence Test, Evaluation, Validation & Verification (AI TEVV) practices to enable Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related security, resilience and compliance-related conformity testing throughout the lifecycle of the AAT.",
+          "scf_question": "Does the organization implement Artificial Intelligence Test, Evaluation, Validation & Verification (AI TEVV) practices to enable Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related security, resilience and compliance-related conformity testing throughout the lifecycle of the AAT?",
+          "evidence_requests": [
+            "E-AAT-07",
+            "E-IAO-02"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "9.1",
+              "A.6.1.3",
+              "A.6.2.3",
+              "A.6.2.4",
+              "A.6.2.5"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 4.3",
+              "MEASURE 2.2"
+            ]
+          }
+        },
+        {
+          "control_id": "AAT-10.14",
+          "title": "Updating AI & Autonomous Technologies",
+          "family": "AAT",
+          "description": "Mechanisms exist to integrate continual improvements for deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization integrate continual improvements for deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "5.2(d)",
+              "6.1.1",
+              "7.1",
+              "9.3.2(e)"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MANAGE 4.2"
+            ]
+          }
+        },
+        {
+          "control_id": "TDA-01",
+          "title": "Technology Development & Acquisition",
+          "family": "TDA",
+          "description": "Mechanisms exist to facilitate the implementation of tailored development and acquisition strategies, contract tools and procurement methods to meet unique business needs.",
+          "scf_question": "Does the organization facilitate the implementation of tailored development and acquisition strategies, contract tools and procurement methods to meet unique business needs?",
+          "evidence_requests": [
+            "E-TDA-01",
+            "E-TDA-02",
+            "E-TDA-08",
+            "E-TDA-17"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.3-POF10",
+              "CC5.2",
+              "CC5.2-POF4",
+              "PI1.2",
+              "PI1.3"
+            ],
+            "general-nist-800-53-r5-2": [
+              "PL-01",
+              "SA-01",
+              "SA-04",
+              "SA-23"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "PL-01",
+              "SA-01",
+              "SA-04",
+              "SA-23"
+            ],
+            "general-iso-42001-2023": [
+              "A.6.1",
+              "A.6.1.3",
+              "A.6.2.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 1.2",
+              "GOVERN 3.1",
+              "GOVERN 4.2",
+              "MANAGE 2.0"
             ]
           }
         }
@@ -548,8 +965,11 @@
       "framework_bindings": {
         "SOC2_TSC_2017": [
           "CC2.2-POF13",
+          "CC2.3-POF10",
           "CC3.4",
           "CC3.4-POF4",
+          "CC5.2",
+          "CC5.2-POF4",
           "CC6.1-POF7",
           "CC6.7-POF1",
           "CC6.8-POF3",
@@ -570,31 +990,67 @@
           "CC8.1-POF6",
           "CC8.1-POF7",
           "CC8.1-POF8",
-          "CC8.1-POF9"
+          "CC8.1-POF9",
+          "PI1.2",
+          "PI1.3"
         ],
         "NIST_800_53_R5": [
           "CM-02",
           "CM-03",
           "CM-06",
+          "PL-01",
           "PL-10",
+          "SA-01",
+          "SA-04",
           "SA-08",
           "SA-08(31)",
-          "SA-15(05)"
+          "SA-15(05)",
+          "SA-23"
         ],
         "FedRAMP_Rev5_Moderate": [
           "CM-02",
           "CM-03",
           "CM-06",
+          "PL-01",
           "PL-10",
+          "SA-01",
+          "SA-04",
           "SA-08",
           "SA-08(31)",
-          "SA-15(05)"
+          "SA-15(05)",
+          "SA-23"
+        ],
+        "ISO_42001_2023": [
+          "5.2(d)",
+          "6.1.1",
+          "6.3",
+          "7.1",
+          "9.1",
+          "9.3.2(e)",
+          "A.6.1",
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.6.2.4",
+          "A.6.2.5"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.2",
+          "GOVERN 3.1",
+          "GOVERN 4.2",
+          "GOVERN 4.3",
+          "MANAGE 2.0",
+          "MANAGE 4.2",
+          "MEASURE 2.2"
         ],
         "FedRAMP_20x_KSI": [
           "KSI-Change-Continuous"
         ],
         "FedRAMP_CR26": [
           "machine-readable change evidence; explicit version pins as config parameters"
+        ],
+        "AIUC_1": [
+          "C002",
+          "E010"
         ]
       },
       "satisfy_how": [
@@ -630,7 +1086,9 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "IA-02"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -652,6 +1110,32 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "AC-02"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-08",
+          "title": "Assigned Responsibilities for AI & Autonomous Technologies",
+          "family": "AAT",
+          "description": "Mechanisms exist to define and differentiate roles and responsibilities for:\n(1) Artificial Intelligence (AI) and Autonomous Technologies (AAT) configurations; and\n(2) Oversight of AAT systems.",
+          "scf_question": "Does the organization define and differentiate roles and responsibilities for:\n(1) Artificial Intelligence (AI) and Autonomous Technologies (AAT) configurations; and\n(2) Oversight of AAT systems?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "5.3",
+              "5.3(a)",
+              "5.3(b)",
+              "A.3.2"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 2.1",
+              "GOVERN 3.2",
+              "MAP 1.2"
             ]
           }
         }
@@ -671,11 +1155,25 @@
           "AC-02",
           "IA-02"
         ],
+        "ISO_42001_2023": [
+          "5.3",
+          "5.3(a)",
+          "5.3(b)",
+          "A.3.2"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 2.1",
+          "GOVERN 3.2",
+          "MAP 1.2"
+        ],
         "FedRAMP_20x_KSI": [
           "KSI-Identity-MFA"
         ],
         "FedRAMP_CR26": [
           "continuous outcome metric suitable for Certification Package evidence"
+        ],
+        "AIUC_1": [
+          "B007"
         ]
       },
       "satisfy_how": [
@@ -714,12 +1212,59 @@
               "SC-13",
               "SC-28",
               "SC-28(01)"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "OPS-01",
+          "title": "Operations Security",
+          "family": "OPS",
+          "description": "Mechanisms exist to facilitate the implementation of operational security controls.",
+          "scf_question": "Does the organization facilitate the implementation of operational security controls?",
+          "evidence_requests": [
+            "E-HRS-01",
+            "E-HRS-03",
+            "E-HRS-04",
+            "E-HRS-13",
+            "E-HRS-15",
+            "E-HRS-27"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.2"
+            ],
+            "general-nist-800-53-r5-2": [
+              "SC-38",
+              "SR-07"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "SC-38",
+              "SR-07"
+            ],
+            "general-iso-42001-2023": [
+              "7.5.3",
+              "7.5.3(a)",
+              "7.5.3(b)"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 1.2",
+              "GOVERN 1.3",
+              "GOVERN 1.4",
+              "GOVERN 3.2",
+              "GOVERN 4.1",
+              "GOVERN 5.1",
+              "GOVERN 6.0",
+              "GOVERN 6.1",
+              "MAP 3.5"
             ]
           }
         }
       ],
       "framework_bindings": {
         "SOC2_TSC_2017": [
+          "CC2.2",
           "CC6.1",
           "CC6.1-POF10",
           "CC6.7",
@@ -729,18 +1274,41 @@
         "NIST_800_53_R5": [
           "SC-13",
           "SC-28",
-          "SC-28(01)"
+          "SC-28(01)",
+          "SC-38",
+          "SR-07"
         ],
         "FedRAMP_Rev5_Moderate": [
           "SC-13",
           "SC-28",
-          "SC-28(01)"
+          "SC-28(01)",
+          "SC-38",
+          "SR-07"
+        ],
+        "ISO_42001_2023": [
+          "7.5.3",
+          "7.5.3(a)",
+          "7.5.3(b)"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.2",
+          "GOVERN 1.3",
+          "GOVERN 1.4",
+          "GOVERN 3.2",
+          "GOVERN 4.1",
+          "GOVERN 5.1",
+          "GOVERN 6.0",
+          "GOVERN 6.1",
+          "MAP 3.5"
         ],
         "FedRAMP_20x_KSI": [
           "KSI-Encryption-AtRest"
         ],
         "FedRAMP_CR26": [
           "Rev5 SC-28 implementation with regenerable policy evidence"
+        ],
+        "AIUC_1": [
+          "E005"
         ]
       },
       "satisfy_how": [
@@ -771,7 +1339,9 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "AC-03",
               "AC-06"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -803,6 +1373,32 @@
               "SC-07",
               "SC-07(09)",
               "SC-07(11)"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-14",
+          "title": "AI & Autonomous Technologies Requirements Definitions",
+          "family": "AAT",
+          "description": "Mechanisms exist to take socio-technical implications into account to address risks associated with Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization take socio-technical implications into account to address risks associated with Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "4.1",
+              "5.1",
+              "A.5.4",
+              "A.5.5",
+              "A.6.2.2",
+              "A.6.2.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MAP 1.6"
             ]
           }
         }
@@ -831,11 +1427,26 @@
           "SC-07(09)",
           "SC-07(11)"
         ],
+        "ISO_42001_2023": [
+          "4.1",
+          "5.1",
+          "A.5.4",
+          "A.5.5",
+          "A.6.2.2",
+          "A.6.2.3"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MAP 1.6"
+        ],
         "FedRAMP_20x_KSI": [
           "KSI-NetworkBoundary"
         ],
         "FedRAMP_CR26": [
           "AC-3 enforcement via PaC gate"
+        ],
+        "AIUC_1": [
+          "B008",
+          "A003"
         ]
       },
       "satisfy_how": [
@@ -868,7 +1479,9 @@
               "AU-07",
               "AU-07(01)",
               "AU-12"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -895,6 +1508,27 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "AU-01",
               "SI-04"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-16",
+          "title": "AI & Autonomous Technologies Production Monitoring",
+          "family": "AAT",
+          "description": "Mechanisms exist to monitor the functionality and behavior of the deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization monitor the functionality and behavior of the deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.2.6"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MEASURE 2.4"
             ]
           }
         }
@@ -920,11 +1554,20 @@
           "AU-12",
           "SI-04"
         ],
+        "ISO_42001_2023": [
+          "A.6.2.6"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MEASURE 2.4"
+        ],
         "FedRAMP_20x_KSI": [
           "KSI-Logging-Continuous"
         ],
         "FedRAMP_CR26": [
           "AU family continuous evidence; ConMon shareable summaries"
+        ],
+        "AIUC_1": [
+          "E015"
         ]
       },
       "satisfy_how": [
@@ -970,6 +1613,10 @@
               "CA-07",
               "CA-07(01)",
               "PM-14"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 1.5"
             ]
           }
         },
@@ -997,6 +1644,113 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "AU-01",
               "SI-04"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "GOV-05",
+          "title": "Measures of Performance",
+          "family": "GOV",
+          "description": "Mechanisms exist to develop, report and monitor Security, Compliance & Resilience Program (SCRP) measures of performance.",
+          "scf_question": "Does the organization develop, report and monitor Security, Compliance & Resilience Program (SCRP) measures of performance?",
+          "evidence_requests": [
+            "E-GOV-13"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC1.1-POF3",
+              "CC1.2",
+              "CC1.5",
+              "CC1.5-POF2",
+              "CC1.5-POF5",
+              "CC2.1-POF4",
+              "CC2.2",
+              "CC4.1",
+              "CC4.1-POF2",
+              "CC4.2-POF1",
+              "CC5.3-POF6"
+            ],
+            "general-nist-800-53-r5-2": [
+              "PM-06"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "PM-06"
+            ],
+            "general-iso-42001-2023": [
+              "5.1",
+              "9.3.2(d)",
+              "9.3.2(d)(1)",
+              "9.3.2(d)(2)",
+              "9.3.2(d)(3)"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 1.5",
+              "MAP 5.2",
+              "MEASURE 1.0",
+              "MEASURE 1.1",
+              "MEASURE 1.2",
+              "MEASURE 4.0",
+              "MEASURE 4.3"
+            ]
+          }
+        },
+        {
+          "control_id": "AAT-01",
+          "title": "Artificial Intelligence (AI) & Autonomous Technologies Governance",
+          "family": "AAT",
+          "description": "Mechanisms exist to ensure policies, processes, procedures and practices related to the mapping, measuring and managing of Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related risks are in place, transparent and implemented effectively.",
+          "scf_question": "Does the organization ensure policies, processes, procedures and practices related to the mapping, measuring and managing of Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related risks are in place, transparent and implemented effectively?",
+          "evidence_requests": [
+            "E-AAT-01"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC1.4-POF2"
+            ],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "4.1",
+              "4.2",
+              "4.4",
+              "5.1",
+              "7.4",
+              "8.1",
+              "8.2",
+              "A.2.2",
+              "A.4",
+              "A.6.2.2"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 1.0",
+              "GOVERN 2.1",
+              "GOVERN 4.1",
+              "MAP 3.5",
+              "MAP 5.2"
+            ]
+          }
+        },
+        {
+          "control_id": "AAT-10.13",
+          "title": "AI TEVV Post-Deployment Monitoring",
+          "family": "AAT",
+          "description": "Mechanisms exist to proactively and continuously monitor deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization proactively and continuously monitor deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.2.6",
+              "A.9.4"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MEASURE 2.4",
+              "MEASURE 2.6",
+              "MANAGE 4.1"
             ]
           }
         }
@@ -1005,11 +1759,20 @@
         "SOC2_TSC_2017": [
           "CC1.1",
           "CC1.1-POF3",
+          "CC1.2",
+          "CC1.4-POF2",
+          "CC1.5",
+          "CC1.5-POF2",
+          "CC1.5-POF5",
+          "CC2.1-POF4",
           "CC2.2",
           "CC2.3",
+          "CC4.1",
+          "CC4.1-POF2",
           "CC4.2-POF1",
           "CC4.2-POF2",
           "CC4.2-POF3",
+          "CC5.3-POF6",
           "CC7.2",
           "CC7.2-POF1"
         ],
@@ -1017,6 +1780,7 @@
           "AU-01",
           "CA-07",
           "CA-07(01)",
+          "PM-06",
           "PM-14",
           "PM-31",
           "SI-04"
@@ -1025,14 +1789,53 @@
           "AU-01",
           "CA-07",
           "CA-07(01)",
+          "PM-06",
           "PM-14",
           "SI-04"
+        ],
+        "ISO_42001_2023": [
+          "4.1",
+          "4.2",
+          "4.4",
+          "5.1",
+          "7.4",
+          "8.1",
+          "8.2",
+          "9.3.2(d)",
+          "9.3.2(d)(1)",
+          "9.3.2(d)(2)",
+          "9.3.2(d)(3)",
+          "A.2.2",
+          "A.4",
+          "A.6.2.2",
+          "A.6.2.6",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.0",
+          "GOVERN 1.5",
+          "GOVERN 2.1",
+          "GOVERN 4.1",
+          "MANAGE 4.1",
+          "MAP 3.5",
+          "MAP 5.2",
+          "MEASURE 1.0",
+          "MEASURE 1.1",
+          "MEASURE 1.2",
+          "MEASURE 2.4",
+          "MEASURE 2.6",
+          "MEASURE 4.0",
+          "MEASURE 4.3"
         ],
         "FedRAMP_20x_KSI": [
           "KSI-ContinuousMonitoring"
         ],
         "FedRAMP_CR26": [
           "RFC-0026 / CA-7 continuous monitoring expectations; collaborative ConMon pattern"
+        ],
+        "AIUC_1": [
+          "C008",
+          "E011"
         ]
       },
       "satisfy_how": [
@@ -1074,7 +1877,9 @@
               "SC-07",
               "SC-07(09)",
               "SC-07(11)"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -1095,19 +1900,136 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "AC-03",
               "AC-06"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "OPS-03",
+          "title": "Service Delivery\n(Business Process Support)",
+          "family": "OPS",
+          "description": "Mechanisms exist to define supporting business processes and implement appropriate governance and service management to ensure appropriate planning, delivery and support of the organization's technology capabilities supporting business functions, workforce, and/or customers based on industry-recognized standards to achieve the specific goals of the process area.",
+          "scf_question": "Does the organization define supporting business processes and implement appropriate governance and service management to ensure appropriate planning, delivery and support of its technology capabilities supporting business functions, workforce, and/or customers based on industry-recognized standards to achieve the specific goals of the process area?",
+          "evidence_requests": [
+            "E-TPM-04"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.1",
+              "CC2.1-POF1",
+              "CC2.1-POF2",
+              "CC2.1-POF3",
+              "CC2.1-POF4",
+              "CC2.2-POF1",
+              "CC2.3-POF2",
+              "CC2.3-POF6",
+              "CC3.1-POF7",
+              "CC3.1-POF8",
+              "CC3.1-POF9",
+              "CC3.1-POF10",
+              "CC3.1-POF11",
+              "CC3.1-POF12",
+              "CC3.1-POF13",
+              "CC3.1-POF14",
+              "CC3.1-POF15",
+              "CC3.1-POF16",
+              "CC5.3-POF3",
+              "PI1.1",
+              "PI1.3-POF1",
+              "PI1.3-POF2",
+              "PI1.3-POF3",
+              "PI1.3-POF4",
+              "PI1.3-POF5",
+              "PI1.4-POF1",
+              "PI1.4-POF2",
+              "PI1.4-POF3",
+              "PI1.4-POF4",
+              "PI1.5-POF1",
+              "PI1.5-POF2",
+              "PI1.5-POF3",
+              "PI1.5-POF4"
+            ],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.2.7",
+              "A.6.2.8",
+              "A.9",
+              "A.9.2",
+              "A.9.3",
+              "A.9.4"
+            ],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-14",
+          "title": "AI & Autonomous Technologies Requirements Definitions",
+          "family": "AAT",
+          "description": "Mechanisms exist to take socio-technical implications into account to address risks associated with Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization take socio-technical implications into account to address risks associated with Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "4.1",
+              "5.1",
+              "A.5.4",
+              "A.5.5",
+              "A.6.2.2",
+              "A.6.2.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MAP 1.6"
             ]
           }
         }
       ],
       "framework_bindings": {
         "SOC2_TSC_2017": [
+          "CC2.1",
+          "CC2.1-POF1",
+          "CC2.1-POF2",
+          "CC2.1-POF3",
+          "CC2.1-POF4",
+          "CC2.2-POF1",
+          "CC2.3-POF2",
+          "CC2.3-POF6",
+          "CC3.1-POF10",
+          "CC3.1-POF11",
+          "CC3.1-POF12",
+          "CC3.1-POF13",
+          "CC3.1-POF14",
+          "CC3.1-POF15",
+          "CC3.1-POF16",
+          "CC3.1-POF7",
+          "CC3.1-POF8",
+          "CC3.1-POF9",
+          "CC5.3-POF3",
           "CC6.1",
           "CC6.1-POF5",
           "CC6.6",
           "CC6.6-POF1",
           "CC6.6-POF3",
           "CC6.6-POF4",
-          "CC6.8"
+          "CC6.8",
+          "PI1.1",
+          "PI1.3-POF1",
+          "PI1.3-POF2",
+          "PI1.3-POF3",
+          "PI1.3-POF4",
+          "PI1.3-POF5",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
         ],
         "NIST_800_53_R5": [
           "AC-03",
@@ -1123,12 +2045,34 @@
           "SC-07(09)",
           "SC-07(11)"
         ],
+        "ISO_42001_2023": [
+          "4.1",
+          "5.1",
+          "A.5.4",
+          "A.5.5",
+          "A.6.2.2",
+          "A.6.2.3",
+          "A.6.2.7",
+          "A.6.2.8",
+          "A.9",
+          "A.9.2",
+          "A.9.3",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MAP 1.6"
+        ],
         "FedRAMP_20x_KSI": [
           "KSI-NetworkBoundary",
           "KSI-Identity-MFA"
         ],
         "FedRAMP_CR26": [
           "boundary protection + least agency"
+        ],
+        "AIUC_1": [
+          "B006",
+          "B007",
+          "B008"
         ]
       },
       "satisfy_how": [
@@ -1175,7 +2119,13 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "MP-01"
-            ]
+            ],
+            "general-iso-42001-2023": [
+              "7.5.3",
+              "7.5.3(a)",
+              "7.5.3(b)"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -1194,7 +2144,9 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "AC-20"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -1226,6 +2178,62 @@
               "SC-07",
               "SC-07(09)",
               "SC-07(11)"
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "DCH-22",
+          "title": "Data Quality Operations",
+          "family": "DCH",
+          "description": "Mechanisms exist to check for Redundant, Obsolete/Outdated, Toxic or Trivial (ROTT) data to ensure the accuracy, relevance, timeliness, impact, completeness and de-identification of information throughout the information lifecycle.",
+          "scf_question": "Does the organization check for Redundant, Obsolete/Outdated, Toxic or Trivial (ROTT) data to ensure the accuracy, relevance, timeliness, impact, completeness and de-identification of information throughout the information lifecycle.",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC2.1",
+              "CC2.1-POF4",
+              "CC2.1-POF8"
+            ],
+            "general-nist-800-53-r5-2": [
+              "PM-22",
+              "SI-18",
+              "SI-18(01)"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "PM-22"
+            ],
+            "general-iso-42001-2023": [
+              "A.7",
+              "A.7.2",
+              "A.7.3",
+              "A.7.4",
+              "A.7.5",
+              "A.7.6"
+            ],
+            "general-nist-100-1-ai-rmf": []
+          }
+        },
+        {
+          "control_id": "AAT-12",
+          "title": "AI & Autonomous Technologies Intellectual Property Infringement Protections",
+          "family": "AAT",
+          "description": "Mechanisms exist to prevent third-party Intellectual Property (IP) rights infringement by Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+          "scf_question": "Does the organization prevent third-party Intellectual Property (IP) rights infringement by Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+          "evidence_requests": [
+            "E-AAT-09"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "A.6.1.3",
+              "A.6.2.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "GOVERN 6.1"
             ]
           }
         }
@@ -1236,6 +2244,8 @@
           "C1.1",
           "C1.1-POF2",
           "CC2.1",
+          "CC2.1-POF4",
+          "CC2.1-POF8",
           "CC6.1",
           "CC6.1-POF5",
           "CC6.5",
@@ -1261,22 +2271,48 @@
         "NIST_800_53_R5": [
           "AC-20",
           "MP-01",
+          "PM-22",
           "SC-07",
           "SC-07(09)",
-          "SC-07(11)"
+          "SC-07(11)",
+          "SI-18",
+          "SI-18(01)"
         ],
         "FedRAMP_Rev5_Moderate": [
           "AC-20",
           "MP-01",
+          "PM-22",
           "SC-07",
           "SC-07(09)",
           "SC-07(11)"
+        ],
+        "ISO_42001_2023": [
+          "7.5.3",
+          "7.5.3(a)",
+          "7.5.3(b)",
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.7",
+          "A.7.2",
+          "A.7.3",
+          "A.7.4",
+          "A.7.5",
+          "A.7.6"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 6.1"
         ],
         "FedRAMP_20x_KSI": [
           "KSI-DataProtection"
         ],
         "FedRAMP_CR26": [
           "prevent exfiltration; sanitized evidence"
+        ],
+        "AIUC_1": [
+          "A003",
+          "A006",
+          "A008",
+          "B009"
         ]
       },
       "satisfy_how": [
@@ -1327,7 +2363,11 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "CM-03",
               "SA-08(31)"
-            ]
+            ],
+            "general-iso-42001-2023": [
+              "6.3"
+            ],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -1344,7 +2384,9 @@
             ],
             "usa-federal-gsa-fedramp-5-mod": [
               "CA-07(04)"
-            ]
+            ],
+            "general-iso-42001-2023": [],
+            "general-nist-100-1-ai-rmf": []
           }
         },
         {
@@ -1389,6 +2431,111 @@
             "usa-federal-gsa-fedramp-5-mod": [
               "SA-04",
               "SR-01"
+            ],
+            "general-iso-42001-2023": [
+              "A.10",
+              "A.10.2",
+              "A.10.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MANAGE 3.0"
+            ]
+          }
+        },
+        {
+          "control_id": "RSK-09",
+          "title": "Supply Chain Risk Management (SCRM) Plan",
+          "family": "RSK",
+          "description": "Mechanisms exist to develop a plan for Supply Chain Risk Management (SCRM) associated with the development, acquisition, maintenance and disposal of Technology Assets, Applications and/or Services (TAAS), including documenting selected mitigating actions and monitoring performance against those plans.",
+          "scf_question": "Does the organization develop a plan for Supply Chain Risk Management (SCRM) associated with the development, acquisition, maintenance and disposal of Technology Assets, Applications and/or Services (TAAS), including documenting selected mitigating actions and monitoring performance against those plans?",
+          "evidence_requests": [
+            "E-RSK-02"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [
+              "CC3.1",
+              "CC3.2",
+              "CC3.2-POF7",
+              "CC3.2-POF8",
+              "CC4.1",
+              "CC9.2",
+              "CC9.2-POF1",
+              "CC9.2-POF2",
+              "CC9.2-POF3",
+              "CC9.2-POF4",
+              "CC9.2-POF7",
+              "CC9.2-POF8",
+              "CC9.2-POF9",
+              "CC9.2-POF10",
+              "CC9.2-POF11",
+              "CC9.2-POF12"
+            ],
+            "general-nist-800-53-r5-2": [
+              "PM-29",
+              "PM-30",
+              "SA-09(03)",
+              "SR-02",
+              "SR-07"
+            ],
+            "usa-federal-gsa-fedramp-5-mod": [
+              "PM-29",
+              "SR-02",
+              "SR-07"
+            ],
+            "general-iso-42001-2023": [
+              "A.10",
+              "A.10.2",
+              "A.10.3"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MANAGE 3.0"
+            ]
+          }
+        },
+        {
+          "control_id": "AAT-02.1",
+          "title": "AI & Autonomous Technologies Risk Mapping",
+          "family": "AAT",
+          "description": "Mechanisms exist to identify Artificial Intelligence (AI) and Autonomous Technologies (AAT) in use and map those components to potential legal risks, including statutory and regulatory compliance requirements.",
+          "scf_question": "Does the organization identify Artificial Intelligence (AI) and Autonomous Technologies (AAT) in use and map those components to potential legal risks, including statutory and regulatory compliance requirements?",
+          "evidence_requests": [],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "6.1.1",
+              "8.2",
+              "A.5.3",
+              "A.5.4",
+              "A.5.5"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MAP 4.1"
+            ]
+          }
+        },
+        {
+          "control_id": "AAT-07.1",
+          "title": "AI & Autonomous Technologies Impact Assessment",
+          "family": "AAT",
+          "description": "Mechanisms exist to assess the impact(s) of proposed Artificial Intelligence (AI) and Autonomous Technologies (AAT) on individuals, groups, communities, organizations and society (e.g., Fundamental Rights Impact Assessment (FRIA)).",
+          "scf_question": "Does the organization assess the impact(s) of proposed Artificial Intelligence (AI) and Autonomous Technologies (AAT) on individuals, groups, communities, organizations and society (e.g., Fundamental Rights Impact Assessment (FRIA))?",
+          "evidence_requests": [
+            "E-AAT-06"
+          ],
+          "crosswalks": {
+            "general-aicpa-tsc-2017": [],
+            "general-nist-800-53-r5-2": [],
+            "usa-federal-gsa-fedramp-5-mod": [],
+            "general-iso-42001-2023": [
+              "8.4",
+              "A.5.3",
+              "A.5.4",
+              "A.5.5"
+            ],
+            "general-nist-100-1-ai-rmf": [
+              "MAP 5.0"
             ]
           }
         }
@@ -1402,10 +2549,15 @@
           "CC2.3-POF10",
           "CC2.3-POF12",
           "CC2.3-POF9",
+          "CC3.1",
+          "CC3.2",
+          "CC3.2-POF7",
+          "CC3.2-POF8",
           "CC3.3",
           "CC3.4",
           "CC3.4-POF4",
           "CC3.4-POF5",
+          "CC4.1",
           "CC6.8-POF3",
           "CC8.1",
           "CC8.1-POF1",
@@ -1439,16 +2591,41 @@
         "NIST_800_53_R5": [
           "CA-07(04)",
           "CM-03",
+          "PM-29",
+          "PM-30",
           "SA-04",
           "SA-08(31)",
-          "SR-01"
+          "SA-09(03)",
+          "SR-01",
+          "SR-02",
+          "SR-07"
         ],
         "FedRAMP_Rev5_Moderate": [
           "CA-07(04)",
           "CM-03",
+          "PM-29",
           "SA-04",
           "SA-08(31)",
-          "SR-01"
+          "SR-01",
+          "SR-02",
+          "SR-07"
+        ],
+        "ISO_42001_2023": [
+          "6.1.1",
+          "6.3",
+          "8.2",
+          "8.4",
+          "A.10",
+          "A.10.2",
+          "A.10.3",
+          "A.5.3",
+          "A.5.4",
+          "A.5.5"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MANAGE 3.0",
+          "MAP 4.1",
+          "MAP 5.0"
         ],
         "FedRAMP_20x_KSI": [
           "KSI-Change-Continuous",
@@ -1456,6 +2633,11 @@
         ],
         "FedRAMP_CR26": [
           "change control + risk oversight for AI supply chain"
+        ],
+        "AIUC_1": [
+          "E006",
+          "E009",
+          "C001"
         ]
       },
       "satisfy_how": [
@@ -1466,7 +2648,7 @@
   ],
   "summary": {
     "lab_controls": 12,
-    "scf_hubs_resolved": 29,
+    "scf_hubs_resolved": 52,
     "scf_hubs_errors": 0
   }
 }

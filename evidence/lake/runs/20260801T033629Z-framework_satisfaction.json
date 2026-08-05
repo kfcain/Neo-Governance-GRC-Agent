@@ -1,0 +1,26 @@
+{
+  "run_id": "20260801T033629Z-framework_satisfaction",
+  "collector": "framework_satisfaction",
+  "started_at": "2026-08-01T03:36:29Z",
+  "status": "ok",
+  "notes": "SCF / KSI / AIUC bindings",
+  "objects": [
+    {
+      "sha256": "6f1a0c0403fbdb13fffceb360fb20097bd1b6b8e48503203b37c28ec615ad2a6",
+      "media_type": "application/json",
+      "meta": {
+        "kind": "framework_satisfaction"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "severity": "ok",
+      "lab_controls": 12,
+      "scf_hubs_errors": 0,
+      "sha256": "6f1a0c0403fbdb13fffceb360fb20097bd1b6b8e48503203b37c28ec615ad2a6"
+    }
+  ],
+  "finished_at": "2026-08-01T03:36:29Z",
+  "manifest_sha256": "fc00e3e2003611b33d2f28fed2438773a5a1217881394b25fd26eb8c5fad10a0"
+}

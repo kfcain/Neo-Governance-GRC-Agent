@@ -1,20 +1,20 @@
-# CloudGRC collector — incorporation map
+# Multi-cloud posture collector — incorporation map
 
-Upstream: [networkbm/Cloud-GRC-tool](https://github.com/networkbm/Cloud-GRC-tool) (CloudGRC)
+Pattern retained in-lab.
 
 Multi-cloud **read-only** evidence collector (AWS · Azure · GCP · host/OS) with **200+ NIST 800-53 checks**, ZIP/MANIFEST deliverables, and a small **AI/Bedrock** category (invocation logging, guardrails, custom-model CMK).
 
-It is a **cloud posture sensor**, not an agent runtime. Our lab remains the governance / promote / trace spine; CloudGRC feeds the multi-cloud signal bus.
+It is a **cloud posture sensor**, not an agent runtime. This lab remains the governance / promote / trace spine; the collector feeds the multi-cloud signal bus and the evidence lake.
 
 ---
 
 ## Capability fit
 
-| CloudGRC capability | Lab twin today | Incorporate how |
+| Collector capability | Lab twin today | Incorporate how |
 |---|---|---|
-| Multi-cloud collect (IAM, network, storage, …) | Board 7 investigation bus (conceptual); AWS teaching lab only | Adapter: `cloudgrc --demo` / real run → normalize findings |
+| Multi-cloud collect (IAM, network, storage, …) | Board 7 investigation bus (conceptual); AWS teaching lab only | Adapter: demo / real run → normalize findings |
 | PASS/FAIL/N-A per NIST control | OPA/CCM verdicts; SCF bindings | Map finding.controls[] → SCF → SOC2/FedRAMP via `scf_mapper` |
-| `assessment.json` + CSV + MANIFEST + ZIP | Hashed evidence packs | Ingest ZIP → evidence pack + sha256 + git_commit metadata |
+| `assessment.json` + CSV + MANIFEST + ZIP | Hashed evidence packs | Ingest ZIP → evidence lake object + sha256 + git_commit metadata |
 | Auditor rationale / assessor_note | Assessor language in boards/wiki | Keep columns; attach to control board rows |
 | AI/Bedrock category | Agent gateway / Stage 5 / HF traces | Merge as **cloud AI estate** signals beside agent packs |
 | Host/OS hardening | Not covered | Optional sandbox/host profile for agent runners |
@@ -25,42 +25,20 @@ It is a **cloud posture sensor**, not an agent runtime. Our lab remains the gove
 ## Where it sits next to the governance agent
 
 ```text
-CloudGRC (cloud/OS posture)
+Posture collector (cloud/OS)
         ↓ assessment.json / ZIP
   practice/cloudgrc_adapter  →  normalize Finding
         ↓
-  control board + evidence pack (hash)
+  evidence lake + control board
         ↓
-  scf_mapper (800-53 → SCF → SOC2 / FedRAMP / KSI / CR26)
+  scf_mapper (800-53 → SCF → SOC2 / FedRAMP / ISO 42001 / AI RMF / KSI / CR26 / AIUC-1)
         ↓
-  funnel / CCM / human decision
+  Trust Center / funnel / CCM / human decision
 
 Governance agent plane (parallel):
   traces · MCP allowlist · pin-and-promote · sandbox deny
 ```
 
-Do **not** merge CloudGRC into the agent runtime. Keep it as a **connector** that emits findings our spine already knows how to hash, bind, and decide.
-
----
-
-## Highest-leverage next builds
-
-1. **`practice/cloudgrc_adapter`** — `--demo` ZIP → lab evidence pack + NIST family rollup on control board  
-2. **Bedrock/AI category bridge** — map invocation logging / guardrails checks → CTRL-AI-TRACE / AIBOM / TPRM  
-3. **Finding schema** — align with common fields (`resource`, `controls[]`, `verdict`, `rationale`, `cloud`) so Azure/GCP land on board 7 without new taxonomies  
-4. **SCF expand** — each FAIL’s 800-53 IDs through `practice.scf_mapper` for SOC2/FedRAMP reporting  
-5. **Optional host profile** — harden agent-job VMs (FIPS/SSH) as sandbox prerequisites
-
----
-
-## What not to copy wholesale
-
-- Replacing our agent promote / trace / MCP story with cloud CSPM alone  
-- Vendoring the full collector into the lab (shallow clone under `research/upstream/` or call as external CLI)  
-- Treating demo JSON as production ConMon without credentialed runs + sanitized public copies  
-
----
-
 ## Related
 
-- [[multicloud-agents-control-planes]] · [[scf-framework-mappings]] · [[grc-pipeline-alignment]] · [[upstream-capability-map]] · [[aws-lab-environment]]
+- [[multicloud-agents-control-planes]] · [[scf-framework-mappings]] · [[evidence-lake]] · [[trust-center]] · [[grc-pipeline-alignment]]

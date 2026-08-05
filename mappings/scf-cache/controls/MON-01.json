@@ -22,6 +22,8 @@
     "usa-federal-gsa-fedramp-5-mod": [
       "AU-01",
       "SI-04"
-    ]
+    ],
+    "general-iso-42001-2023": [],
+    "general-nist-100-1-ai-rmf": []
   }
 }
