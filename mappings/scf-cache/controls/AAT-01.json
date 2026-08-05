@@ -1,0 +1,36 @@
+{
+  "control_id": "AAT-01",
+  "title": "Artificial Intelligence (AI) & Autonomous Technologies Governance",
+  "family": "AAT",
+  "description": "Mechanisms exist to ensure policies, processes, procedures and practices related to the mapping, measuring and managing of Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related risks are in place, transparent and implemented effectively.",
+  "scf_question": "Does the organization ensure policies, processes, procedures and practices related to the mapping, measuring and managing of Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related risks are in place, transparent and implemented effectively?",
+  "evidence_requests": [
+    "E-AAT-01"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC1.4-POF2"
+    ],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "4.1",
+      "4.2",
+      "4.4",
+      "5.1",
+      "7.4",
+      "8.1",
+      "8.2",
+      "A.2.2",
+      "A.4",
+      "A.6.2.2"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 1.0",
+      "GOVERN 2.1",
+      "GOVERN 4.1",
+      "MAP 3.5",
+      "MAP 5.2"
+    ]
+  }
+}

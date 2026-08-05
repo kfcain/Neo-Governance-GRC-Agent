@@ -1,0 +1,27 @@
+{
+  "control_id": "AAT-10",
+  "title": "Artificial Intelligence Test, Evaluation, Validation & Verification (AI TEVV)",
+  "family": "AAT",
+  "description": "Mechanisms exist to implement Artificial Intelligence Test, Evaluation, Validation & Verification (AI TEVV) practices to enable Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related security, resilience and compliance-related conformity testing throughout the lifecycle of the AAT.",
+  "scf_question": "Does the organization implement Artificial Intelligence Test, Evaluation, Validation & Verification (AI TEVV) practices to enable Artificial Intelligence (AI) and Autonomous Technologies (AAT)-related security, resilience and compliance-related conformity testing throughout the lifecycle of the AAT?",
+  "evidence_requests": [
+    "E-AAT-07",
+    "E-IAO-02"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "9.1",
+      "A.6.1.3",
+      "A.6.2.3",
+      "A.6.2.4",
+      "A.6.2.5"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 4.3",
+      "MEASURE 2.2"
+    ]
+  }
+}

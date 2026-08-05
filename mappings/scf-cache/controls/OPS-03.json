@@ -1,0 +1,58 @@
+{
+  "control_id": "OPS-03",
+  "title": "Service Delivery\n(Business Process Support)",
+  "family": "OPS",
+  "description": "Mechanisms exist to define supporting business processes and implement appropriate governance and service management to ensure appropriate planning, delivery and support of the organization's technology capabilities supporting business functions, workforce, and/or customers based on industry-recognized standards to achieve the specific goals of the process area.",
+  "scf_question": "Does the organization define supporting business processes and implement appropriate governance and service management to ensure appropriate planning, delivery and support of its technology capabilities supporting business functions, workforce, and/or customers based on industry-recognized standards to achieve the specific goals of the process area?",
+  "evidence_requests": [
+    "E-TPM-04"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC2.1",
+      "CC2.1-POF1",
+      "CC2.1-POF2",
+      "CC2.1-POF3",
+      "CC2.1-POF4",
+      "CC2.2-POF1",
+      "CC2.3-POF2",
+      "CC2.3-POF6",
+      "CC3.1-POF7",
+      "CC3.1-POF8",
+      "CC3.1-POF9",
+      "CC3.1-POF10",
+      "CC3.1-POF11",
+      "CC3.1-POF12",
+      "CC3.1-POF13",
+      "CC3.1-POF14",
+      "CC3.1-POF15",
+      "CC3.1-POF16",
+      "CC5.3-POF3",
+      "PI1.1",
+      "PI1.3-POF1",
+      "PI1.3-POF2",
+      "PI1.3-POF3",
+      "PI1.3-POF4",
+      "PI1.3-POF5",
+      "PI1.4-POF1",
+      "PI1.4-POF2",
+      "PI1.4-POF3",
+      "PI1.4-POF4",
+      "PI1.5-POF1",
+      "PI1.5-POF2",
+      "PI1.5-POF3",
+      "PI1.5-POF4"
+    ],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "A.6.2.7",
+      "A.6.2.8",
+      "A.9",
+      "A.9.2",
+      "A.9.3",
+      "A.9.4"
+    ],
+    "general-nist-100-1-ai-rmf": []
+  }
+}

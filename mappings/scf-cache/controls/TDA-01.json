@@ -1,0 +1,45 @@
+{
+  "control_id": "TDA-01",
+  "title": "Technology Development & Acquisition",
+  "family": "TDA",
+  "description": "Mechanisms exist to facilitate the implementation of tailored development and acquisition strategies, contract tools and procurement methods to meet unique business needs.",
+  "scf_question": "Does the organization facilitate the implementation of tailored development and acquisition strategies, contract tools and procurement methods to meet unique business needs?",
+  "evidence_requests": [
+    "E-TDA-01",
+    "E-TDA-02",
+    "E-TDA-08",
+    "E-TDA-17"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC2.3-POF10",
+      "CC5.2",
+      "CC5.2-POF4",
+      "PI1.2",
+      "PI1.3"
+    ],
+    "general-nist-800-53-r5-2": [
+      "PL-01",
+      "SA-01",
+      "SA-04",
+      "SA-23"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "PL-01",
+      "SA-01",
+      "SA-04",
+      "SA-23"
+    ],
+    "general-iso-42001-2023": [
+      "A.6.1",
+      "A.6.1.3",
+      "A.6.2.3"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 1.2",
+      "GOVERN 3.1",
+      "GOVERN 4.2",
+      "MANAGE 2.0"
+    ]
+  }
+}

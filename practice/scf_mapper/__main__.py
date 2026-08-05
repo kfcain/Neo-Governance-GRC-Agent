@@ -1,4 +1,4 @@
-"""CLI: map lab controls via SCF API → SOC2 / 800-53 / FedRAMP / KSI / CR26."""
+"""CLI: map lab controls via SCF API → SOC2 / 800-53 / FedRAMP / ISO 42001 / AI RMF / AIUC-1."""
 
 from __future__ import annotations
 
@@ -34,6 +34,11 @@ def main(argv: list[str] | None = None) -> int:
 
     c = sub.add_parser("cache-hubs", help="Prefetch SCF hub controls into local cache")
     c.add_argument("--map-file", type=Path, default=DEFAULT_MAP)
+    c.add_argument(
+        "--force",
+        action="store_true",
+        help="Re-fetch from API even when a cache file exists",
+    )
 
     s = sub.add_parser("show", help="Print one lab control satisfaction block")
     s.add_argument("lab_control_id")
@@ -47,7 +52,11 @@ def main(argv: list[str] | None = None) -> int:
         hubs = sorted({h for e in lab_map["lab_controls"] for h in e.get("scf_hubs") or []})
         ok = 0
         for hub in hubs:
-            fetch_scf_control(hub, base=lab_map.get("scf_api_base"))
+            fetch_scf_control(
+                hub,
+                base=lab_map.get("scf_api_base"),
+                force=args.force,
+            )
             ok += 1
             print(f"cached {hub}")
         print(f"cached {ok} hubs → {CACHE_DIR / 'controls'}")

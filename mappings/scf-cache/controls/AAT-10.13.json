@@ -1,0 +1,22 @@
+{
+  "control_id": "AAT-10.13",
+  "title": "AI TEVV Post-Deployment Monitoring",
+  "family": "AAT",
+  "description": "Mechanisms exist to proactively and continuously monitor deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+  "scf_question": "Does the organization proactively and continuously monitor deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "A.6.2.6",
+      "A.9.4"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "MEASURE 2.4",
+      "MEASURE 2.6",
+      "MANAGE 4.1"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "control_id": "RSK-09",
+  "title": "Supply Chain Risk Management (SCRM) Plan",
+  "family": "RSK",
+  "description": "Mechanisms exist to develop a plan for Supply Chain Risk Management (SCRM) associated with the development, acquisition, maintenance and disposal of Technology Assets, Applications and/or Services (TAAS), including documenting selected mitigating actions and monitoring performance against those plans.",
+  "scf_question": "Does the organization develop a plan for Supply Chain Risk Management (SCRM) associated with the development, acquisition, maintenance and disposal of Technology Assets, Applications and/or Services (TAAS), including documenting selected mitigating actions and monitoring performance against those plans?",
+  "evidence_requests": [
+    "E-RSK-02"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [
+      "CC3.1",
+      "CC3.2",
+      "CC3.2-POF7",
+      "CC3.2-POF8",
+      "CC4.1",
+      "CC9.2",
+      "CC9.2-POF1",
+      "CC9.2-POF2",
+      "CC9.2-POF3",
+      "CC9.2-POF4",
+      "CC9.2-POF7",
+      "CC9.2-POF8",
+      "CC9.2-POF9",
+      "CC9.2-POF10",
+      "CC9.2-POF11",
+      "CC9.2-POF12"
+    ],
+    "general-nist-800-53-r5-2": [
+      "PM-29",
+      "PM-30",
+      "SA-09(03)",
+      "SR-02",
+      "SR-07"
+    ],
+    "usa-federal-gsa-fedramp-5-mod": [
+      "PM-29",
+      "SR-02",
+      "SR-07"
+    ],
+    "general-iso-42001-2023": [
+      "A.10",
+      "A.10.2",
+      "A.10.3"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "MANAGE 3.0"
+    ]
+  }
+}

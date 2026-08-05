@@ -58,16 +58,16 @@ export BUDGET_EMAIL=you@example.com
 
 Budget target: **≤ $5/mo** if forgotten, **~$0** if destroyed after class. No VPC/NAT/ALB/Config/GuardDuty.
 
-## SCF framework mappings (SOC2 · 800-53 · FedRAMP · KSI · CR26)
+## SCF framework mappings (SOC2 · 800-53 · FedRAMP · ISO 42001 · AI RMF · AIUC-1 · KSI · CR26)
 
 ```bash
-PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs
+PYTHONPATH=. python3 -m practice.scf_mapper cache-hubs --force
 PYTHONPATH=. python3 -m practice.scf_mapper map --offline
 # → mappings/framework-satisfaction.json
 ```
 
-Wiki: `wiki/scf-framework-mappings.md` · Attribution: `docs/SCF-ATTRIBUTION.md`  
-API: [hackIDLE/scf-api](https://github.com/hackIDLE/scf-api) (ethanolivertroy)
+Wiki: `wiki/scf-framework-mappings.md` · `wiki/iso-42001-aims.md` · `wiki/nist-ai-rmf.md` · `wiki/aiuc-1.md`  
+Attribution: `docs/SCF-ATTRIBUTION.md` · API: [hackIDLE/scf-api](https://github.com/hackIDLE/scf-api) (ethanolivertroy)
 
 ## Hugging Face agent traces
 

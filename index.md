@@ -16,13 +16,14 @@ A graph-backed learning system that ties **AI governance** and **agent tracing**
 - [[evidence-as-telemetry]]
 - [[assess-once-comply-many]]
 - [[fedramp-20x-ksi]]
-- [[scf-framework-mappings]] — SOC2 · 800-53 · FedRAMP · 20x KSI · CR26 via SCF API
+- [[scf-framework-mappings]] — SOC2 · 800-53 · FedRAMP · ISO 42001 · NIST AI RMF · AIUC-1 · 20x KSI · CR26
 - [[cloudgrc-incorporation]] — networkbm Cloud-GRC-tool as multi-cloud posture connector
 
 ### AI Governance
 - [[ai-governance-spine]]
 - [[nist-ai-rmf]]
 - [[iso-42001-aims]]
+- [[aiuc-1]]
 - [[eu-ai-act-obligations]]
 - [[shadow-ai-and-mcp-risk]]
 - [[tprm-ai-governance]]

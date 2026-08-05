@@ -17,11 +17,23 @@ DEFAULT_MAP = ROOT / "mappings" / "lab-control-scf.json"
 CACHE_DIR = ROOT / "mappings" / "scf-cache"
 DEFAULT_BASE = "https://hackidle.github.io/scf-api/api"
 
+# SCF crosswalk sheets resolved from each hub control.
 FRAMEWORK_KEYS = (
     "general-aicpa-tsc-2017",
     "general-nist-800-53-r5-2",
     "usa-federal-gsa-fedramp-5-mod",
+    "general-iso-42001-2023",
+    "general-nist-100-1-ai-rmf",
 )
+
+# Report key ← SCF crosswalk id (overlays like KSI/CR26/AIUC-1 are separate).
+SCF_BINDING_KEYS = {
+    "SOC2_TSC_2017": "general-aicpa-tsc-2017",
+    "NIST_800_53_R5": "general-nist-800-53-r5-2",
+    "FedRAMP_Rev5_Moderate": "usa-federal-gsa-fedramp-5-mod",
+    "ISO_42001_2023": "general-iso-42001-2023",
+    "NIST_AI_RMF_100_1": "general-nist-100-1-ai-rmf",
+}
 
 
 def load_lab_map(path: Path = DEFAULT_MAP) -> dict[str, Any]:
@@ -29,7 +41,7 @@ def load_lab_map(path: Path = DEFAULT_MAP) -> dict[str, Any]:
 
 
 def _http_get_json(url: str, timeout: float = 60.0) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers={"User-Agent": "ai-grc-governance-lab/scf-mapper"})
+    req = urllib.request.Request(url, headers={"User-Agent": "neo-governance-grc-agent/scf-mapper"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
@@ -47,12 +59,25 @@ def compact_control(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def fetch_scf_control(control_id: str, base: str = DEFAULT_BASE, use_cache: bool = True) -> dict[str, Any]:
+def _cache_has_all_frameworks(compact: dict[str, Any]) -> bool:
+    cross = compact.get("crosswalks") or {}
+    return all(k in cross for k in FRAMEWORK_KEYS)
+
+
+def fetch_scf_control(
+    control_id: str,
+    base: str = DEFAULT_BASE,
+    use_cache: bool = True,
+    *,
+    force: bool = False,
+) -> dict[str, Any]:
     """Fetch a control from SCF API and cache a compact offline copy."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_path = CACHE_DIR / "controls" / f"{control_id}.json"
-    if use_cache and cache_path.exists():
-        return json.loads(cache_path.read_text())
+    if use_cache and not force and cache_path.exists():
+        cached = json.loads(cache_path.read_text())
+        if _cache_has_all_frameworks(cached):
+            return cached
     data = _http_get_json(f"{base}/controls/{control_id}.json")
     compact = compact_control(data)
     cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -68,9 +93,7 @@ def resolve_lab_control(
     offline: bool = False,
 ) -> dict[str, Any]:
     hubs: list[dict[str, Any]] = []
-    soc2: set[str] = set()
-    nist: set[str] = set()
-    fedramp: set[str] = set()
+    bindings: dict[str, set[str]] = {k: set() for k in SCF_BINDING_KEYS}
 
     for hub_id in entry.get("scf_hubs") or []:
         try:
@@ -80,13 +103,20 @@ def resolve_lab_control(
                     hubs.append({"control_id": hub_id, "error": "offline_cache_miss"})
                     continue
                 compact = json.loads(cache_path.read_text())
+                if not _cache_has_all_frameworks(compact):
+                    hubs.append(
+                        {
+                            "control_id": hub_id,
+                            "error": "offline_cache_stale_missing_ai_framework_keys",
+                        }
+                    )
+                    continue
             else:
                 compact = fetch_scf_control(hub_id, base=base, use_cache=use_cache)
             hubs.append(compact)
             cw = compact.get("crosswalks") or {}
-            soc2.update(cw.get("general-aicpa-tsc-2017") or [])
-            nist.update(cw.get("general-nist-800-53-r5-2") or [])
-            fedramp.update(cw.get("usa-federal-gsa-fedramp-5-mod") or [])
+            for report_key, scf_key in SCF_BINDING_KEYS.items():
+                bindings[report_key].update(cw.get(scf_key) or [])
         except urllib.error.HTTPError as exc:
             hubs.append({"control_id": hub_id, "error": f"http_{exc.code}"})
         except Exception as exc:  # noqa: BLE001 — surface resolver errors in report
@@ -97,11 +127,10 @@ def resolve_lab_control(
         "title": entry.get("title"),
         "scf_hubs": hubs,
         "framework_bindings": {
-            "SOC2_TSC_2017": sorted(soc2),
-            "NIST_800_53_R5": sorted(nist),
-            "FedRAMP_Rev5_Moderate": sorted(fedramp),
+            **{k: sorted(v) for k, v in bindings.items()},
             "FedRAMP_20x_KSI": list(entry.get("ksi") or []),
             "FedRAMP_CR26": list(entry.get("cr26") or []),
+            "AIUC_1": list(entry.get("aiuc1") or []),
         },
         "satisfy_how": entry.get("satisfy_how") or [],
     }
