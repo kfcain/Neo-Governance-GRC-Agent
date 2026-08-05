@@ -1,0 +1,320 @@
+[
+  {
+    "run_id": "20260801T041334Z-public_evidence",
+    "collector": "public_evidence",
+    "started_at": "2026-08-01T04:13:34Z",
+    "status": "ok",
+    "notes": "Pass + fail public bundles",
+    "objects": [
+      {
+        "sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_bundle",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-bundle/generated-evidence.tar.gz"
+        }
+      },
+      {
+        "sha256": "7b1bff8aca0af11ace898161448877b928dd1cef79754822071b1e9c518c3923",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_bundle_sha",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-bundle/generated-evidence.tar.gz.sha256"
+        }
+      },
+      {
+        "sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_failure",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/generated-evidence.tar.gz"
+        }
+      },
+      {
+        "sha256": "6a4ae6de32f157666924fad0ed1a77423aef23e1b3f83053d81a900f5f3d9fe5",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_failure_sha",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/generated-evidence.tar.gz.sha256"
+        }
+      },
+      {
+        "sha256": "86b9321fe6652ee01c28505573ffad2945748811fa0dbdbf5baef693e1279a0d",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_failure_preservation",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/signed-failure-preservation.json"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "artifact": "signed_bundle",
+        "sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_bundle_sha",
+        "sha256": "7b1bff8aca0af11ace898161448877b928dd1cef79754822071b1e9c518c3923"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_failure",
+        "sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_failure_sha",
+        "sha256": "6a4ae6de32f157666924fad0ed1a77423aef23e1b3f83053d81a900f5f3d9fe5"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_failure_preservation",
+        "sha256": "86b9321fe6652ee01c28505573ffad2945748811fa0dbdbf5baef693e1279a0d"
+      }
+    ],
+    "finished_at": "2026-08-01T04:13:34Z",
+    "manifest_sha256": "e83cad7f0adce6a5b26a4723d75a8f9deb82caa5eec4d95de80f39b42f610692"
+  },
+  {
+    "run_id": "20260801T041334Z-lab_control_catalog",
+    "collector": "lab_control_catalog",
+    "started_at": "2026-08-01T04:13:34Z",
+    "status": "ok",
+    "notes": "CTRL map + overlays",
+    "objects": [
+      {
+        "sha256": "d73e33a1c728c4a841e346cc7bae49d9983cd5ba639a1f339f021027bcb14f2c",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "lab_control_catalog"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "controls": 12,
+        "sha256": "d73e33a1c728c4a841e346cc7bae49d9983cd5ba639a1f339f021027bcb14f2c"
+      }
+    ],
+    "finished_at": "2026-08-01T04:13:34Z",
+    "manifest_sha256": "927a8fc3f75ded99af45d11121d14bcb0df67368b1e2297f462bff8063d8fc5b"
+  },
+  {
+    "run_id": "20260801T041334Z-framework_satisfaction",
+    "collector": "framework_satisfaction",
+    "started_at": "2026-08-01T04:13:34Z",
+    "status": "ok",
+    "notes": "SCF / KSI / AIUC bindings",
+    "objects": [
+      {
+        "sha256": "6f1a0c0403fbdb13fffceb360fb20097bd1b6b8e48503203b37c28ec615ad2a6",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "framework_satisfaction"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "lab_controls": 12,
+        "scf_hubs_errors": 0,
+        "sha256": "6f1a0c0403fbdb13fffceb360fb20097bd1b6b8e48503203b37c28ec615ad2a6"
+      }
+    ],
+    "finished_at": "2026-08-01T04:13:34Z",
+    "manifest_sha256": "8cba30038fb3219c5f8e632414bf5923f56bece7194ac4dd4665a3c727d359c2"
+  },
+  {
+    "run_id": "20260801T041334Z-assurance_graph",
+    "collector": "assurance_graph",
+    "started_at": "2026-08-01T04:13:34Z",
+    "status": "ok",
+    "notes": "Offline assurance graph verifier",
+    "objects": [
+      {
+        "sha256": "70be4fea49b9db4d3b3e458cc3f144021196d837075a5bb68203250cda898191",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "assurance_graph_run"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "exit_code": 0,
+        "sha256": "70be4fea49b9db4d3b3e458cc3f144021196d837075a5bb68203250cda898191"
+      }
+    ],
+    "finished_at": "2026-08-01T04:13:34Z",
+    "manifest_sha256": "63e4ea838b571697429ada45e617fdea961e53e98c1248a413d63b3f10ec14fe"
+  },
+  {
+    "run_id": "20260801T033629Z-public_evidence",
+    "collector": "public_evidence",
+    "started_at": "2026-08-01T03:36:29Z",
+    "status": "ok",
+    "notes": "Pass + fail public bundles",
+    "objects": [
+      {
+        "sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_bundle",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-bundle/generated-evidence.tar.gz"
+        }
+      },
+      {
+        "sha256": "7b1bff8aca0af11ace898161448877b928dd1cef79754822071b1e9c518c3923",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_bundle_sha",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-bundle/generated-evidence.tar.gz.sha256"
+        }
+      },
+      {
+        "sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_failure",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/generated-evidence.tar.gz"
+        }
+      },
+      {
+        "sha256": "6a4ae6de32f157666924fad0ed1a77423aef23e1b3f83053d81a900f5f3d9fe5",
+        "media_type": "application/octet-stream",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_failure_sha",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/generated-evidence.tar.gz.sha256"
+        }
+      },
+      {
+        "sha256": "86b9321fe6652ee01c28505573ffad2945748811fa0dbdbf5baef693e1279a0d",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "public_evidence",
+          "label": "signed_failure_preservation",
+          "source_path": "/agent/ai-grc-governance-lab/evidence/public/signed-failure/signed-failure-preservation.json"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "artifact": "signed_bundle",
+        "sha256": "77296de6d1c9ff20a66cf6cfecc37d79dff97ec00860555fabef6d038560b6c6"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_bundle_sha",
+        "sha256": "7b1bff8aca0af11ace898161448877b928dd1cef79754822071b1e9c518c3923"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_failure",
+        "sha256": "efee0ad23af8dd6f64b9a2eedbdbee9317f5c8c4263a5c2b1dbc2b5e5ca5d071"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_failure_sha",
+        "sha256": "6a4ae6de32f157666924fad0ed1a77423aef23e1b3f83053d81a900f5f3d9fe5"
+      },
+      {
+        "severity": "ok",
+        "artifact": "signed_failure_preservation",
+        "sha256": "86b9321fe6652ee01c28505573ffad2945748811fa0dbdbf5baef693e1279a0d"
+      }
+    ],
+    "finished_at": "2026-08-01T03:36:29Z",
+    "manifest_sha256": "999c3e6856d70f9c1397f32f8dcde639e96e1b395e311193514ec682d86586b7"
+  },
+  {
+    "run_id": "20260801T033629Z-lab_control_catalog",
+    "collector": "lab_control_catalog",
+    "started_at": "2026-08-01T03:36:29Z",
+    "status": "ok",
+    "notes": "CTRL map + overlays",
+    "objects": [
+      {
+        "sha256": "d73e33a1c728c4a841e346cc7bae49d9983cd5ba639a1f339f021027bcb14f2c",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "lab_control_catalog"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "controls": 12,
+        "sha256": "d73e33a1c728c4a841e346cc7bae49d9983cd5ba639a1f339f021027bcb14f2c"
+      }
+    ],
+    "finished_at": "2026-08-01T03:36:29Z",
+    "manifest_sha256": "f4ac06df14937d86dee17e6596047fffd221b4aecceb85be28ac3306b678616e"
+  },
+  {
+    "run_id": "20260801T033629Z-framework_satisfaction",
+    "collector": "framework_satisfaction",
+    "started_at": "2026-08-01T03:36:29Z",
+    "status": "ok",
+    "notes": "SCF / KSI / AIUC bindings",
+    "objects": [
+      {
+        "sha256": "6f1a0c0403fbdb13fffceb360fb20097bd1b6b8e48503203b37c28ec615ad2a6",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "framework_satisfaction"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "lab_controls": 12,
+        "scf_hubs_errors": 0,
+        "sha256": "6f1a0c0403fbdb13fffceb360fb20097bd1b6b8e48503203b37c28ec615ad2a6"
+      }
+    ],
+    "finished_at": "2026-08-01T03:36:29Z",
+    "manifest_sha256": "fc00e3e2003611b33d2f28fed2438773a5a1217881394b25fd26eb8c5fad10a0"
+  },
+  {
+    "run_id": "20260801T033629Z-assurance_graph",
+    "collector": "assurance_graph",
+    "started_at": "2026-08-01T03:36:29Z",
+    "status": "ok",
+    "notes": "Offline assurance graph verifier",
+    "objects": [
+      {
+        "sha256": "e2fdd5689e0dce27c987905f1e861f99add0bd13704d6d15b9ef6ca637856ae6",
+        "media_type": "application/json",
+        "meta": {
+          "kind": "assurance_graph_run"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "severity": "ok",
+        "exit_code": 0,
+        "sha256": "e2fdd5689e0dce27c987905f1e861f99add0bd13704d6d15b9ef6ca637856ae6"
+      }
+    ],
+    "finished_at": "2026-08-01T03:36:29Z",
+    "manifest_sha256": "06230010d66fcf0c7a0954a2ee772e211ae87a36ed97a35f0def99ec454a4f90"
+  }
+]

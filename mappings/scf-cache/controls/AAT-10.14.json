@@ -1,0 +1,22 @@
+{
+  "control_id": "AAT-10.14",
+  "title": "Updating AI & Autonomous Technologies",
+  "family": "AAT",
+  "description": "Mechanisms exist to integrate continual improvements for deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+  "scf_question": "Does the organization integrate continual improvements for deployed Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "5.2(d)",
+      "6.1.1",
+      "7.1",
+      "9.3.2(e)"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "MANAGE 4.2"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "control_id": "AAT-02.1",
+  "title": "AI & Autonomous Technologies Risk Mapping",
+  "family": "AAT",
+  "description": "Mechanisms exist to identify Artificial Intelligence (AI) and Autonomous Technologies (AAT) in use and map those components to potential legal risks, including statutory and regulatory compliance requirements.",
+  "scf_question": "Does the organization identify Artificial Intelligence (AI) and Autonomous Technologies (AAT) in use and map those components to potential legal risks, including statutory and regulatory compliance requirements?",
+  "evidence_requests": [],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "6.1.1",
+      "8.2",
+      "A.5.3",
+      "A.5.4",
+      "A.5.5"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "MAP 4.1"
+    ]
+  }
+}

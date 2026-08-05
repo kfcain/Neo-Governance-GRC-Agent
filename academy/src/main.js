@@ -59,7 +59,7 @@ function chrome(inner, route) {
       ${inner}
       <footer class="foot">
         <span>SOURCELINE — AI governance · TPRM · GRC engineering</span>
-        <span>Boards · wiki · AWS lab · Meridian hooks</span>
+        <span>Learn · scenario · boards · practice</span>
       </footer>
     </main>
   `

@@ -1,0 +1,22 @@
+{
+  "control_id": "AAT-12",
+  "title": "AI & Autonomous Technologies Intellectual Property Infringement Protections",
+  "family": "AAT",
+  "description": "Mechanisms exist to prevent third-party Intellectual Property (IP) rights infringement by Artificial Intelligence (AI) and Autonomous Technologies (AAT).",
+  "scf_question": "Does the organization prevent third-party Intellectual Property (IP) rights infringement by Artificial Intelligence (AI) and Autonomous Technologies (AAT)?",
+  "evidence_requests": [
+    "E-AAT-09"
+  ],
+  "crosswalks": {
+    "general-aicpa-tsc-2017": [],
+    "general-nist-800-53-r5-2": [],
+    "usa-federal-gsa-fedramp-5-mod": [],
+    "general-iso-42001-2023": [
+      "A.6.1.3",
+      "A.6.2.3"
+    ],
+    "general-nist-100-1-ai-rmf": [
+      "GOVERN 6.1"
+    ]
+  }
+}

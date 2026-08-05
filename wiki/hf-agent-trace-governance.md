@@ -8,7 +8,7 @@ Learn how public agent traces land on the Hub, then force them through the same 
 |---|---|
 | [Exgentic/agent-llm-traces-v2](https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2) | 10,057 sessions, OTel GenAI **chat** spans (`gen_ai.input/output.messages`, tool definitions, token usage) |
 | [Hub Agent Traces docs](https://huggingface.co/docs/hub/en/agent-traces) | Claude Code / Codex / Pi JSONL upload; **redact before publish** — traces hold secrets, paths, PII |
-| [Braintrust HF cookbook](https://github.com/braintrustdata/braintrust-cookbook/blob/main/examples/HuggingFaceAgentTraces/HuggingFaceAgentTraces.mdx) | Stream Hub rows → span trees → score / topics |
+| Eval / score cookbook pattern | Stream Hub rows → span trees → score / topics |
 | [juliensimon/open-agent-traces](https://huggingface.co/datasets/juliensimon/open-agent-traces) | OCEL 2.0 multi-agent workflows (alternate format) |
 
 Pull pattern:

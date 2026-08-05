@@ -1,0 +1,56 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Neo Governance — scheduled evidence lake collection (EventBridge → Lambda)
+
+Parameters:
+  ScheduleExpression:
+    Type: String
+    Default: rate(1 hour)
+    Description: EventBridge schedule for continuous evidence collection
+  LakeBucketName:
+    Type: String
+    Default: ''
+    Description: Optional S3 bucket for lake mirror (leave empty for local-only packaging)
+
+Globals:
+  Function:
+    Timeout: 300
+    MemorySize: 512
+    Runtime: python3.12
+
+Resources:
+  EvidenceCollectFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: neo-governance-evidence-collect
+      CodeUri: ../../
+      Handler: practice.evidence_lake.lambda_handler.handler
+      Description: Collect hashed evidence, evaluate controls/KSIs, export Trust Center snapshot
+      Environment:
+        Variables:
+          EVIDENCE_LAKE_URI: !If
+            - HasBucket
+            - !Sub 's3://${LakeBucketName}/neo-governance-lake'
+            - ''
+          PYTHONPATH: /var/task
+      Events:
+        Hourly:
+          Type: Schedule
+          Properties:
+            Schedule: !Ref ScheduleExpression
+            Description: Continuous evidence collection for Trust Center persistence
+      Policies:
+        - !If
+          - HasBucket
+          - S3CrudPolicy:
+              BucketName: !Ref LakeBucketName
+          - AWS::NoValue
+
+Conditions:
+  HasBucket: !Not [!Equals [!Ref LakeBucketName, '']]
+
+Outputs:
+  FunctionName:
+    Value: !Ref EvidenceCollectFunction
+  FunctionArn:
+    Value: !GetAtt EvidenceCollectFunction.Arn

@@ -292,11 +292,11 @@ export const LESSONS = [
     track: 'GRC Engineering',
     title: 'SCF mappings — SOC2, 800-53, FedRAMP, KSI, CR26',
     takeaway:
-      'Assess SCF hubs once; bind SOC2 TSC, NIST 800-53, and FedRAMP Rev5 via the ethanolivertroy/hackIDLE SCF API. Overlay FedRAMP 20x KSIs and CR26 themes locally, then point each lab CTRL at satisfy_how evidence.',
+      'Assess SCF hubs once; bind SOC2 TSC, NIST 800-53, and FedRAMP Rev5 via the Secure Controls Framework crosswalk data SCF API. Overlay FedRAMP 20x KSIs and CR26 themes locally, then point each lab CTRL at satisfy_how evidence.',
     beats: [
       {
         h: 'SCF API',
-        body: 'hackidle.github.io/scf-api — static JSON, no keys. Crosswalks: general-aicpa-tsc-2017, general-nist-800-53-r5-2, usa-federal-gsa-fedramp-5-mod.',
+        body: '.github.io/scf-api — static JSON, no keys. Crosswalks: general-aicpa-tsc-2017, general-nist-800-53-r5-2, usa-federal-gsa-fedramp-5-mod.',
       },
       {
         h: 'Lab flow',
@@ -309,7 +309,7 @@ export const LESSONS = [
     ],
     links: [
       { href: '#/practice', label: 'Commands' },
-      { href: 'https://hackidle.github.io/scf-api/', label: 'SCF API' },
+      { href: '', label: 'SCF API' },
     ],
   },
   {

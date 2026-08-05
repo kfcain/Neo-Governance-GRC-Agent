@@ -1,0 +1,25 @@
+{
+  "run_id": "20260801T041334Z-lab_control_catalog",
+  "collector": "lab_control_catalog",
+  "started_at": "2026-08-01T04:13:34Z",
+  "status": "ok",
+  "notes": "CTRL map + overlays",
+  "objects": [
+    {
+      "sha256": "d73e33a1c728c4a841e346cc7bae49d9983cd5ba639a1f339f021027bcb14f2c",
+      "media_type": "application/json",
+      "meta": {
+        "kind": "lab_control_catalog"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "severity": "ok",
+      "controls": 12,
+      "sha256": "d73e33a1c728c4a841e346cc7bae49d9983cd5ba639a1f339f021027bcb14f2c"
+    }
+  ],
+  "finished_at": "2026-08-01T04:13:34Z",
+  "manifest_sha256": "927a8fc3f75ded99af45d11121d14bcb0df67368b1e2297f462bff8063d8fc5b"
+}

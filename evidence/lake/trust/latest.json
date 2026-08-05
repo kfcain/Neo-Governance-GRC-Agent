@@ -1,0 +1,1252 @@
+{
+  "schema": "neo-governance.trust-snapshot.v1",
+  "generated_at": "2026-08-01T04:13:34Z",
+  "product": "Neo Governance GRC Agent",
+  "persistence": {
+    "lake_root": "/agent/ai-grc-governance-lab/evidence/lake",
+    "runs_retained": 8,
+    "assurance_ok_streak": 2,
+    "last_assurance_at": "2026-08-01T04:13:34Z",
+    "last_evaluation_at": "2026-08-01T04:13:34Z",
+    "s3_uri": null
+  },
+  "summary": {
+    "controls_total": 12,
+    "pass": 12,
+    "fail": 0,
+    "unknown": 0,
+    "ksi_total": 9,
+    "ksi_pass": 9
+  },
+  "frameworks": {
+    "soc2_tsc_2017": {
+      "display_name": "AICPA Trust Services Criteria (2017) / SOC 2",
+      "scf_crosswalk_id": "general-aicpa-tsc-2017",
+      "overlay": false
+    },
+    "nist_800_53_r5": {
+      "display_name": "NIST SP 800-53 Rev. 5.2",
+      "scf_crosswalk_id": "general-nist-800-53-r5-2",
+      "overlay": false
+    },
+    "fedramp_rev5_mod": {
+      "display_name": "FedRAMP Rev5 Moderate baseline (via SCF)",
+      "scf_crosswalk_id": "usa-federal-gsa-fedramp-5-mod",
+      "overlay": false
+    },
+    "fedramp_20x_ksi": {
+      "display_name": "FedRAMP 20x Key Security Indicators",
+      "scf_crosswalk_id": null,
+      "overlay": true
+    },
+    "fedramp_cr26": {
+      "display_name": "FedRAMP Consolidated Rules for 2026 (CR26)",
+      "scf_crosswalk_id": null,
+      "overlay": true
+    },
+    "iso_42001_2023": {
+      "display_name": "ISO/IEC 42001:2023 AI Management System",
+      "scf_crosswalk_id": "general-iso-42001-2023",
+      "overlay": false
+    },
+    "nist_ai_rmf_100_1": {
+      "display_name": "NIST AI RMF 1.0 (AI 100-1)",
+      "scf_crosswalk_id": "general-nist-100-1-ai-rmf",
+      "overlay": false
+    },
+    "aiuc_1": {
+      "display_name": "AIUC-1 (AI agent security, safety & reliability)",
+      "scf_crosswalk_id": null,
+      "overlay": true
+    }
+  },
+  "controls": [
+    {
+      "control_id": "CTRL-AI-TRACE-001",
+      "title": "Complete agent/llm/tool/retrieval spans",
+      "status": "pass",
+      "notes": [
+        "public evidence packs hashed"
+      ],
+      "ksi": [
+        "KSI-Logging-Continuous"
+      ],
+      "aiuc1": [
+        "E015"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC7.2",
+          "CC7.2-POF1",
+          "CC7.3",
+          "PI1.4"
+        ],
+        "NIST_800_53_R5": [
+          "AU-01",
+          "AU-03",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "PM-31",
+          "SI-04"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AU-01",
+          "AU-03",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "SI-04"
+        ],
+        "ISO_42001_2023": [
+          "A.6.2.6",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MANAGE 4.1",
+          "MEASURE 2.4",
+          "MEASURE 2.6"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Logging-Continuous"
+        ],
+        "FedRAMP_CR26": [
+          "machine-readable continuous monitoring evidence",
+          "CA-7 ConMon information sharing pattern"
+        ],
+        "AIUC_1": [
+          "E015"
+        ]
+      },
+      "satisfy_how": [
+        "practice/agent_tracer emits required span kinds",
+        "practice/hf_traces normalizes OTel GenAI spans into hashed packs",
+        "Stage 5 agent.yaml requires agent/llm/tool/retrieval spans"
+      ]
+    },
+    {
+      "control_id": "CTRL-AI-REDACT-001",
+      "title": "Redact sensitive span attributes before storage",
+      "status": "pass",
+      "notes": [
+        "framework bindings refreshed; public packs present"
+      ],
+      "ksi": [
+        "KSI-DataProtection"
+      ],
+      "aiuc1": [
+        "A006",
+        "A008"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "A1.2-POF7",
+          "C1.1",
+          "C1.1-POF2",
+          "CC2.1",
+          "CC2.1-POF4",
+          "CC2.1-POF7",
+          "CC2.1-POF8",
+          "CC6.1-POF1",
+          "CC6.5",
+          "CC6.7",
+          "CC6.7-POF2",
+          "CC8.1-POF16",
+          "CC8.1-POF17",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
+        ],
+        "NIST_800_53_R5": [
+          "AC-20",
+          "MP-01",
+          "PM-22",
+          "SI-18",
+          "SI-18(01)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-20",
+          "MP-01",
+          "PM-22"
+        ],
+        "ISO_42001_2023": [
+          "7.5.3",
+          "7.5.3(a)",
+          "7.5.3(b)",
+          "A.4.3",
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.7",
+          "A.7.2",
+          "A.7.3",
+          "A.7.4",
+          "A.7.5",
+          "A.7.6"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.6"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-DataProtection"
+        ],
+        "FedRAMP_CR26": [
+          "sanitized public artifacts; no reconnaissance-quality metadata in packs"
+        ],
+        "AIUC_1": [
+          "A006",
+          "A008"
+        ]
+      },
+      "satisfy_how": [
+        "Redaction at collector in agent_tracer / hf_traces",
+        "EHR-adjacent redaction profile required for notes.read OPA path",
+        "Public evidence bundles exclude account IDs and raw secrets"
+      ]
+    },
+    {
+      "control_id": "CTRL-AI-TOOL-RISK-001",
+      "title": "Deny credential/prod-shell MCP; allowlist tools",
+      "status": "pass",
+      "notes": [
+        "signed-failure + signed-bundle present in lake"
+      ],
+      "ksi": [
+        "KSI-LeastPrivilege",
+        "KSI-NetworkBoundary"
+      ],
+      "aiuc1": [
+        "D003",
+        "B006",
+        "A008"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC2.1",
+          "CC2.1-POF1",
+          "CC2.1-POF2",
+          "CC2.1-POF3",
+          "CC2.1-POF4",
+          "CC2.2-POF1",
+          "CC2.3-POF2",
+          "CC2.3-POF6",
+          "CC3.1-POF10",
+          "CC3.1-POF11",
+          "CC3.1-POF12",
+          "CC3.1-POF13",
+          "CC3.1-POF14",
+          "CC3.1-POF15",
+          "CC3.1-POF16",
+          "CC3.1-POF7",
+          "CC3.1-POF8",
+          "CC3.1-POF9",
+          "CC5.3-POF3",
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF2",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.8",
+          "PI1.1",
+          "PI1.3-POF1",
+          "PI1.3-POF2",
+          "PI1.3-POF3",
+          "PI1.3-POF4",
+          "PI1.3-POF5",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
+        ],
+        "NIST_800_53_R5": [
+          "AC-02",
+          "AC-03",
+          "AC-05",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)",
+          "SI-03",
+          "SI-04",
+          "SI-05",
+          "SI-07",
+          "SI-10"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-02",
+          "AC-03",
+          "AC-05",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)",
+          "SI-03",
+          "SI-04",
+          "SI-05",
+          "SI-07",
+          "SI-10"
+        ],
+        "ISO_42001_2023": [
+          "4.1",
+          "5.1",
+          "A.5.4",
+          "A.5.5",
+          "A.6.2.2",
+          "A.6.2.3",
+          "A.6.2.7",
+          "A.6.2.8",
+          "A.9",
+          "A.9.2",
+          "A.9.3",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MAP 1.6"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-LeastPrivilege",
+          "KSI-NetworkBoundary"
+        ],
+        "FedRAMP_CR26": [
+          "fail-closed enforcement with durable decision evidence"
+        ],
+        "AIUC_1": [
+          "D003",
+          "B006",
+          "A008"
+        ]
+      },
+      "satisfy_how": [
+        "stage5 tool_graph.json + agent_tools.rego deny prod_shell",
+        "sandbox/agent-job fails closed on password/login MCP",
+        "evidence/public/signed-failure retains deny custody"
+      ]
+    },
+    {
+      "control_id": "CTRL-AI-PROMOTE-001",
+      "title": "Pin-and-promote agent releases",
+      "status": "pass",
+      "notes": [
+        "pin attestation in pass bundle"
+      ],
+      "ksi": [
+        "KSI-Change-Continuous"
+      ],
+      "aiuc1": [
+        "C002",
+        "E010"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC2.2-POF13",
+          "CC2.3-POF10",
+          "CC3.4",
+          "CC3.4-POF4",
+          "CC5.2",
+          "CC5.2-POF4",
+          "CC6.1-POF7",
+          "CC6.7-POF1",
+          "CC6.8-POF3",
+          "CC7.1",
+          "CC7.1-POF1",
+          "CC8.1",
+          "CC8.1-POF1",
+          "CC8.1-POF10",
+          "CC8.1-POF11",
+          "CC8.1-POF12",
+          "CC8.1-POF13",
+          "CC8.1-POF14",
+          "CC8.1-POF16",
+          "CC8.1-POF2",
+          "CC8.1-POF3",
+          "CC8.1-POF4",
+          "CC8.1-POF5",
+          "CC8.1-POF6",
+          "CC8.1-POF7",
+          "CC8.1-POF8",
+          "CC8.1-POF9",
+          "PI1.2",
+          "PI1.3"
+        ],
+        "NIST_800_53_R5": [
+          "CM-02",
+          "CM-03",
+          "CM-06",
+          "PL-01",
+          "PL-10",
+          "SA-01",
+          "SA-04",
+          "SA-08",
+          "SA-08(31)",
+          "SA-15(05)",
+          "SA-23"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "CM-02",
+          "CM-03",
+          "CM-06",
+          "PL-01",
+          "PL-10",
+          "SA-01",
+          "SA-04",
+          "SA-08",
+          "SA-08(31)",
+          "SA-15(05)",
+          "SA-23"
+        ],
+        "ISO_42001_2023": [
+          "5.2(d)",
+          "6.1.1",
+          "6.3",
+          "7.1",
+          "9.1",
+          "9.3.2(e)",
+          "A.6.1",
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.6.2.4",
+          "A.6.2.5"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.2",
+          "GOVERN 3.1",
+          "GOVERN 4.2",
+          "GOVERN 4.3",
+          "MANAGE 2.0",
+          "MANAGE 4.2",
+          "MEASURE 2.2"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Change-Continuous"
+        ],
+        "FedRAMP_CR26": [
+          "machine-readable change evidence; explicit version pins as config parameters"
+        ],
+        "AIUC_1": [
+          "C002",
+          "E010"
+        ]
+      },
+      "satisfy_how": [
+        "agent.yaml pin_policy=explicit + versioned git artifacts",
+        "workflows/agent-promote.yml OPA+eval+human approve",
+        "Stacked PR layers: allowlist \u2192 Rego \u2192 evals \u2192 pin"
+      ]
+    },
+    {
+      "control_id": "CTRL-IAM-MFA-001",
+      "title": "MFA coverage continuous metric",
+      "status": "pass",
+      "notes": [
+        "framework satisfaction collected"
+      ],
+      "ksi": [
+        "KSI-Identity-MFA"
+      ],
+      "aiuc1": [
+        "B007"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF3",
+          "CC6.1-POF4",
+          "CC6.1-POF8"
+        ],
+        "NIST_800_53_R5": [
+          "AC-02",
+          "IA-02"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-02",
+          "IA-02"
+        ],
+        "ISO_42001_2023": [
+          "5.3",
+          "5.3(a)",
+          "5.3(b)",
+          "A.3.2"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 2.1",
+          "GOVERN 3.2",
+          "MAP 1.2"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Identity-MFA"
+        ],
+        "FedRAMP_CR26": [
+          "continuous outcome metric suitable for Certification Package evidence"
+        ],
+        "AIUC_1": [
+          "B007"
+        ]
+      },
+      "satisfy_how": [
+        "Northstar Stage 1 control YAML with thresholded rate",
+        "OIDC collector + CCM evaluator",
+        "Control board freshness SLO"
+      ]
+    },
+    {
+      "control_id": "CTRL-AWS-S3-ENCRYPT-001",
+      "title": "Encryption at rest on evidence/storage buckets",
+      "status": "pass",
+      "notes": [
+        "framework satisfaction collected"
+      ],
+      "ksi": [
+        "KSI-Encryption-AtRest"
+      ],
+      "aiuc1": [
+        "E005"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC2.2",
+          "CC6.1",
+          "CC6.1-POF10",
+          "CC6.7",
+          "CC6.7-POF2",
+          "CC6.7-POF3"
+        ],
+        "NIST_800_53_R5": [
+          "SC-13",
+          "SC-28",
+          "SC-28(01)",
+          "SC-38",
+          "SR-07"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "SC-13",
+          "SC-28",
+          "SC-28(01)",
+          "SC-38",
+          "SR-07"
+        ],
+        "ISO_42001_2023": [
+          "7.5.3",
+          "7.5.3(a)",
+          "7.5.3(b)"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.2",
+          "GOVERN 1.3",
+          "GOVERN 1.4",
+          "GOVERN 3.2",
+          "GOVERN 4.1",
+          "GOVERN 5.1",
+          "GOVERN 6.0",
+          "GOVERN 6.1",
+          "MAP 3.5"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Encryption-AtRest"
+        ],
+        "FedRAMP_CR26": [
+          "Rev5 SC-28 implementation with regenerable policy evidence"
+        ],
+        "AIUC_1": [
+          "E005"
+        ]
+      },
+      "satisfy_how": [
+        "Terraform teaching lab encryption configuration",
+        "Stage 3 OPA/Checkov fixtures for encryption regressions",
+        "Aligned with pipeline SC-28 pattern"
+      ]
+    },
+    {
+      "control_id": "CTRL-AWS-S3-PUBLIC-001",
+      "title": "Block public access on sensitive buckets",
+      "status": "pass",
+      "notes": [
+        "framework satisfaction collected"
+      ],
+      "ksi": [
+        "KSI-NetworkBoundary"
+      ],
+      "aiuc1": [
+        "B008",
+        "A003"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.8"
+        ],
+        "NIST_800_53_R5": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "ISO_42001_2023": [
+          "4.1",
+          "5.1",
+          "A.5.4",
+          "A.5.5",
+          "A.6.2.2",
+          "A.6.2.3"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MAP 1.6"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-NetworkBoundary"
+        ],
+        "FedRAMP_CR26": [
+          "AC-3 enforcement via PaC gate"
+        ],
+        "AIUC_1": [
+          "B008",
+          "A003"
+        ]
+      },
+      "satisfy_how": [
+        "Stage 3 plan gate rejects public ACL patterns",
+        "Terraform public access blocks in teaching modules"
+      ]
+    },
+    {
+      "control_id": "CTRL-AWS-TRAIL-001",
+      "title": "Management event logging / audit trail",
+      "status": "pass",
+      "notes": [
+        "public evidence packs hashed"
+      ],
+      "ksi": [
+        "KSI-Logging-Continuous"
+      ],
+      "aiuc1": [
+        "E015"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC7.2",
+          "CC7.2-POF1",
+          "CC7.3"
+        ],
+        "NIST_800_53_R5": [
+          "AU-01",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "PM-31",
+          "SI-04"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AU-01",
+          "AU-07",
+          "AU-07(01)",
+          "AU-12",
+          "SI-04"
+        ],
+        "ISO_42001_2023": [
+          "A.6.2.6"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MEASURE 2.4"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Logging-Continuous"
+        ],
+        "FedRAMP_CR26": [
+          "AU family continuous evidence; ConMon shareable summaries"
+        ],
+        "AIUC_1": [
+          "E015"
+        ]
+      },
+      "satisfy_how": [
+        "AWS lab CloudTrail (mgmt events) when enabled",
+        "Gateway/CCM logs into evidence packs offline"
+      ]
+    },
+    {
+      "control_id": "CTRL-CCM-OVERSIGHT-001",
+      "title": "Continuous controls monitoring oversight",
+      "status": "pass",
+      "notes": [
+        "assurance graph verified this cycle"
+      ],
+      "ksi": [
+        "KSI-ContinuousMonitoring"
+      ],
+      "aiuc1": [
+        "C008",
+        "E011"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC1.1",
+          "CC1.1-POF3",
+          "CC1.2",
+          "CC1.4-POF2",
+          "CC1.5",
+          "CC1.5-POF2",
+          "CC1.5-POF5",
+          "CC2.1-POF4",
+          "CC2.2",
+          "CC2.3",
+          "CC4.1",
+          "CC4.1-POF2",
+          "CC4.2-POF1",
+          "CC4.2-POF2",
+          "CC4.2-POF3",
+          "CC5.3-POF6",
+          "CC7.2",
+          "CC7.2-POF1"
+        ],
+        "NIST_800_53_R5": [
+          "AU-01",
+          "CA-07",
+          "CA-07(01)",
+          "PM-06",
+          "PM-14",
+          "PM-31",
+          "SI-04"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AU-01",
+          "CA-07",
+          "CA-07(01)",
+          "PM-06",
+          "PM-14",
+          "SI-04"
+        ],
+        "ISO_42001_2023": [
+          "4.1",
+          "4.2",
+          "4.4",
+          "5.1",
+          "7.4",
+          "8.1",
+          "8.2",
+          "9.3.2(d)",
+          "9.3.2(d)(1)",
+          "9.3.2(d)(2)",
+          "9.3.2(d)(3)",
+          "A.2.2",
+          "A.4",
+          "A.6.2.2",
+          "A.6.2.6",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 1.0",
+          "GOVERN 1.5",
+          "GOVERN 2.1",
+          "GOVERN 4.1",
+          "MANAGE 4.1",
+          "MAP 3.5",
+          "MAP 5.2",
+          "MEASURE 1.0",
+          "MEASURE 1.1",
+          "MEASURE 1.2",
+          "MEASURE 2.4",
+          "MEASURE 2.6",
+          "MEASURE 4.0",
+          "MEASURE 4.3"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-ContinuousMonitoring"
+        ],
+        "FedRAMP_CR26": [
+          "RFC-0026 / CA-7 continuous monitoring expectations; collaborative ConMon pattern"
+        ],
+        "AIUC_1": [
+          "C008",
+          "E011"
+        ]
+      },
+      "satisfy_how": [
+        "CCM evaluator + control board",
+        "scripts/verify-assurance-graph.sh offline graph",
+        "Funnel routes packs to deterministic/random audit"
+      ]
+    },
+    {
+      "control_id": "CTRL-ZTNA-AGENT-001",
+      "title": "Agents reach prod only via identity edge",
+      "status": "pass",
+      "notes": [
+        "framework satisfaction collected"
+      ],
+      "ksi": [
+        "KSI-NetworkBoundary",
+        "KSI-Identity-MFA"
+      ],
+      "aiuc1": [
+        "B006",
+        "B007",
+        "B008"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC2.1",
+          "CC2.1-POF1",
+          "CC2.1-POF2",
+          "CC2.1-POF3",
+          "CC2.1-POF4",
+          "CC2.2-POF1",
+          "CC2.3-POF2",
+          "CC2.3-POF6",
+          "CC3.1-POF10",
+          "CC3.1-POF11",
+          "CC3.1-POF12",
+          "CC3.1-POF13",
+          "CC3.1-POF14",
+          "CC3.1-POF15",
+          "CC3.1-POF16",
+          "CC3.1-POF7",
+          "CC3.1-POF8",
+          "CC3.1-POF9",
+          "CC5.3-POF3",
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.8",
+          "PI1.1",
+          "PI1.3-POF1",
+          "PI1.3-POF2",
+          "PI1.3-POF3",
+          "PI1.3-POF4",
+          "PI1.3-POF5",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
+        ],
+        "NIST_800_53_R5": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-03",
+          "AC-06",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "ISO_42001_2023": [
+          "4.1",
+          "5.1",
+          "A.5.4",
+          "A.5.5",
+          "A.6.2.2",
+          "A.6.2.3",
+          "A.6.2.7",
+          "A.6.2.8",
+          "A.9",
+          "A.9.2",
+          "A.9.3",
+          "A.9.4"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MAP 1.6"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-NetworkBoundary",
+          "KSI-Identity-MFA"
+        ],
+        "FedRAMP_CR26": [
+          "boundary protection + least agency"
+        ],
+        "AIUC_1": [
+          "B006",
+          "B007",
+          "B008"
+        ]
+      },
+      "satisfy_how": [
+        "Board 8 ZTNA gating model",
+        "Kill switch: revoke agent ID + gateway route + ZTNA segment"
+      ]
+    },
+    {
+      "control_id": "CTRL-DLP-AGENT-001",
+      "title": "DLP on prompts, RAG, MCP egress",
+      "status": "pass",
+      "notes": [
+        "framework satisfaction collected"
+      ],
+      "ksi": [
+        "KSI-DataProtection"
+      ],
+      "aiuc1": [
+        "A003",
+        "A006",
+        "A008",
+        "B009"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "A1.2-POF7",
+          "C1.1",
+          "C1.1-POF2",
+          "CC2.1",
+          "CC2.1-POF4",
+          "CC2.1-POF8",
+          "CC6.1",
+          "CC6.1-POF5",
+          "CC6.5",
+          "CC6.6",
+          "CC6.6-POF1",
+          "CC6.6-POF3",
+          "CC6.6-POF4",
+          "CC6.7",
+          "CC6.7-POF2",
+          "CC6.8",
+          "CC8.1-POF16",
+          "CC8.1-POF17",
+          "PI1.4-POF1",
+          "PI1.4-POF2",
+          "PI1.4-POF3",
+          "PI1.4-POF4",
+          "PI1.5",
+          "PI1.5-POF1",
+          "PI1.5-POF2",
+          "PI1.5-POF3",
+          "PI1.5-POF4"
+        ],
+        "NIST_800_53_R5": [
+          "AC-20",
+          "MP-01",
+          "PM-22",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)",
+          "SI-18",
+          "SI-18(01)"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "AC-20",
+          "MP-01",
+          "PM-22",
+          "SC-07",
+          "SC-07(09)",
+          "SC-07(11)"
+        ],
+        "ISO_42001_2023": [
+          "7.5.3",
+          "7.5.3(a)",
+          "7.5.3(b)",
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.7",
+          "A.7.2",
+          "A.7.3",
+          "A.7.4",
+          "A.7.5",
+          "A.7.6"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "GOVERN 6.1"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-DataProtection"
+        ],
+        "FedRAMP_CR26": [
+          "prevent exfiltration; sanitized evidence"
+        ],
+        "AIUC_1": [
+          "A003",
+          "A006",
+          "A008",
+          "B009"
+        ]
+      },
+      "satisfy_how": [
+        "Redaction profiles on spans",
+        "Gateway DLP disposition attributes",
+        "TOOL-RISK scoring on HF packs"
+      ]
+    },
+    {
+      "control_id": "CTRL-TPRM-MODEL-CHANGE-001",
+      "title": "Vendor/model change reassessment triggers",
+      "status": "pass",
+      "notes": [
+        "framework satisfaction collected"
+      ],
+      "ksi": [
+        "KSI-Change-Continuous",
+        "KSI-SupplyChain"
+      ],
+      "aiuc1": [
+        "E006",
+        "E009",
+        "C001"
+      ],
+      "framework_bindings": {
+        "SOC2_TSC_2017": [
+          "CC1.1-POF5",
+          "CC1.4-POF2",
+          "CC1.4-POF3",
+          "CC2.2-POF13",
+          "CC2.3-POF10",
+          "CC2.3-POF12",
+          "CC2.3-POF9",
+          "CC3.1",
+          "CC3.2",
+          "CC3.2-POF7",
+          "CC3.2-POF8",
+          "CC3.3",
+          "CC3.4",
+          "CC3.4-POF4",
+          "CC3.4-POF5",
+          "CC4.1",
+          "CC6.8-POF3",
+          "CC8.1",
+          "CC8.1-POF1",
+          "CC8.1-POF10",
+          "CC8.1-POF11",
+          "CC8.1-POF13",
+          "CC8.1-POF14",
+          "CC8.1-POF2",
+          "CC8.1-POF3",
+          "CC8.1-POF4",
+          "CC8.1-POF5",
+          "CC8.1-POF6",
+          "CC8.1-POF7",
+          "CC8.1-POF8",
+          "CC8.1-POF9",
+          "CC9.1",
+          "CC9.2",
+          "CC9.2-POF1",
+          "CC9.2-POF10",
+          "CC9.2-POF11",
+          "CC9.2-POF12",
+          "CC9.2-POF2",
+          "CC9.2-POF3",
+          "CC9.2-POF4",
+          "CC9.2-POF5",
+          "CC9.2-POF6",
+          "CC9.2-POF7",
+          "CC9.2-POF8",
+          "CC9.2-POF9"
+        ],
+        "NIST_800_53_R5": [
+          "CA-07(04)",
+          "CM-03",
+          "PM-29",
+          "PM-30",
+          "SA-04",
+          "SA-08(31)",
+          "SA-09(03)",
+          "SR-01",
+          "SR-02",
+          "SR-07"
+        ],
+        "FedRAMP_Rev5_Moderate": [
+          "CA-07(04)",
+          "CM-03",
+          "PM-29",
+          "SA-04",
+          "SA-08(31)",
+          "SR-01",
+          "SR-02",
+          "SR-07"
+        ],
+        "ISO_42001_2023": [
+          "6.1.1",
+          "6.3",
+          "8.2",
+          "8.4",
+          "A.10",
+          "A.10.2",
+          "A.10.3",
+          "A.5.3",
+          "A.5.4",
+          "A.5.5"
+        ],
+        "NIST_AI_RMF_100_1": [
+          "MANAGE 3.0",
+          "MAP 4.1",
+          "MAP 5.0"
+        ],
+        "FedRAMP_20x_KSI": [
+          "KSI-Change-Continuous",
+          "KSI-SupplyChain"
+        ],
+        "FedRAMP_CR26": [
+          "change control + risk oversight for AI supply chain"
+        ],
+        "AIUC_1": [
+          "E006",
+          "E009",
+          "C001"
+        ]
+      },
+      "satisfy_how": [
+        "practice/tprm assess scenarios (model_swap, new_mcp, \u2026)",
+        "AIBOM refs on AgentRelease"
+      ]
+    }
+  ],
+  "ksi": [
+    {
+      "ksi": "KSI-Change-Continuous",
+      "status": "pass",
+      "controls": [
+        "CTRL-AI-PROMOTE-001",
+        "CTRL-TPRM-MODEL-CHANGE-001"
+      ]
+    },
+    {
+      "ksi": "KSI-ContinuousMonitoring",
+      "status": "pass",
+      "controls": [
+        "CTRL-CCM-OVERSIGHT-001"
+      ]
+    },
+    {
+      "ksi": "KSI-DataProtection",
+      "status": "pass",
+      "controls": [
+        "CTRL-AI-REDACT-001",
+        "CTRL-DLP-AGENT-001"
+      ]
+    },
+    {
+      "ksi": "KSI-Encryption-AtRest",
+      "status": "pass",
+      "controls": [
+        "CTRL-AWS-S3-ENCRYPT-001"
+      ]
+    },
+    {
+      "ksi": "KSI-Identity-MFA",
+      "status": "pass",
+      "controls": [
+        "CTRL-IAM-MFA-001",
+        "CTRL-ZTNA-AGENT-001"
+      ]
+    },
+    {
+      "ksi": "KSI-LeastPrivilege",
+      "status": "pass",
+      "controls": [
+        "CTRL-AI-TOOL-RISK-001"
+      ]
+    },
+    {
+      "ksi": "KSI-Logging-Continuous",
+      "status": "pass",
+      "controls": [
+        "CTRL-AI-TRACE-001",
+        "CTRL-AWS-TRAIL-001"
+      ]
+    },
+    {
+      "ksi": "KSI-NetworkBoundary",
+      "status": "pass",
+      "controls": [
+        "CTRL-AI-TOOL-RISK-001",
+        "CTRL-AWS-S3-PUBLIC-001",
+        "CTRL-ZTNA-AGENT-001"
+      ]
+    },
+    {
+      "ksi": "KSI-SupplyChain",
+      "status": "pass",
+      "controls": [
+        "CTRL-TPRM-MODEL-CHANGE-001"
+      ]
+    }
+  ],
+  "recent_runs": [
+    {
+      "run_id": "20260801T041334Z-public_evidence",
+      "collector": "public_evidence",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 5
+    },
+    {
+      "run_id": "20260801T041334Z-lab_control_catalog",
+      "collector": "lab_control_catalog",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T041334Z-framework_satisfaction",
+      "collector": "framework_satisfaction",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T041334Z-assurance_graph",
+      "collector": "assurance_graph",
+      "status": "ok",
+      "finished_at": "2026-08-01T04:13:34Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T033629Z-public_evidence",
+      "collector": "public_evidence",
+      "status": "ok",
+      "finished_at": "2026-08-01T03:36:29Z",
+      "object_count": 5
+    },
+    {
+      "run_id": "20260801T033629Z-lab_control_catalog",
+      "collector": "lab_control_catalog",
+      "status": "ok",
+      "finished_at": "2026-08-01T03:36:29Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T033629Z-framework_satisfaction",
+      "collector": "framework_satisfaction",
+      "status": "ok",
+      "finished_at": "2026-08-01T03:36:29Z",
+      "object_count": 1
+    },
+    {
+      "run_id": "20260801T033629Z-assurance_graph",
+      "collector": "assurance_graph",
+      "status": "ok",
+      "finished_at": "2026-08-01T03:36:29Z",
+      "object_count": 1
+    }
+  ],
+  "sha256": "557f798331497684af8bcd1f5741ef5608a36794b9df369f184121a7c4e55866"
+}
